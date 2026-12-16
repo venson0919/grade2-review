@@ -57,17 +57,18 @@ section>.sub{color:#8a6d9b;margin:0 0 14px;font-size:17px}
 .card{background:#ffffff;border-radius:26px;box-shadow:0 10px 28px rgba(255,143,171,.25);padding:22px;border:3px solid #ffe3ec}
 @media(max-width:640px){.card{padding:17px 14px}}
 .hidden{display:none!important}
-/* 注音直式：像課本一樣，注音在國字右手邊、直的顯示（舊 iPad 也支援的寫法，不用 ruby-position） */
-.zyu{display:inline-block;vertical-align:middle;white-space:nowrap}
-.zyu-ch{display:inline-block;vertical-align:middle}
-.zyu-ph{display:inline-block;vertical-align:middle;margin-left:2px;font-size:11px;line-height:1.05;color:#c2410c;font-weight:700;text-align:center}
+/* 注音直式：像課本一樣，注音在國字右手邊、直的顯示（舊 iPad 也支援的寫法，不用 ruby-position）。
+   用 table-cell 讓注音欄和國字並排、頂對齊，注音欄不會掉到字下面，整格高度貼著國字，不會把行距撐大。 */
+.zyu{display:inline-table;vertical-align:middle;white-space:nowrap;border-collapse:collapse}
+.zyu-ch{display:table-cell;vertical-align:top;line-height:1.25}
+.zyu-ph{display:table-cell;vertical-align:top;padding-left:1px;font-size:8px;line-height:1.05;color:#c2410c;font-weight:700;text-align:center}
 .zyu-ph i{display:block;font-style:normal}
-.char-card .zyu{display:block;margin:0 auto}
+.char-card .zyu{display:table;margin:0 auto}
 .char-card .zyu-ch{font-size:50px;font-weight:900;line-height:1.15}
-.char-card .zyu-ph{font-size:16px;line-height:1.05}
-.cand-btn .zyu{display:block;margin:0 auto}
+.char-card .zyu-ph{font-size:14px;line-height:1.05}
+.cand-btn .zyu{display:table;margin:0 auto}
 .cand-btn .zyu-ch{font-size:34px;font-weight:900;line-height:1.1;color:#3d2c4f}
-.cand-btn .zyu-ph{font-size:12px;line-height:1.05}
+.cand-btn .zyu-ph{font-size:10px;line-height:1.05}
 .all-chars .cand-btn .zyu-ch{font-size:28px}
 
 /* ===== 練習小卡（取代考卷紙） ===== */
@@ -102,10 +103,10 @@ section>.sub{color:#8a6d9b;margin:0 0 14px;font-size:17px}
 .q.graded-bad .mark{display:block;color:#e63946}
 .q.graded-ok{box-shadow:inset 0 0 0 3px #9fd8bf}
 .q.graded-bad{box-shadow:inset 0 0 0 3px #f3b3b3}
-.qtext{font-size:22px;font-weight:700;line-height:1.9;padding-right:36px}
+.qtext{font-size:22px;font-weight:700;line-height:1.75;padding-right:36px}
 .qtext .zy{color:#3d8bfd;letter-spacing:.1em;white-space:nowrap}
 .passage{background:#fff8d9;border:2px solid #ffe08a;border-radius:16px;
-  padding:16px 18px;font-size:20px;line-height:2;margin-bottom:14px;text-indent:2em}
+  padding:16px 18px;font-size:20px;line-height:1.85;margin-bottom:14px;text-indent:2em}
 .passage.no-indent{text-indent:0}
 .char-input{width:76px;height:64px;font-size:34px;font-weight:900;text-align:center;
   border:3px solid #9b7ede;border-radius:12px;background:#fff;color:#3d2c4f;

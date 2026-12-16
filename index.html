@@ -435,12 +435,9 @@ function zyPh(zy){
   return out;
 }
 function rubyWord(w){
-  var entry=null;
-  for(var i=0;i<RUBY_WORDS.length;i++){if(RUBY_WORDS[i][0]===w){entry=RUBY_WORDS[i];break;}}
-  if(!entry)return esc(w);
-  var out="";
-  for(var j=0;j<w.length;j++){out+='<span class="zyu"><span class="zyu-ch">'+esc(w[j])+'</span><span class="zyu-ph">'+zyPh(entry[1][j])+'</span></span>';}
-  return out;
+  /* 2026-12-17 使用者決定短文/題目裡的注音不要了：直接回傳原字，不加注音標註。
+     生字卡、候選字和「看注音寫國字」的注音提示不受影響（它們是另外寫的）。 */
+  return esc(w);
 }
 function fmt(s){
   var e=esc(s);

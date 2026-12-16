@@ -57,7 +57,18 @@ section>.sub{color:#8a6d9b;margin:0 0 14px;font-size:17px}
 .card{background:#ffffff;border-radius:26px;box-shadow:0 10px 28px rgba(255,143,171,.25);padding:22px;border:3px solid #ffe3ec}
 @media(max-width:640px){.card{padding:17px 14px}}
 .hidden{display:none!important}
-ruby rt{font-size:.55em;color:#c2410c;font-weight:700}
+/* 注音直式：像課本一樣，注音在國字右手邊、直的顯示（舊 iPad 也支援的寫法，不用 ruby-position） */
+.zyu{display:inline-block;vertical-align:middle;white-space:nowrap}
+.zyu-ch{display:inline-block;vertical-align:middle}
+.zyu-ph{display:inline-block;vertical-align:middle;margin-left:2px;font-size:11px;line-height:1.05;color:#c2410c;font-weight:700;text-align:center}
+.zyu-ph i{display:block;font-style:normal}
+.char-card .zyu{display:block;margin:0 auto}
+.char-card .zyu-ch{font-size:50px;font-weight:900;line-height:1.15}
+.char-card .zyu-ph{font-size:16px;line-height:1.05}
+.cand-btn .zyu{display:block;margin:0 auto}
+.cand-btn .zyu-ch{font-size:34px;font-weight:900;line-height:1.1;color:#3d2c4f}
+.cand-btn .zyu-ph{font-size:12px;line-height:1.05}
+.all-chars .cand-btn .zyu-ch{font-size:28px}
 
 /* ===== 練習小卡（取代考卷紙） ===== */
 .sheet{background:#fffdf6;border:3px solid #ffd166;border-radius:28px;
@@ -416,19 +427,24 @@ var RUBY_RE=null;
   var words=RUBY_WORDS.map(function(w){return w[0];}).sort(function(a,b){return b.length-a.length;});
   RUBY_RE=new RegExp(words.join("|"),"g");
 })();
+function zyPh(zy){
+  var out="",k;
+  for(k=0;k<zy.length;k++){out+="<i>"+esc(zy[k])+"</i>";}
+  return out;
+}
 function rubyWord(w){
   var entry=null;
   for(var i=0;i<RUBY_WORDS.length;i++){if(RUBY_WORDS[i][0]===w){entry=RUBY_WORDS[i];break;}}
   if(!entry)return esc(w);
   var out="";
-  for(var j=0;j<w.length;j++){out+="<ruby>"+esc(w[j])+"<rt>"+entry[1][j]+"</rt></ruby>";}
+  for(var j=0;j<w.length;j++){out+='<span class="zyu"><span class="zyu-ch">'+esc(w[j])+'</span><span class="zyu-ph">'+zyPh(entry[1][j])+'</span></span>';}
   return out;
 }
 function fmt(s){
   var e=esc(s);
   return e.replace(RUBY_RE,function(m){return rubyWord(m);});
 }
-function stripRuby(s){return String(s).replace(/<ruby>(.*?)<rt>.*?<\/rt><\/ruby>/g,"$1");}
+function stripRuby(s){return String(s).replace(/<span class="zyu"><span class="zyu-ch">(.*?)<\/span><span class="zyu-ph">.*?<\/span><\/span>/g,"$1").replace(/<ruby>(.*?)<rt>.*?<\/rt><\/ruby>/g,"$1");}
 
 /* ================= 生字資料（已驗證） ================= */
 var LESSONS=[
@@ -537,7 +553,7 @@ var ALL_CHARS=[];
 function candButtonHTML(ch){
   var info=charInfo(ch);
   var zy=info?info[1]:"",wd=info?info[2]:"";
-  return '<button type="button" class="cand-btn" data-ch="'+esc(ch)+'"><span class="cand-ch">'+esc(ch)+'</span><span class="cand-zy">'+esc(zy)+'</span><span class="cand-wd">'+esc(wd)+'</span></button>';
+  return '<button type="button" class="cand-btn" data-ch="'+esc(ch)+'"><span class="zyu"><span class="zyu-ch">'+esc(ch)+'</span><span class="zyu-ph">'+zyPh(zy)+'</span></span><span class="cand-wd">'+esc(wd)+'</span></button>';
 }
 function renderCandidates(box,results,onPick){
   var h="",i;
@@ -1556,7 +1572,7 @@ function renderChars(){
   var L=LESSONS[curLesson],grid=document.getElementById("charGrid");grid.innerHTML="";
   L.chars.forEach(function(c){
     var b=document.createElement("button");b.type="button";b.className="char-card";
-    b.innerHTML='<span class="ch">'+c[0]+'</span><span class="zy">'+c[1]+'</span><span class="word">'+c[2]
+    b.innerHTML='<span class="zyu"><span class="zyu-ch">'+c[0]+'</span><span class="zyu-ph">'+zyPh(c[1])+'</span></span><span class="word">'+c[2]
       +'</span><span class="tap">🖐️ 點我描寫</span>';
     b.setAttribute("aria-label","打開手寫板描寫「"+c[0]+"」");
     b.addEventListener("click",function(){openWrite(c[0],"🖐️ 描寫「"+c[0]+"」（"+c[1]+"）");});

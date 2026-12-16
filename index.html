@@ -9,60 +9,52 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#fff4f8; --card:#ffffff; --ink:#3d2c4f; --muted:#8a6d9b;
-  --pink:#ff8fab; --pink-soft:#ffe3ec; --blue:#5aa9e6; --blue-soft:#dff0ff;
-  --yellow:#ffc93c; --yellow-soft:#fff3c4; --green:#4caf7d; --green-soft:#dcf5e5;
-  --orange:#f4842b; --orange-soft:#ffead6; --purple:#9b7ede; --purple-soft:#ece4ff;
-  --red:#e63946; --line:#f2c6d8; --soft:#fdf0f5;
-  --shadow:0 10px 28px rgba(255,143,171,.25);
-}
+
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);
+body{margin:0;color:#3d2c4f;
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   font-size:19px;line-height:1.6;
   background:linear-gradient(180deg,#ffe9f3 0%,#e8f4ff 45%,#fff8d9 100%);
-  background-attachment:fixed;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  padding-bottom:0;}
 button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
 .wrap{max-width:980px;margin:0 auto;padding:0 14px 70px}
 .rainbow-bar{height:12px;border-radius:0 0 12px 12px;
   background:linear-gradient(90deg,#ff8fa3,#ffc93c,#7ddb8a,#6ec6ff,#c99aff,#ff8fa3)}
 .hero{text-align:center;padding:26px 16px 20px}
-.hero .stars{font-size:clamp(24px,5vw,34px);letter-spacing:.35em}
-.hero h1{margin:6px 0 4px;font-size:clamp(38px,8.5vw,58px);font-weight:900;line-height:1.15;
+.hero .stars{font-size:29px;letter-spacing:.35em}
+.hero h1{margin:6px 0 4px;font-size:48px;font-weight:900;line-height:1.15;
   background:linear-gradient(90deg,#ff5d8f,#f4842b,#2ea36b,#3d8bfd,#9b7ede);
   -webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin:0;font-size:clamp(18px,4vw,22px);font-weight:700;color:#7a5a8a}
-.scope{background:var(--card);border:3px solid #ffd166;border-radius:22px;
-  padding:14px 18px;font-size:16.5px;line-height:1.75;box-shadow:var(--shadow)}
+.hero p{margin:0;font-size:20px;font-weight:700;color:#7a5a8a}
+.scope{background:#ffffff;border:3px solid #ffd166;border-radius:22px;
+  padding:14px 18px;font-size:16.5px;line-height:1.75;box-shadow:0 10px 28px rgba(255,143,171,.25)}
 .scope b{color:#d6336c}
-.top-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 12px}
+.top-actions{display:block;margin:16px 0 12px}
 @media(max-width:560px){.top-actions{grid-template-columns:1fr}}
-.big-btn{border:0;border-radius:24px;padding:18px 20px;text-align:left;min-height:92px;
+.big-btn{display:block;width:100%;margin-bottom:12px;border:0;border-radius:24px;padding:18px 20px;text-align:left;min-height:92px;
   font-size:27px;font-weight:900;line-height:1.3;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .big-btn small{display:block;font-size:16.5px;font-weight:600;margin-top:3px}
 .big-btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
-.big-btn[aria-pressed="true"]{outline:4px solid var(--ink);outline-offset:2px}
+.big-btn[aria-pressed="true"]{outline:4px solid #3d2c4f;outline-offset:2px}
 .btn-chi{background:linear-gradient(135deg,#ff8fab,#ff5d8f);color:#fff}
 .btn-math{background:linear-gradient(135deg,#5aa9e6,#3d8bfd);color:#fff}
 .write-open-btn{width:100%;border:0;border-radius:24px;min-height:84px;
   background:linear-gradient(135deg,#ffd166,#ffb703);color:#5c3d00;
-  font-size:clamp(25px,5.5vw,33px);font-weight:900;box-shadow:0 6px 0 #d99a06;
+  font-size:29px;font-weight:900;box-shadow:0 6px 0 #d99a06;
   padding:14px 18px;line-height:1.35}
 .write-open-btn small{display:block;font-size:16.5px;font-weight:700}
 .write-open-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #d99a06}
-.sub-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sub-actions{display:-webkit-flex;display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .sub-actions button,.sub-actions a{flex:1 1 150px;min-height:58px;border-radius:999px;
-  border:3px solid #ffd6e5;background:var(--card);color:var(--ink);
-  font-size:19px;font-weight:800;text-decoration:none;display:inline-flex;
+  border:3px solid #ffd6e5;background:#ffffff;color:#3d2c4f;
+  font-size:19px;font-weight:800;text-decoration:none;display:-webkit-inline-flex;display:inline-flex;
   align-items:center;justify-content:center;padding:10px 14px;text-align:center}
-.sub-actions button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.sub-actions button[aria-pressed="true"]{background:#ff8fab;border-color:#ff8fab;color:#fff}
 section{margin-top:30px}
-section>h2{font-size:clamp(25px,4.5vw,33px);font-weight:900;margin:0 0 4px}
-section>.sub{color:var(--muted);margin:0 0 14px;font-size:17px}
-.card{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:22px;border:3px solid #ffe3ec}
+section>h2{font-size:29px;font-weight:900;margin:0 0 4px}
+section>.sub{color:#8a6d9b;margin:0 0 14px;font-size:17px}
+.card{background:#ffffff;border-radius:26px;box-shadow:0 10px 28px rgba(255,143,171,.25);padding:22px;border:3px solid #ffe3ec}
 @media(max-width:640px){.card{padding:17px 14px}}
 .hidden{display:none!important}
 ruby rt{font-size:.55em;color:#c2410c;font-weight:700}
@@ -72,22 +64,22 @@ ruby rt{font-size:.55em;color:#c2410c;font-weight:700}
   box-shadow:0 14px 36px rgba(255,180,0,.22);padding:26px 26px 30px}
 @media(max-width:640px){.sheet{padding:20px 14px 26px}}
 .sheet-head{text-align:center;padding-bottom:14px;border-bottom:3px dashed #ffd166}
-.sheet-title{font-size:clamp(26px,5.5vw,36px);font-weight:900;color:#d6336c}
+.sheet-title{font-size:31px;font-weight:900;color:#d6336c}
 .sheet-range{color:#8a6d9b;font-size:16px;margin-top:6px;font-weight:700}
 .score-box{display:none;margin:18px 0 4px;border:3.5px solid #ff8fab;border-radius:20px;
   padding:16px 18px;background:linear-gradient(135deg,#fff0f5,#fff8d9);color:#5c2a4d}
 .score-box.show{display:block}
-.score-box .total{font-size:clamp(30px,6.5vw,42px);font-weight:900;color:#d6336c;line-height:1.25}
+.score-box .total{font-size:36px;font-weight:900;color:#d6336c;line-height:1.25}
 .score-box .total small{font-size:19px;color:#5c2a4d}
-.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
-.score-grid div{background:#fff;border:2px solid #ffc2d4;border-radius:12px;padding:8px 11px;font-size:16.5px;font-weight:700}
+.score-grid{display:block;margin-top:12px}
+.score-grid div{display:inline-block;width:46%;vertical-align:top;margin:0 2% 8px 0;background:#fff;border:2px solid #ffc2d4;border-radius:12px;padding:8px 11px;font-size:16.5px;font-weight:700}
 .score-grid b{color:#d6336c;font-size:19px}
 .wrong-list{margin-top:13px;font-size:16.5px;line-height:1.75}
 .wrong-list h4{margin:0 0 5px;font-size:18px}
 .wrong-list li{margin-bottom:4px}
 .wrong-list .ans{color:#12805c;font-weight:900}
 .exam-sec{margin-top:28px}
-.exam-sec>h3{font-size:clamp(22px,4.6vw,28px);font-weight:900;
+.exam-sec>h3{font-size:25px;font-weight:900;
   margin:0 0 4px;border-bottom:3px dashed #ffd6e5;padding-bottom:8px}
 .exam-sec>h3 .pts{color:#d6336c;font-size:.78em;margin-left:8px;white-space:nowrap}
 .exam-sec>.sec-note{color:#8a6d9b;font-size:16px;margin:5px 0 12px;font-weight:700}
@@ -99,16 +91,16 @@ ruby rt{font-size:.55em;color:#c2410c;font-weight:700}
 .q.graded-bad .mark{display:block;color:#e63946}
 .q.graded-ok{box-shadow:inset 0 0 0 3px #9fd8bf}
 .q.graded-bad{box-shadow:inset 0 0 0 3px #f3b3b3}
-.qtext{font-size:clamp(20px,4.3vw,24px);font-weight:700;line-height:1.9;padding-right:36px}
+.qtext{font-size:22px;font-weight:700;line-height:1.9;padding-right:36px}
 .qtext .zy{color:#3d8bfd;letter-spacing:.1em;white-space:nowrap}
 .passage{background:#fff8d9;border:2px solid #ffe08a;border-radius:16px;
-  padding:16px 18px;font-size:clamp(19px,4vw,22px);line-height:2;margin-bottom:14px;text-indent:2em}
+  padding:16px 18px;font-size:20px;line-height:2;margin-bottom:14px;text-indent:2em}
 .passage.no-indent{text-indent:0}
 .char-input{width:76px;height:64px;font-size:34px;font-weight:900;text-align:center;
-  border:3px solid #9b7ede;border-radius:12px;background:#fff;color:var(--ink);
+  border:3px solid #9b7ede;border-radius:12px;background:#fff;color:#3d2c4f;
   vertical-align:middle;margin:0 6px}
 .punct-select{min-height:52px;font-size:23px;font-weight:900;text-align:center;
-  border:2.5px solid var(--orange);border-radius:12px;background:#fff7ec;color:#8a3c00;
+  border:2.5px solid #f4842b;border-radius:12px;background:#fff7ec;color:#8a3c00;
   padding:4px 6px;margin:2px 3px;vertical-align:middle}
 .q.punct-q{display:inline;padding:0;margin:0;background:none!important;box-shadow:none!important}
 .q.punct-q .mark{position:static;font-size:30px;vertical-align:middle}
@@ -116,12 +108,12 @@ ruby rt{font-size:.55em;color:#c2410c;font-weight:700}
 .q.punct-q .explain{display:none!important}
 .q.punct-q.graded-ok .punct-select{border-color:#12805c;background:#e2f6ec;color:#0b5c40}
 .q.punct-q.graded-bad .punct-select{border-color:#e63946;background:#fde8e8;color:#8c1d1d}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opts{display:block;margin-top:12px}
 @media(max-width:640px){.opts{grid-template-columns:1fr}}
-.opt{display:flex;align-items:center;gap:11px;background:#fff;border:2.5px solid #ffd6e5;
+.opt{display:block;width:100%;margin-bottom:10px;background:#fff;border:2.5px solid #ffd6e5;
   border-radius:16px;padding:12px 14px;min-height:60px;font-size:20px;font-weight:700;cursor:pointer;line-height:1.5}
 .opt input{width:26px;height:26px;flex:0 0 auto;accent-color:#ff5d8f}
-.opt:has(input:checked){border-color:#ff5d8f;background:#ffe3ec}
+.opt.checked{border-color:#ff5d8f;background:#ffe3ec}
 .opt.is-correct{border-color:#12805c;background:#e2f6ec;color:#0b5c40}
 .opt.is-wrong{border-color:#e63946;background:#fde8e8;color:#8c1d1d}
 .explain{display:none;margin-top:11px;font-size:17.5px;line-height:1.7;border-radius:12px;padding:10px 13px}
@@ -132,18 +124,18 @@ ruby rt{font-size:.55em;color:#c2410c;font-weight:700}
 .q-write-btn{margin-top:11px;min-height:56px;border-radius:999px;border:2.5px solid #f0a500;
   background:#fff3cf;color:#5c3d00;font-size:19px;font-weight:900;padding:9px 18px}
 .sentence-input{width:100%;min-height:64px;font-size:22px;line-height:1.6;border:2.5px solid #ffd6e5;
-  border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink);margin-top:10px}
+  border-radius:14px;padding:12px 14px;background:#fff;color:#3d2c4f;margin-top:10px}
 .self-row{display:none;gap:10px;flex-wrap:wrap;margin-top:10px}
-.q.graded-ok .self-row,.q.graded-bad .self-row{display:flex}
+.q.graded-ok .self-row,.q.graded-bad .self-row{display:-webkit-flex;display:flex}
 .self-row button{min-height:52px;border-radius:12px;font-size:17.5px;font-weight:800;padding:8px 16px;
-  border:2.5px solid #ffd6e5;background:#fff;color:var(--ink)}
+  border:2.5px solid #ffd6e5;background:#fff;color:#3d2c4f}
 .self-row button[aria-pressed="true"]{border-color:#12805c;background:#e2f6ec;color:#0b5c40}
 /* 連連看 */
-.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:6px}
-.match-col{display:grid;gap:12px;align-content:start}
-.match-btn{min-height:64px;border-radius:16px;border:2.5px solid #ffd6e5;background:#fff;
-  font-size:22px;font-weight:800;color:var(--ink);padding:10px}
-.match-btn.sel{border-color:var(--orange);background:#fff1e3}
+.match-grid{display:block;margin-top:6px}
+.match-col{display:inline-block;width:46%;vertical-align:top;margin-right:2%}
+.match-btn{display:block;width:100%;margin-bottom:12px;min-height:64px;border-radius:16px;border:2.5px solid #ffd6e5;background:#fff;
+  font-size:22px;font-weight:800;color:#3d2c4f;padding:10px}
+.match-btn.sel{border-color:#f4842b;background:#fff1e3}
 .match-btn.paired{border-color:#3d8bfd;background:#e8f3fc}
 .match-btn .tag{display:block;font-size:16px;color:#3d8bfd;font-weight:800}
 .match-btn.pair-ok{border-color:#12805c;background:#e2f6ec}
@@ -153,42 +145,42 @@ ruby rt{font-size:.55em;color:#c2410c;font-weight:700}
   font-variant-numeric:tabular-nums;letter-spacing:.22em;margin:6px 0 2px 8px}
 .vertical .row{text-align:right;white-space:nowrap}
 .vertical .op{float:left;letter-spacing:0}
-.vertical .line{border-top:4px solid var(--ink);margin:4px 0 8px}
+.vertical .line{border-top:4px solid #3d2c4f;margin:4px 0 8px}
 .vertical .ans-input{width:150px;height:62px;font-size:36px;font-weight:900;text-align:right;
-  border:3px dashed var(--orange);border-radius:12px;background:#fff7ec;color:var(--ink);padding-right:12px}
+  border:3px dashed #f4842b;border-radius:12px;background:#fff7ec;color:#3d2c4f;padding-right:12px}
 .num-input{width:150px;height:60px;font-size:30px;font-weight:900;text-align:center;
-  border:3px dashed var(--orange);border-radius:12px;background:#fff7ec;color:var(--ink);
+  border:3px dashed #f4842b;border-radius:12px;background:#fff7ec;color:#3d2c4f;
   vertical-align:middle;margin:0 6px}
-.area-vis{display:flex;gap:34px;flex-wrap:wrap;margin:10px 0 4px}
+.area-vis{display:-webkit-flex;display:flex;gap:34px;flex-wrap:wrap;margin:10px 0 4px}
 .area-fig{text-align:center;font-weight:900;font-size:19px}
-.area-grid{display:grid;gap:3px;margin-bottom:5px}
-.area-grid i{width:32px;height:32px;background:#ffd9a8;border:2px solid #d98a1f;border-radius:5px;display:block}
+.area-grid{display:block;margin-bottom:5px}
+.area-grid i{display:inline-block;width:32px;height:32px;background:#ffd9a8;border:2px solid #d98a1f;border-radius:5px;margin:0 3px 3px 0}
 .area-grid.blue i{background:#bfe1f8;border-color:#3d8bfd}
 .submit-zone{margin-top:32px;border-top:3px dashed #ffd166;padding-top:20px;text-align:center}
 .submit-btn{width:100%;min-height:82px;border:0;border-radius:22px;
   background:linear-gradient(135deg,#ff5d8f,#ff8fab);color:#fff;
-  font-size:clamp(26px,5.5vw,33px);font-weight:900;box-shadow:0 6px 0 #c22e5c;padding:14px}
+  font-size:29px;font-weight:900;box-shadow:0 6px 0 #c22e5c;padding:14px}
 .submit-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c22e5c}
 .again-btn{width:100%;min-height:76px;border:0;border-radius:22px;
   background:linear-gradient(135deg,#5aa9e6,#3d8bfd);color:#fff;
   font-size:26px;font-weight:900;box-shadow:0 6px 0 #2b5ea8;padding:14px;margin-top:12px;display:none}
 .again-btn.show{display:block}
-.warn{display:none;background:#fff1e3;border:2.5px solid var(--orange);color:#7a4200;
+.warn{display:none;background:#fff1e3;border:2.5px solid #f4842b;color:#7a4200;
   border-radius:16px;padding:13px 16px;font-size:19px;font-weight:800;margin-bottom:14px;text-align:left}
 .warn.show{display:block}
 .progress-note{color:#8a6d9b;font-weight:700;font-size:16.5px;margin-top:10px}
 
 /* ===== 每天練習 ===== */
-.pill{background:var(--yellow-soft);border:2px solid #ffd166;border-radius:999px;padding:5px 15px;font-weight:800;font-size:17px}
-.daily-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.pill{background:#fff3c4;border:2px solid #ffd166;border-radius:999px;padding:5px 15px;font-weight:800;font-size:17px}
+.daily-top{display:-webkit-flex;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .daily-top .score-now{margin-left:auto;font-weight:900;color:#d6336c;font-size:21px}
-.bar{height:15px;background:var(--soft);border:2px solid #ffd6e5;border-radius:999px;overflow:hidden;margin-bottom:18px}
+.bar{height:15px;background:#fdf0f5;border:2px solid #ffd6e5;border-radius:999px;overflow:hidden;margin-bottom:18px}
 .bar>div{height:100%;width:0;background:linear-gradient(90deg,#ff8fab,#ffc93c);transition:width .3s}
-.daily-q{font-size:clamp(23px,4.8vw,30px);font-weight:800;line-height:1.65;margin-bottom:16px}
-.daily-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.daily-q{font-size:26px;font-weight:800;line-height:1.65;margin-bottom:16px}
+.daily-opts{display:block}
 @media(max-width:640px){.daily-opts{grid-template-columns:1fr}}
-.daily-opt{min-height:68px;border-radius:18px;border:3px solid #ffd6e5;background:var(--soft);
-  color:var(--ink);font-size:22px;font-weight:800;padding:13px;text-align:left}
+.daily-opt{display:block;width:100%;margin-bottom:12px;min-height:68px;border-radius:18px;border:3px solid #ffd6e5;background:#fdf0f5;
+  color:#3d2c4f;font-size:22px;font-weight:800;padding:13px;text-align:left}
 .daily-opt.correct{background:#e2f6ec;border-color:#12805c;color:#0b5c40}
 .daily-opt.wrong{background:#fde8e8;border-color:#e63946;color:#8c1d1d}
 .feedback{display:none;margin-top:16px;border-radius:18px;padding:15px 17px;font-size:19px;line-height:1.7}
@@ -196,76 +188,80 @@ ruby rt{font-size:.55em;color:#c2410c;font-weight:700}
 .feedback.good{background:#e2f6ec;color:#0b5c40}
 .feedback.bad{background:#fff1e3;color:#7a4200}
 .next-btn{display:none;margin-top:14px;width:100%;border:0;border-radius:18px;min-height:68px;
-  background:var(--orange);color:#fff;font-size:24px;font-weight:900;box-shadow:0 5px 0 #a63e00}
+  background:#f4842b;color:#fff;font-size:24px;font-weight:900;box-shadow:0 5px 0 #a63e00}
 .next-btn.show{display:block}
 .daily-result{text-align:center}
-.daily-result .big{font-size:clamp(34px,8vw,52px);font-weight:900;color:#d6336c}
+.daily-result .big{font-size:43px;font-weight:900;color:#d6336c}
 
 /* ===== 生字卡 / 地圖 ===== */
-.lesson-pills{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
-.lesson-pills button{border:2.5px solid #ffd6e5;background:var(--card);color:var(--ink);
+.lesson-pills{display:-webkit-flex;display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+.lesson-pills button{border:2.5px solid #ffd6e5;background:#ffffff;color:#3d2c4f;
   border-radius:999px;padding:11px 17px;font-size:18px;font-weight:800;min-height:54px}
-.lesson-pills button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
-.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:12px}
-.char-card{border:2.5px solid #ffd6e5;background:var(--card);border-radius:20px;
-  padding:13px 5px 10px;text-align:center;color:var(--ink);min-height:126px}
+.lesson-pills button[aria-pressed="true"]{background:#ff8fab;border-color:#ff8fab;color:#fff}
+.char-grid{display:block}
+.char-card{display:inline-block;width:104px;vertical-align:top;margin:0 6px 12px 0;border:2.5px solid #ffd6e5;background:#ffffff;border-radius:20px;
+  padding:13px 5px 10px;text-align:center;color:#3d2c4f;min-height:126px}
 .char-card .ch{font-size:50px;font-weight:900;line-height:1.15;display:block}
 .char-card .zy{color:#3d8bfd;font-weight:800;font-size:17px;letter-spacing:.12em;display:block}
-.char-card .word{color:var(--muted);font-size:16px;display:block}
-.char-card .tap{font-size:14.5px;font-weight:800;color:var(--orange);display:block;margin-top:3px}
-.char-note{color:var(--muted);font-size:16.5px;margin:14px 0 0}
-.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.char-card .word{color:#8a6d9b;font-size:16px;display:block}
+.char-card .tap{font-size:14.5px;font-weight:800;color:#f4842b;display:block;margin-top:3px}
+.char-note{color:#8a6d9b;font-size:16.5px;margin:14px 0 0}
+.map-grid{display:block}
 @media(max-width:720px){.map-grid{grid-template-columns:1fr}}
 .map-col h3{font-size:23px;margin:0 0 12px}
-.map-item{display:flex;gap:11px;align-items:center;background:var(--soft);border-radius:14px;
+.map-item{display:-webkit-flex;display:flex;gap:11px;align-items:center;background:#fdf0f5;border-radius:14px;
   padding:11px 14px;margin-bottom:9px;font-size:18.5px;font-weight:700}
-.map-item .no{flex:0 0 auto;background:var(--pink);color:#fff;border-radius:9px;
+.map-item .no{flex:0 0 auto;background:#ff8fab;color:#fff;border-radius:9px;
   min-width:52px;text-align:center;padding:2px 8px;font-size:16px;font-weight:900}
 .map-col.math .no{background:#5aa9e6}
 .map-item.locked{opacity:.62}
 .map-item.locked .no{background:#c9a9c4}
-.map-item .later{margin-left:auto;font-size:15px;color:var(--muted);font-weight:700;white-space:nowrap}
-footer{margin-top:36px;color:var(--muted);font-size:16px;line-height:1.8;
-  background:var(--card);border-radius:22px;padding:18px 22px;box-shadow:var(--shadow);border:3px solid #ffe3ec}
-footer b{color:var(--ink)}
+.map-item .later{margin-left:auto;font-size:15px;color:#8a6d9b;font-weight:700;white-space:nowrap}
+footer{margin-top:36px;color:#8a6d9b;font-size:16px;line-height:1.8;
+  background:#ffffff;border-radius:22px;padding:18px 22px;box-shadow:0 10px 28px rgba(255,143,171,.25);border:3px solid #ffe3ec}
+footer b{color:#3d2c4f}
 
 /* ===== 手寫板（田字格） ===== */
 .board-card.flash{animation:flashRing 1s ease-in-out 2}
 @keyframes flashRing{0%,100%{box-shadow:0 0 0 0 rgba(244,132,43,0)}50%{box-shadow:0 0 0 9px rgba(244,132,43,.55)}}
-.trace-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.trace-row{display:-webkit-flex;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .trace-row label{font-weight:900;font-size:18px}
 .trace-row select{flex:1 1 210px;min-height:58px;font-size:20px;font-weight:700;
-  border:2.5px solid #ffd6e5;border-radius:13px;padding:9px 12px;background:#fff;color:var(--ink)}
-.board{position:relative;width:min(100%,520px);aspect-ratio:1/1;margin:0 auto;
+  border:2.5px solid #ffd6e5;border-radius:13px;padding:9px 12px;background:#fff;color:#3d2c4f}
+.board{position:relative;width:100%;max-width:520px;height:320px;margin:0 auto;
   background:#fff;border:5px solid #e8820e;border-radius:18px;
   overflow:hidden;touch-action:none}
-.board.modal-board{width:min(100%,520px,calc(100dvh - 360px));min-width:250px}
 .cross-v{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#f0b26a;pointer-events:none;z-index:1}
 .cross-h{position:absolute;top:50%;left:0;right:0;height:3px;margin-top:-1.5px;background:#f0b26a;pointer-events:none;z-index:1}
-.trace{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2;
-  font-size:min(70vw,340px);font-weight:900;color:rgba(90,120,150,.22);line-height:1;user-select:none;-webkit-user-select:none}
-.board canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:3;
+.trace{position:absolute;top:0;right:0;bottom:0;left:0;display:block;text-align:center;line-height:320px;pointer-events:none;z-index:2;
+  font-size:260px;font-weight:900;color:rgba(90,120,150,.22);line-height:1;user-select:none;-webkit-user-select:none}
+.board canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;touch-action:none;z-index:3;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.tool-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px;justify-content:center}
-.tool{border:2.5px solid #ffd6e5;background:#fff;color:var(--ink);border-radius:14px;
-  min-height:60px;padding:9px 17px;font-size:20px;font-weight:900;display:inline-flex;align-items:center;gap:9px}
+.tool-row{display:-webkit-flex;display:flex;gap:10px;flex-wrap:wrap;margin-top:13px;justify-content:center}
+.tool{border:2.5px solid #ffd6e5;background:#fff;color:#3d2c4f;border-radius:14px;
+  min-height:60px;padding:9px 17px;font-size:20px;font-weight:900;display:-webkit-inline-flex;display:inline-flex;align-items:center;gap:9px}
 .tool .dot{width:26px;height:26px;border-radius:50%;display:inline-block;border:2px solid rgba(0,0,0,.18)}
-.tool[aria-pressed="true"]{border-color:var(--orange);background:#fff1e3;color:#7a4200}
+.tool[aria-pressed="true"]{border-color:#f4842b;background:#fff1e3;color:#7a4200}
 .tool.danger{color:#e63946}
 .board-tip{text-align:center;color:#8a6d9b;font-size:16px;font-weight:700;margin:11px 0 0}
 
-/* ===== 全螢幕手寫板 modal（最簡單的 class 切換，不鎖捲動、不聚焦） ===== */
-.modal{position:fixed;inset:0;z-index:9999;background:rgba(60,20,60,.55);
-  display:none;align-items:center;justify-content:center;
-  padding:max(env(safe-area-inset-top,0px),10px) 10px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),10px)}
-.modal.open{display:flex}
-.modal-box{background:#fffdf7;color:#1d2733;border-radius:26px;width:min(640px,100%);
-  max-height:100%;overflow-y:auto;padding:16px 16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.modal-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.modal-head h2{margin:0;font-size:clamp(23px,5vw,30px);font-weight:900;flex:1;line-height:1.3}
-.close-btn{flex:0 0 auto;min-height:64px;min-width:128px;border:0;border-radius:16px;
-  background:#e63946;color:#fff;font-size:22px;font-weight:900;padding:10px 18px;box-shadow:0 4px 0 #a11e2a}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== v4：手寫辨識（舊 iPad：固定高度、不用 aspect-ratio / modal） ===== */
+.mini-pad{margin-top:14px;border:3px dashed #ffb703;border-radius:18px;padding:14px;background:#fffdf6}
+.mini-head{font-size:19px;font-weight:900;color:#8a3c00;margin-bottom:10px}
+.board.mini{height:200px;max-width:340px}
+.cand-row{margin-top:12px}
+.cand-btn{display:inline-block;min-width:64px;min-height:64px;border:3px solid #ff8fab;background:#fff;border-radius:16px;margin:0 8px 8px 0;padding:6px 10px;vertical-align:top}
+.cand-ch{display:block;font-size:34px;font-weight:900;line-height:1.1;color:#3d2c4f}
+.cand-zy{display:block;font-size:15px;font-weight:700;color:#3d8bfd}
+.cand-wd{display:block;font-size:14px;color:#8a6d9b}
+.cand-none{min-width:100px;font-size:19px;font-weight:900;color:#8a6d9b}
+.recog-hint{font-size:17px;font-weight:700;color:#8a6d9b;margin:10px 0 4px}
+.recog-result{font-size:20px;font-weight:900;color:#12805c;margin-top:8px}
+.all-chars{margin-top:10px}
+.all-chars .cand-btn{min-width:56px;min-height:56px}
+.all-chars .cand-ch{font-size:28px}
 </style>
 </head>
 <body>
@@ -284,7 +280,7 @@ footer b{color:var(--ink)}
     <button class="big-btn btn-chi" id="btnChiExam" aria-pressed="true">📖 國語小挑戰<small>生字・標點・故事・造句・滿分 100 分・35 題</small></button>
     <button class="big-btn btn-math" id="btnMathExam" aria-pressed="false">🔢 數學小挑戰<small>直式加減・量長度・滿分 100 分・20 題</small></button>
   </div>
-  <button class="write-open-btn" id="btnWriteTop" type="button">🖐️ 打開手寫板<small>點一下跳出全螢幕田字格，用手指寫字</small></button>
+  <button class="write-open-btn" id="btnWriteTop" type="button">✍️ 去手寫樂園寫字<small>不用跳出新視窗，直接在下面的格子寫</small></button>
 
   <div class="sub-actions">
     <button id="btnDaily" type="button" aria-pressed="false">⭐ 每天練習 10 題（暖身）</button>
@@ -311,9 +307,19 @@ footer b{color:var(--ink)}
         <button class="tool" type="button" data-color="#d92b2b" aria-pressed="false"><span class="dot" style="background:#d92b2b"></span>紅筆</button>
         <button class="tool" type="button" data-act="eraser" aria-pressed="false">🧽 橡皮擦</button>
         <button class="tool" type="button" data-act="trace" aria-pressed="true">👀 描寫字</button>
+        <button class="tool" type="button" data-act="recog">🔍 看看我寫的是什麼字</button>
         <button class="tool danger" type="button" data-act="clear">🗑️ 全部清除</button>
       </div>
-      <p class="board-tip" id="inlineTip">👆 格子隨時可以寫，不用等按鈕喔！</p>
+      <div class="cand-row" id="inlineCand"></div>
+      <div class="recog-result" id="inlineResult"></div>
+      <button class="tool" type="button" id="inlineAllBtn" style="margin-top:10px">🔤 都不是？看看全部生字</button>
+      <div class="all-chars" id="inlineAllChars" style="display:none"></div>
+            <div style="text-align:center;margin-top:12px"><button class="tool" type="button" id="inlineRecogBtn">🔍 看看我寫的是什麼字</button></div>
+      <div class="cand-row" id="inlineCand"></div>
+      <div class="recog-result" id="inlineResult"></div>
+      <button class="tool" type="button" id="inlineAllBtn" style="margin-top:10px">🔤 都不是？看看全部生字</button>
+      <div class="all-chars" id="inlineAllChars" style="display:none"></div>
+<p class="board-tip" id="inlineTip">👆 格子隨時可以寫，不用等按鈕喔！</p>
     </div>
   </section>
 
@@ -343,7 +349,7 @@ footer b{color:var(--ink)}
 
   <section id="chars">
     <h2>🔤 生字卡</h2>
-    <p class="sub">點一張生字卡，就會直接打開全螢幕手寫板描寫那個字。</p>
+    <p class="sub">點一張生字卡，就會把那個字送到手寫樂園描寫。</p>
     <div class="lesson-pills" id="lessonPills"></div>
     <div class="char-grid" id="charGrid"></div>
     <p class="char-note" id="charNote"></p>
@@ -365,36 +371,14 @@ footer b{color:var(--ink)}
   </footer>
 </div>
 
-<!-- 全螢幕手寫板 -->
-<div class="modal" id="writeModal" role="dialog" aria-modal="true" aria-label="手寫板">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h2 id="writeTitle">🖐️ 手寫板</h2>
-      <button class="close-btn" id="writeClose" type="button">✕ 關閉</button>
-    </div>
-    <div class="trace-row">
-      <label for="traceSelectModal">要描的字：</label>
-      <select id="traceSelectModal"></select>
-    </div>
-    <div class="board modal-board" id="boardModal">
-      <div class="cross-v"></div><div class="cross-h"></div>
-      <div class="trace" id="traceModal" aria-hidden="true"></div>
-      <canvas id="padModal" role="img" tabindex="0" aria-label="手寫田字格，用手指寫字"></canvas>
-    </div>
-    <div class="tool-row" id="toolsModal" role="group" aria-label="筆的顏色">
-      <button class="tool" type="button" data-color="#1d2733" aria-pressed="true"><span class="dot" style="background:#1d2733"></span>黑筆</button>
-      <button class="tool" type="button" data-color="#1463a8" aria-pressed="false"><span class="dot" style="background:#1463a8"></span>藍筆</button>
-      <button class="tool" type="button" data-color="#d92b2b" aria-pressed="false"><span class="dot" style="background:#d92b2b"></span>紅筆</button>
-      <button class="tool" type="button" data-act="eraser" aria-pressed="false">🧽 橡皮擦</button>
-      <button class="tool" type="button" data-act="trace" aria-pressed="true">👀 描寫字</button>
-      <button class="tool danger" type="button" data-act="clear">🗑️ 全部清除</button>
-    </div>
-    <p class="board-tip">用手指在格子裡慢慢寫。寫完按右上角「✕ 關閉」回到題目。</p>
-  </div>
-</div>
-
 <script>
 "use strict";
+/* 舊 iPad（iOS 12）沒有 NodeList.forEach，先補上 */
+if(window.NodeList&&!NodeList.prototype.forEach){NodeList.prototype.forEach=Array.prototype.forEach;}
+function eachList(list,fn){for(var _i=0;_i<list.length;_i++){fn(list[_i],_i);}}
+function closestEl(el,cls){var n=el;while(n&&n.nodeType===1){if((" "+n.className+" ").indexOf(" "+cls+" ")>-1)return n;n=n.parentNode;}return null;}
+function fireInput(el){var ev=null;try{if(document.createEvent){ev=document.createEvent("Event");ev.initEvent("input",true,true);el.dispatchEvent(ev);}}catch(err){}}
+
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function shuffled(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function pickN(a,n){return shuffled(a).slice(0,n);}
@@ -459,7 +443,126 @@ var CHI_LATER=["國王的新衣裳","「聰明」的小熊","大象有多重？"
 var MATH_UNITS=["200 以內的數","二位數直式加減","量長度","加減關係與應用","面積大小比較","兩步驟加減"];
 var MATH_LATER=["2、5、4、8 的乘法","幾時幾分","3、6、9、7 的乘法","容量與重量"];
 
-/* ================= 手寫板（兩塊：全螢幕 modal＋一直看得到的中段板） ================= */
+
+/* ================= 手寫辨識（離線，不用網路、不打 API） ================= */
+/* 做法：用系統字型把 56 個課內生字印在 120x120 小畫布上，取 20x20 墨水格當模板；
+   小孩寫的字也畫成同樣的格子比對（1 - |差|/和），再加筆畫數加分，排出前 5 名。
+   辨識結果一定是候選字，要小孩點一下才填進答案，絕不直接當答案送出。 */
+var CHAR_STROKES={
+ "年":6,"希":7,"望":11,"坐":7,"位":7,"全":6,"蛋":11,"煎":13,"圓":10,"番":12,
+ "巷":9,"叔":8,"貓":11,"屋":9,"捧":11,"運":12,"動":6,"飄":15,"熱":10,"鬧":10,
+ "竹":6,"籃":16,"鄉":9,"南":9,"暑":12,"跨":13,"等":12,"帶":9,"假":11,"識":7,
+ "活":9,"捕":10,"近":7,"原":10,"叫":5,"邊":5,"吹":7,"划":6,
+ "鎮":15,"餅":9,"節":5,"因":6,"此":6,"進":7,"排":11,"遠":13,"色":6,"愛":10,
+ "月":4,"乾":11,"甜":11,"客":9,"買":12,"親":9,"如":6,"意":13
+};
+var HWREC={built:false,templates:{},grid:20};
+function hwGridFromCanvas(cv){
+  var ctx=cv.getContext("2d");
+  var w=cv.width,h=cv.height,img=null;
+  try{img=ctx.getImageData(0,0,w,h);}catch(err){return null;}
+  var d=img.data,minX=w,minY=h,maxX=-1,maxY=-1,x,y,i;
+  for(y=0;y<h;y++){for(x=0;x<w;x++){i=(y*w+x)*4;if(d[i+3]>40){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}}}
+  var g=HWREC.grid,out=[],gy,gx;
+  for(gy=0;gy<g;gy++){out.push([]);for(gx=0;gx<g;gx++)out[gy].push(0);}
+  if(maxX<0)return out;
+  var bw=maxX-minX+1,bh=maxY-minY+1,side=bw>bh?bw:bh;
+  var cell=side/g;
+  var ox=minX-(side-bw)/2,oy=minY-(side-bh)/2;
+  for(y=0;y<h;y++){for(x=0;x<w;x++){i=(y*w+x)*4;if(d[i+3]>40){
+    gx=Math.floor((x-ox)/cell);gy=Math.floor((y-oy)/cell);
+    if(gx>=0&&gx<g&&gy>=0&&gy<g){out[gy][gx]+=1;}
+  }}}
+  var mx=0;
+  for(gy=0;gy<g;gy++){for(gx=0;gx<g;gx++){if(out[gy][gx]>mx)mx=out[gy][gx];}}
+  if(mx>0){for(gy=0;gy<g;gy++){for(gx=0;gx<g;gx++){out[gy][gx]=out[gy][gx]/mx;}}}
+  return out;
+}
+function hwBuildTemplates(){
+  if(HWREC.built)return;
+  var cv=document.createElement("canvas");cv.width=120;cv.height=120;
+  var ctx=cv.getContext("2d");
+  var ch;
+  for(ch in CHAR_STROKES){
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,120,120);ctx.restore();
+    ctx.fillStyle="#000";
+    ctx.font="bold 100px 'PingFang TC','Heiti TC','Noto Sans TC',sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(ch,60,64);
+    var g=hwGridFromCanvas(cv);
+    if(g)HWREC.templates[ch]=g;
+  }
+  HWREC.built=true;
+}
+function hwScore(a,b){
+  var g=HWREC.grid,num=0,den=0,x,y;
+  for(y=0;y<g;y++){for(x=0;x<g;x++){num+=Math.abs(a[y][x]-b[y][x]);den+=a[y][x]+b[y][x];}}
+  return den>0?1-num/den:0;
+}
+/* strokes: [{x:0-100,y:0-100}...] 陣列（座標以板子寬高正規化過） */
+function hwRecognise(strokes){
+  hwBuildTemplates();
+  if(!strokes||strokes.length===0)return [];
+  var cv=document.createElement("canvas");cv.width=120;cv.height=120;
+  var ctx=cv.getContext("2d");
+  ctx.strokeStyle="#000";ctx.lineWidth=12;ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.fillStyle="#000";
+  var i,j,s;
+  for(i=0;i<strokes.length;i++){
+    s=strokes[i];if(s.length<1)continue;
+    if(s.length===1){ctx.beginPath();ctx.arc(s[0].x*1.2,s[0].y*1.2,7,0,Math.PI*2);ctx.fill();continue;}
+    ctx.beginPath();ctx.moveTo(s[0].x*1.2,s[0].y*1.2);
+    for(j=1;j<s.length;j++)ctx.lineTo(s[j].x*1.2,s[j].y*1.2);
+    ctx.stroke();
+  }
+  var g=hwGridFromCanvas(cv);
+  if(!g)return [];
+  var res=[],ch,sc,diff,bonus;
+  for(ch in HWREC.templates){
+    sc=hwScore(g,HWREC.templates[ch]);
+    diff=Math.abs(strokes.length-CHAR_STROKES[ch]);
+    bonus=diff===0?0.12:diff===1?0.06:diff===2?0:-0.06;
+    res.push({ch:ch,score:sc+bonus,raw:sc});
+  }
+  res.sort(function(a,b){return b.score-a.score;});
+  return res.slice(0,5);
+}
+function charInfo(ch){
+  var i,j,cs;
+  for(i=0;i<LESSONS.length;i++){cs=LESSONS[i].chars;for(j=0;j<cs.length;j++){if(cs[j][0]===ch)return cs[j];}}
+  return null;
+}
+var ALL_CHARS=[];
+(function(){var i,j;for(i=0;i<LESSONS.length;i++){for(j=0;j<LESSONS[i].chars.length;j++){ALL_CHARS.push(LESSONS[i].chars[j][0]);}}})();
+function candButtonHTML(ch){
+  var info=charInfo(ch);
+  var zy=info?info[1]:"",wd=info?info[2]:"";
+  return '<button type="button" class="cand-btn" data-ch="'+esc(ch)+'"><span class="cand-ch">'+esc(ch)+'</span><span class="cand-zy">'+esc(zy)+'</span><span class="cand-wd">'+esc(wd)+'</span></button>';
+}
+function renderCandidates(box,results,onPick){
+  var h="",i;
+  if(!results||results.length===0){
+    box.innerHTML='<p class="recog-hint">先在格子裡寫一個字，寫完停一下，就會出現候選字。</p>';
+    return;
+  }
+  h+='<p class="recog-hint">✏️ 你寫的是不是這個字？點一下就填進去了：</p>';
+  for(i=0;i<results.length;i++){h+=candButtonHTML(results[i].ch);}
+  h+='<button type="button" class="cand-btn cand-none" data-ch="">都不是</button>';
+  box.innerHTML=h;
+  eachList(box.querySelectorAll(".cand-btn"),function(b){
+    b.addEventListener("click",function(){onPick(b.getAttribute("data-ch"));});
+  });
+}
+function fillAllCharsBox(box,onPick){
+  var h="",i;
+  for(i=0;i<ALL_CHARS.length;i++){h+=candButtonHTML(ALL_CHARS[i]);}
+  box.innerHTML=h;
+  eachList(box.querySelectorAll(".cand-btn"),function(b){
+    b.addEventListener("click",function(){onPick(b.getAttribute("data-ch"));});
+  });
+}
+
+/* ================= 手寫板（舊 iPad：直接放在頁面裡，不用 modal） ================= */
 function buildTraceOptions(selectEl){
   var o0=document.createElement("option");o0.value="";o0.textContent="✍️ 自由寫（不描字）";
   selectEl.appendChild(o0);
@@ -472,29 +575,34 @@ function buildTraceOptions(selectEl){
     selectEl.appendChild(g);
   });
 }
-function makeBoard(ids){
-  var pad=document.getElementById(ids.pad), pctx=pad.getContext("2d");
-  var traceEl=document.getElementById(ids.trace), selectEl=document.getElementById(ids.select);
-  var toolsRoot=document.getElementById(ids.tools);
-  var st={color:"#1d2733",eraser:false,drawing:false,x:0,y:0,pointerId:null,traceOn:true,ready:false};
-  buildTraceOptions(selectEl);
-  selectEl.addEventListener("change",function(){ setTrace(selectEl.value,true); });
+
+function makeBoard(ids,opts){
+  opts=opts||{};
+  var pad=document.getElementById(ids.pad);
+  if(!pad)return null;
+  var pctx=pad.getContext("2d");
+  var traceEl=ids.trace?document.getElementById(ids.trace):null;
+  var selectEl=ids.select?document.getElementById(ids.select):null;
+  var toolsRoot=ids.tools?document.getElementById(ids.tools):null;
+  var st={color:"#1d2733",eraser:false,drawing:false,x:0,y:0,traceOn:true,ready:false,strokes:[],cur:null,timer:null};
+  if(selectEl){buildTraceOptions(selectEl);selectEl.addEventListener("change",function(){setTrace(selectEl.value,true);});}
   function setTrace(ch,clear){
-    traceEl.textContent=ch||"";
-    traceEl.style.display=(st.traceOn&&ch)?"grid":"none";
-    if(selectEl.value!==ch) selectEl.value=ch;
-    if(clear) clearPad();
+    if(traceEl){traceEl.textContent=ch||"";traceEl.style.display=(st.traceOn&&ch)?"grid":"none";}
+    if(selectEl&&selectEl.value!==ch)selectEl.value=ch;
+    if(clear)clearPad();
   }
   function clearPad(){
     pctx.save();pctx.setTransform(1,0,0,1,0,0);
     pctx.clearRect(0,0,pad.width,pad.height);pctx.restore();
+    st.strokes=[];st.cur=null;
+    if(opts.onClear)opts.onClear();
   }
   function size(){
     var r=pad.getBoundingClientRect();
-    if(r.width<10) return false;
+    if(r.width<10||r.height<10)return false;
     var dpr=window.devicePixelRatio||1;
-    var w=Math.round(r.width*dpr), h=Math.round(r.height*dpr);
-    if(pad.width===w&&pad.height===h&&st.ready) return true;
+    var w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+    if(pad.width===w&&pad.height===h&&st.ready)return true;
     var copy=null;
     if(st.ready&&pad.width>0){copy=document.createElement("canvas");copy.width=pad.width;copy.height=pad.height;copy.getContext("2d").drawImage(pad,0,0);}
     pad.width=w;pad.height=h;
@@ -504,10 +612,8 @@ function makeBoard(ids){
     st.ready=true;
     return true;
   }
-  function point(clientX,clientY){
-    var r=pad.getBoundingClientRect();
-    return {x:clientX-r.left,y:clientY-r.top};
-  }
+  function cssPoint(clientX,clientY){var r=pad.getBoundingClientRect();return {x:clientX-r.left,y:clientY-r.top};}
+  function normPoint(p){var r=pad.getBoundingClientRect();return {x:p.x/r.width*100,y:p.y/r.height*100};}
   function strokeTo(p){
     pctx.globalCompositeOperation=st.eraser?"destination-out":"source-over";
     pctx.strokeStyle=st.color;
@@ -523,105 +629,189 @@ function makeBoard(ids){
   }
   function startStroke(clientX,clientY){
     size();
-    st.drawing=true;dotAt(point(clientX,clientY));
+    var p=cssPoint(clientX,clientY);
+    st.drawing=true;st.cur=[normPoint(p)];st.strokes.push(st.cur);
+    dotAt(p);
+    if(st.timer){clearTimeout(st.timer);st.timer=null;}
   }
-  pad.addEventListener("pointerdown",function(e){
-    e.preventDefault();
-    try{pad.setPointerCapture(e.pointerId);}catch(err){}
-    st.pointerId=e.pointerId;
-    startStroke(e.clientX,e.clientY);
-  });
-  pad.addEventListener("pointermove",function(e){
-    if(!st.drawing) return;
-    e.preventDefault();
-    strokeTo(point(e.clientX,e.clientY));
-  });
-  function endPointer(e){ if(st.pointerId===null||e.pointerId===st.pointerId){st.drawing=false;st.pointerId=null;} }
-  pad.addEventListener("pointerup",endPointer);
-  pad.addEventListener("pointercancel",endPointer);
-  pad.addEventListener("touchstart",function(e){
-    e.preventDefault();
-    var t=e.changedTouches[0];startStroke(t.clientX,t.clientY);
-  },{passive:false});
-  pad.addEventListener("touchmove",function(e){
-    e.preventDefault();
-    if(!st.drawing) return;
-    var t=e.changedTouches[0];strokeTo(point(t.clientX,t.clientY));
-  },{passive:false});
-  pad.addEventListener("touchend",function(e){e.preventDefault();st.drawing=false;},{passive:false});
-  pad.addEventListener("touchcancel",function(){st.drawing=false;},{passive:false});
-  toolsRoot.querySelectorAll("[data-color]").forEach(function(b){
-    b.addEventListener("click",function(){
-      st.color=b.getAttribute("data-color");st.eraser=false;
-      toolsRoot.querySelectorAll("[data-color]").forEach(function(x){x.setAttribute("aria-pressed",x===b);});
-      var er=toolsRoot.querySelector('[data-act="eraser"]');if(er)er.setAttribute("aria-pressed","false");
+  function moveStroke(clientX,clientY){
+    if(!st.drawing)return;
+    var p=cssPoint(clientX,clientY);
+    var np=normPoint(p);
+    var last=st.cur[st.cur.length-1];
+    if(Math.abs(np.x-last.x)+Math.abs(np.y-last.y)>=1.2){st.cur.push(np);}
+    strokeTo(p);
+  }
+  function endStroke(){
+    st.drawing=false;st.cur=null;
+    if(st.timer)clearTimeout(st.timer);
+    st.timer=setTimeout(function(){recogniseNow();},700);
+  }
+  function recogniseNow(){
+    if(!opts.onRecognise)return;
+    opts.onRecognise(st.strokes,st);
+  }
+  /* touch 是主要路徑（舊 iPad 一定有）；pointer/mouse 只在沒有 touch 的裝置才綁，避免同一筆畫兩次 */
+  pad.addEventListener("touchstart",function(e){e.preventDefault();var t=e.changedTouches[0];startStroke(t.clientX,t.clientY);},{passive:false});
+  pad.addEventListener("touchmove",function(e){e.preventDefault();if(!st.drawing)return;var t=e.changedTouches[0];moveStroke(t.clientX,t.clientY);},{passive:false});
+  pad.addEventListener("touchend",function(e){e.preventDefault();endStroke();},{passive:false});
+  pad.addEventListener("touchcancel",function(){st.drawing=false;st.cur=null;},{passive:false});
+  if(!("ontouchstart" in window)){
+    if("PointerEvent" in window){
+      pad.addEventListener("pointerdown",function(e){e.preventDefault();startStroke(e.clientX,e.clientY);});
+      pad.addEventListener("pointermove",function(e){if(!st.drawing)return;e.preventDefault();moveStroke(e.clientX,e.clientY);});
+      pad.addEventListener("pointerup",function(){endStroke();});
+      pad.addEventListener("pointercancel",function(){st.drawing=false;st.cur=null;});
+    }else{
+      pad.addEventListener("mousedown",function(e){e.preventDefault();startStroke(e.clientX,e.clientY);});
+      pad.addEventListener("mousemove",function(e){if(!st.drawing)return;moveStroke(e.clientX,e.clientY);});
+      pad.addEventListener("mouseup",function(){endStroke();});
+    }
+  }
+  if(toolsRoot){
+    eachList(toolsRoot.querySelectorAll("[data-color]"),function(b){
+      b.addEventListener("click",function(){
+        st.color=b.getAttribute("data-color");st.eraser=false;
+        eachList(toolsRoot.querySelectorAll("[data-color]"),function(x){x.setAttribute("aria-pressed",x===b);});
+        var er=toolsRoot.querySelector('[data-act="eraser"]');if(er)er.setAttribute("aria-pressed","false");
+      });
     });
-  });
-  toolsRoot.querySelectorAll('[data-act]').forEach(function(b){
-    b.addEventListener("click",function(){
-      var act=b.getAttribute("data-act");
-      if(act==="eraser"){
-        st.eraser=!st.eraser;b.setAttribute("aria-pressed",st.eraser);
-        if(st.eraser) toolsRoot.querySelectorAll("[data-color]").forEach(function(x){x.setAttribute("aria-pressed","false");});
-      }else if(act==="clear"){
-        clearPad();
-      }else if(act==="trace"){
-        st.traceOn=!st.traceOn;
-        traceEl.style.display=(st.traceOn&&traceEl.textContent)?"grid":"none";
-        b.setAttribute("aria-pressed",st.traceOn);
-        b.textContent=st.traceOn?"👀 描寫字":"✍️ 自由寫";
+    eachList(toolsRoot.querySelectorAll("[data-act]"),function(b){
+      b.addEventListener("click",function(){
+        var act=b.getAttribute("data-act");
+        if(act==="eraser"){
+          st.eraser=!st.eraser;b.setAttribute("aria-pressed",st.eraser);
+          if(st.eraser)eachList(toolsRoot.querySelectorAll("[data-color]"),function(x){x.setAttribute("aria-pressed","false");});
+        }else if(act==="clear"){
+          clearPad();
+        }else if(act==="trace"){
+          st.traceOn=!st.traceOn;
+          if(traceEl)traceEl.style.display=(st.traceOn&&traceEl.textContent)?"grid":"none";
+          b.setAttribute("aria-pressed",st.traceOn);
+          b.textContent=st.traceOn?"👀 描寫字":"✍️ 自由寫";
+        }else if(act==="recog"){
+          recogniseNow();
+        }
+      });
+    });
+  }
+  return {size:size,clear:clearPad,setTrace:setTrace,el:pad,recognise:recogniseNow,strokes:function(){return st.strokes;}};
+}
+function inlineRecognise(strokes){
+  var box=document.getElementById("inlineCand");
+  if(!box)return;
+  if(!strokes||strokes.length===0){box.innerHTML="";return;}
+  box.innerHTML='<p class="recog-hint">🔍 正在認字…</p>';
+  setTimeout(function(){
+    var res=hwRecognise(strokes);
+    renderCandidates(box,res,function(c){
+      if(!c){
+        var all=document.getElementById("inlineAllChars");
+        if(all){
+          if(all.innerHTML===""){fillAllCharsBox(all,function(cc){inlineBoard.setTrace(cc,false);document.getElementById("inlineResult").innerHTML="你選了「<b>"+esc(cc)+"</b>」，在格子裡描寫看看吧！";});}
+          all.style.display=all.style.display==="none"?"block":"none";
+        }
+        return;
+      }
+      var info=charInfo(c);
+      document.getElementById("inlineResult").innerHTML="你寫的是「<b>"+esc(c)+"</b>」嗎？"+(info?"（"+esc(info[1])+"）"+esc(info[2]):"");
+      inlineBoard.setTrace(c,false);
+    });
+  },30);
+}
+function inlineClear(){
+  var box=document.getElementById("inlineCand");if(box)box.innerHTML="";
+  var r=document.getElementById("inlineResult");if(r)r.innerHTML="";
+}
+var inlineBoard=makeBoard({pad:"padInline",trace:"traceInline",select:"traceSelectInline",tools:"toolsInline"},{onRecognise:inlineRecognise,onClear:inlineClear});
+function scrollToEl(el){try{if(el&&el.scrollIntoView)el.scrollIntoView();}catch(err){}}
+function gotoWrite(ch){
+  if(ch&&inlineBoard)inlineBoard.setTrace(ch,true);
+  scrollToEl(document.getElementById("writeInline"));
+  var card=document.getElementById("inlineBoardCard");
+  if(card){card.classList.add("flash");if(inlineBoard)inlineBoard.size();setTimeout(function(){card.classList.remove("flash");},2500);}
+}
+function openWrite(ch,title){gotoWrite(ch);}
+var _btnTop=document.getElementById("btnWriteTop");
+if(_btnTop)_btnTop.addEventListener("click",function(){gotoWrite("");});
+var _btnRecog=document.getElementById("inlineRecogBtn");
+if(_btnRecog)_btnRecog.addEventListener("click",function(){if(inlineBoard)inlineBoard.recognise();});
+var _btnAll=document.getElementById("inlineAllBtn");
+if(_btnAll)_btnAll.addEventListener("click",function(){
+  var box=document.getElementById("inlineAllChars");
+  if(!box)return;
+  if(box.innerHTML===""){fillAllCharsBox(box,function(c){inlineBoard.setTrace(c,false);document.getElementById("inlineResult").innerHTML="你選了「<b>"+esc(c)+"</b>」，在格子裡描寫看看吧！";});}
+  box.style.display=box.style.display==="none"?"block":"none";
+});
+window.addEventListener("resize",function(){if(inlineBoard)inlineBoard.size();});
+window.addEventListener("load",function(){if(inlineBoard)inlineBoard.size();});
+/* 每一題旁邊的手寫按鈕（事件委派）：捲到手寫樂園，不跳 modal */
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(!t||t.nodeType!==1)return;
+  var b=closestEl(t,"q-write-btn");
+  if(!b)return;
+  gotoWrite(b.getAttribute("data-trace")||"");
+});
+function miniPadHtml(qid){
+  return '<div class="mini-pad" data-input="chi-'+qid+'" data-pad="pad-'+qid+'" data-tools="tools-'+qid+'" data-cand="cand-'+qid+'" data-all="all-'+qid+'" data-hint="hint-'+qid+'">'
+  +'<div class="mini-head">✏️ 不會打字？在下面格子寫這個字：</div>'
+  +'<div class="board mini"><div class="cross-v"></div><div class="cross-h"></div>'
+  +'<canvas id="pad-'+qid+'" role="img" aria-label="在這裡寫字"></canvas></div>'
+  +'<div class="tool-row" id="tools-'+qid+'">'
+  +'<button type="button" class="tool" data-act="recog">🔍 看看我寫的是什麼字</button>'
+  +'<button type="button" class="tool danger" data-act="clear">🗑️ 清掉重寫</button></div>'
+  +'<div class="cand-row" id="cand-'+qid+'"></div>'
+  +'<div class="all-chars" id="all-'+qid+'" style="display:none"></div>'
+  +'<p class="recog-hint" id="hint-'+qid+'">寫完停一下，候選字就會出現，點一下填進上面格子。</p></div>';
+}
+function bindMiniPads(kind){
+  var paper=document.getElementById(kind==="chi"?"paperChi":"paperMath");
+  var pads=paper.querySelectorAll(".mini-pad");
+  eachList(pads,function(mp){
+    var inputId=mp.getAttribute("data-input");
+    var candId=mp.getAttribute("data-cand");
+    var allId=mp.getAttribute("data-all");
+    var hintId=mp.getAttribute("data-hint");
+    function fillMiniAnswer(c){
+      var inp=document.getElementById(inputId);
+      if(inp){inp.value=c;fireInput(inp);}
+      var hint=document.getElementById(hintId);
+      if(hint)hint.textContent="✅ 已經填入「"+c+"」，還可以改：再寫一次，或直接打字改。";
+      updateProgress(kind);
+    }
+    makeBoard({pad:mp.getAttribute("data-pad"),trace:null,select:null,tools:mp.getAttribute("data-tools")},{
+      onRecognise:function(strokes){
+        var box=document.getElementById(candId);
+        if(!box)return;
+        if(!strokes||strokes.length===0){box.innerHTML="";return;}
+        box.innerHTML='<p class="recog-hint">🔍 正在認字…</p>';
+        setTimeout(function(){
+          var res=hwRecognise(strokes);
+          renderCandidates(box,res,function(c){
+            if(!c){
+              var all=document.getElementById(allId);
+              if(all){
+                if(all.innerHTML===""){fillAllCharsBox(all,function(cc){fillMiniAnswer(cc);});}
+                all.style.display=all.style.display==="none"?"block":"none";
+              }
+              return;
+            }
+            fillMiniAnswer(c);
+          });
+        },30);
+      },
+      onClear:function(){
+        var box=document.getElementById(candId);
+        if(box)box.innerHTML="";
+        var all=document.getElementById(allId);
+        if(all)all.style.display="none";
       }
     });
   });
-  return {size:size,clear:clearPad,setTrace:setTrace,el:pad};
 }
-var inlineBoard=makeBoard({pad:"padInline",trace:"traceInline",select:"traceSelectInline",tools:"toolsInline"});
-var modalBoard=makeBoard({pad:"padModal",trace:"traceModal",select:"traceSelectModal",tools:"toolsModal"});
-
-var modal=document.getElementById("writeModal");
-function scrollToEl(el,opts){ try{ el.scrollIntoView(opts); }catch(err){} }
-function fallbackToInline(ch){
-  modal.classList.remove("open");
-  if(ch) inlineBoard.setTrace(ch,true);
-  var card=document.getElementById("inlineBoardCard");
-  scrollToEl(card,{block:"center"});
-  card.classList.add("flash");
-  inlineBoard.size();
-  document.getElementById("inlineTip").textContent="✨ 手寫板在這裡！直接在格子裡寫就可以了。";
-  setTimeout(function(){card.classList.remove("flash");},2500);
-}
-function openWrite(ch,title){
-  document.getElementById("writeTitle").textContent=title||"🖐️ 手寫板";
-  modal.classList.add("open");
-  modalBoard.setTrace(ch||"",true);
-  requestAnimationFrame(function(){ modalBoard.size(); });
-  setTimeout(function(){
-    if(!modal.classList.contains("open")) return;
-    var cs=getComputedStyle(modal);
-    var r=modal.getBoundingClientRect();
-    var visible=cs.display!=="none"&&cs.visibility!=="hidden"&&r.height>10&&r.width>10;
-    if(!visible){ fallbackToInline(ch); }
-    else { modalBoard.size(); }
-  },300);
-}
-function closeWrite(){
-  modal.classList.remove("open");
-}
-document.getElementById("writeClose").addEventListener("click",closeWrite);
-document.getElementById("btnWriteTop").addEventListener("click",function(){openWrite("","🖐️ 手寫板");});
-document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&modal.classList.contains("open")) closeWrite();
-});
-window.addEventListener("resize",function(){ inlineBoard.size(); if(modal.classList.contains("open")) modalBoard.size(); });
-window.addEventListener("load",function(){ inlineBoard.size(); });
-/* 每一題旁邊的手寫按鈕（事件委派，題目重出也有效） */
-document.addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest(".q-write-btn"):null;
-  if(!b) return;
-  openWrite(b.getAttribute("data-trace")||"", b.getAttribute("data-title")||"🖐️ 手寫板");
-});
 function writeBtn(title){
-  return '<button type="button" class="q-write-btn" data-title="'+esc(title||"🖐️ 手寫板（打草稿）")+'">🖐️ 打開手寫板</button>';
+  return '<button type="button" class="q-write-btn" data-title="'+esc(title||"🖐️ 手寫板（打草稿）")+'">🖐️ 去手寫樂園打草稿</button>';
 }
 
 /* ================= 練習引擎（寫完才批改、打分數） ================= */
@@ -659,13 +849,21 @@ function renderExam(kind,built){
     +'<p class="progress-note" id="prog-'+kind+'"></p></div>';
   paper.innerHTML=h;
   bindMatch(kind,paper);
+  bindMiniPads(kind);
   document.getElementById("submit-"+kind).addEventListener("click",function(){ submitExam(kind); });
   document.getElementById("again-"+kind).addEventListener("click",function(){
     if(kind==="chi") renderExam("chi",buildChiExam()); else renderExam("math",buildMathExam());
     scrollToEl(document.getElementById(kind==="chi"?"examChiWrap":"examMathWrap"),{block:"start"});
   });
   paper.addEventListener("input",function(){ updateProgress(kind); });
-  paper.addEventListener("change",function(){ updateProgress(kind); });
+  paper.addEventListener("change",function(e){
+    var t=e.target;
+    if(t&&t.type==="radio"){
+      eachList(paper.querySelectorAll(".opt"),function(l){l.classList.remove("checked");});
+      var lab=closestEl(t,"opt");if(lab)lab.classList.add("checked");
+    }
+    updateProgress(kind);
+  });
   updateProgress(kind);
 }
 function itemAnswered(kind,it){
@@ -777,7 +975,7 @@ function paintGrades(kind){
     if(it.type==="mc"){
       var c=paper.querySelector('input[name="'+kind+'-'+it.id+'"]:checked');
       paper.querySelectorAll('input[name="'+kind+'-'+it.id+'"]').forEach(function(r){
-        var lab=r.closest(".opt");
+        var lab=closestEl(r,"opt");
         lab.classList.toggle("is-correct",r.value===it.answer);
         lab.classList.toggle("is-wrong",!!(c&&r===c&&r.value!==it.answer));
       });
@@ -982,10 +1180,10 @@ function buildChiExam(){
   var html1=chars.map(function(c,i){
     return qWrap("chi",items1[i],i+1,
       '<div class="qtext">'+fmt(c[0])+'<input class="char-input" id="chi-c1-'+i+'" maxlength="2" autocomplete="off" aria-label="第 '+(i+1)+' 格，寫出國字">'
-      +'<span class="zy">（'+esc(c[2])+'）</span>'+fmt(c[1])+'</div>'+writeBtn("🖐️ 手寫板（先在格子裡練寫，再打字填答案）"));
+      +'<span class="zy">（'+esc(c[2])+'）</span>'+fmt(c[1])+'</div>'+miniPadHtml("c1-"+i));
   }).join("");
   sections.push({title:"🔤 生字小挑戰",short:"🔤 生字",pts:20,
-    note:"每格 2 分，共 20 分。看注音，把正確的國字寫進格子裡（可以用手寫板先練寫，再用鍵盤打字填進去）。",
+    note:"每格 2 分，共 20 分。看注音，把正確的國字寫進格子裡（不會打字沒關係，在下面格子寫這個字，點候選字就填進去了）。",
     html:html1,items:items1});
   /* 標點小關卡 5 格 ×2 分 */
   var ps=PUNCT_SETS[rnd(0,PUNCT_SETS.length-1)];
@@ -1200,7 +1398,7 @@ function buildMathExam(){
   /* 面積數格子 2×5 */
   function areaFig(label,w,h,cls){
     var cells="";for(var i=0;i<w*h;i++)cells+="<i></i>";
-    return '<div class="area-fig"><div class="area-grid '+cls+'" style="grid-template-columns:repeat('+w+',32px)">'+cells+"</div>"+label+"</div>";
+    return '<div class="area-fig"><div class="area-grid '+cls+'" style="width:'+(w*35)+'px">'+cells+"</div>"+label+"</div>";
   }
   var aw=rnd(3,5),ah=rnd(2,4),bw=rnd(2,4),bh=rnd(2,3);
   if(aw*ah===bw*bh)ah+=1;
@@ -1211,7 +1409,7 @@ function buildMathExam(){
      answerText:big,label:"面積數格子第 1 題",
      explain:"甲有 "+aCells+" 格，乙有 "+bCells+" 格，格子多的面積比較大，所以"+big+"。"},
     {id:"m5-1",type:"num",pts:5,answer:cw*ch,answerText:(cw*ch)+" 格",label:"面積數格子第 2 題",
-     explain:"一排 "+cw+" 格，有 "+ch+" 排，"+Array(ch).fill(cw).join("＋")+"＝"+(cw*ch)+"，一共 "+(cw*ch)+" 格。"}
+     explain:"一排 "+cw+" 格，有 "+ch+" 排，"+(function(){var s="",k;for(k=0;k<ch;k++){s+=cw;if(k<ch-1)s+="＋";}return s;})()+"＝"+(cw*ch)+"，一共 "+(cw*ch)+" 格。"}
   ];
   sections.push({title:"🟧 面積數格子",short:"🟧 面積數格子",pts:10,
     note:"每題 5 分，共 10 分。數一數格子有幾格。",
@@ -1331,7 +1529,7 @@ document.getElementById("dailyNext").addEventListener("click",function(){
     if(daily.wrong.length){
       h+='<div style="text-align:left;max-width:640px;margin:14px auto">';
       daily.wrong.forEach(function(q){
-        h+='<p style="background:var(--soft);border-radius:12px;padding:11px 14px"><b style="color:var(--red)">再複習：</b>'
+        h+='<p style="background:#fdf0f5;border-radius:12px;padding:11px 14px"><b style="color:#e63946">再複習：</b>'
           +fmt(q.q)+"<br>正確答案：<b>"+fmt(q.answer)+"</b>。"+fmt(q.explain)+"</p>";
       });
       h+="</div>";
@@ -1365,8 +1563,8 @@ function renderChars(){
     grid.appendChild(b);
   });
   document.getElementById("charNote").textContent=L.full
-    ?"第 "+L.no+" 課生字完整 18 字（已驗證）。點字卡直接打開手寫板描寫。"
-    :"第 "+L.no+" 課先放已驗證的 5 字，完整清單等課本核對後再補。點字卡直接打開手寫板描寫。";
+    ?"第 "+L.no+" 課生字完整 18 字（已驗證）。點字卡就把字送到手寫樂園描寫。"
+    :"第 "+L.no+" 課先放已驗證的 5 字，完整清單等課本核對後再補。點字卡就把字送到手寫樂園描寫。";
 }
 (function renderMap(){
   var h="";

@@ -3,213 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>國小二年級康軒版 2上複習</title>
+<title>二年級複習樂園｜康軒版 2上</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#dfeaf2; --card:#ffffff; --ink:#17324f; --muted:#52708c;
-  --blue:#1463a8; --blue-dark:#0d4a7d; --orange:#e85d04; --green:#12805c;
-  --yellow:#ffc93c; --red:#d92b2b; --line:#bcd4e6; --soft:#eef6fc;
-  --paper:#fffdf7; --paper-ink:#1d2733; --paper-line:#9db8cc;
-  --shadow:0 10px 28px rgba(20,70,110,.16);
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#10222f; --card:#1a3044; --ink:#f2f7fb; --muted:#b8cede;
-    --line:#31506b; --soft:#162a3d; --shadow:0 10px 28px rgba(0,0,0,.4); }
+  --bg:#fff4f8; --card:#ffffff; --ink:#3d2c4f; --muted:#8a6d9b;
+  --pink:#ff8fab; --pink-soft:#ffe3ec; --blue:#5aa9e6; --blue-soft:#dff0ff;
+  --yellow:#ffc93c; --yellow-soft:#fff3c4; --green:#4caf7d; --green-soft:#dcf5e5;
+  --orange:#f4842b; --orange-soft:#ffead6; --purple:#9b7ede; --purple-soft:#ece4ff;
+  --red:#e63946; --line:#f2c6d8; --soft:#fdf0f5;
+  --shadow:0 10px 28px rgba(255,143,171,.25);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
+body{margin:0;color:var(--ink);
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   font-size:19px;line-height:1.6;
+  background:linear-gradient(180deg,#ffe9f3 0%,#e8f4ff 45%,#fff8d9 100%);
+  background-attachment:fixed;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
-.wrap{max-width:980px;margin:0 auto;padding:16px 14px 70px}
-.scope{background:var(--card);border:2px solid var(--line);border-radius:16px;
-  padding:13px 17px;font-size:16.5px;line-height:1.75;box-shadow:var(--shadow)}
-.scope b{color:var(--blue-dark)}
-@media (prefers-color-scheme: dark){.scope b{color:#9fd0f5}}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 70px}
+.rainbow-bar{height:12px;border-radius:0 0 12px 12px;
+  background:linear-gradient(90deg,#ff8fa3,#ffc93c,#7ddb8a,#6ec6ff,#c99aff,#ff8fa3)}
+.hero{text-align:center;padding:26px 16px 20px}
+.hero .stars{font-size:clamp(24px,5vw,34px);letter-spacing:.35em}
+.hero h1{margin:6px 0 4px;font-size:clamp(38px,8.5vw,58px);font-weight:900;line-height:1.15;
+  background:linear-gradient(90deg,#ff5d8f,#f4842b,#2ea36b,#3d8bfd,#9b7ede);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;font-size:clamp(18px,4vw,22px);font-weight:700;color:#7a5a8a}
+.scope{background:var(--card);border:3px solid #ffd166;border-radius:22px;
+  padding:14px 18px;font-size:16.5px;line-height:1.75;box-shadow:var(--shadow)}
+.scope b{color:#d6336c}
 .top-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 12px}
 @media(max-width:560px){.top-actions{grid-template-columns:1fr}}
-.big-btn{border:0;border-radius:20px;padding:18px 20px;text-align:left;min-height:88px;
-  font-size:27px;font-weight:900;line-height:1.3;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.big-btn{border:0;border-radius:24px;padding:18px 20px;text-align:left;min-height:92px;
+  font-size:27px;font-weight:900;line-height:1.3;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .big-btn small{display:block;font-size:16.5px;font-weight:600;margin-top:3px}
-.big-btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.big-btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .big-btn[aria-pressed="true"]{outline:4px solid var(--ink);outline-offset:2px}
-.btn-chi{background:#c1272d;color:#fff}
-.btn-math{background:#12805c;color:#fff}
-.write-open-btn{width:100%;border:0;border-radius:20px;min-height:84px;background:var(--yellow);
-  color:#4d3200;font-size:clamp(25px,5.5vw,33px);font-weight:900;box-shadow:0 6px 0 #b9820a;
+.btn-chi{background:linear-gradient(135deg,#ff8fab,#ff5d8f);color:#fff}
+.btn-math{background:linear-gradient(135deg,#5aa9e6,#3d8bfd);color:#fff}
+.write-open-btn{width:100%;border:0;border-radius:24px;min-height:84px;
+  background:linear-gradient(135deg,#ffd166,#ffb703);color:#5c3d00;
+  font-size:clamp(25px,5.5vw,33px);font-weight:900;box-shadow:0 6px 0 #d99a06;
   padding:14px 18px;line-height:1.35}
 .write-open-btn small{display:block;font-size:16.5px;font-weight:700}
-.write-open-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b9820a}
+.write-open-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #d99a06}
 .sub-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .sub-actions button,.sub-actions a{flex:1 1 150px;min-height:58px;border-radius:999px;
-  border:2.5px solid var(--line);background:var(--card);color:var(--ink);
+  border:3px solid #ffd6e5;background:var(--card);color:var(--ink);
   font-size:19px;font-weight:800;text-decoration:none;display:inline-flex;
   align-items:center;justify-content:center;padding:10px 14px;text-align:center}
-.sub-actions button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.sub-actions button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
 section{margin-top:30px}
 section>h2{font-size:clamp(25px,4.5vw,33px);font-weight:900;margin:0 0 4px}
 section>.sub{color:var(--muted);margin:0 0 14px;font-size:17px}
-.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:22px}
+.card{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:22px;border:3px solid #ffe3ec}
 @media(max-width:640px){.card{padding:17px 14px}}
 .hidden{display:none!important}
+ruby rt{font-size:.55em;color:#c2410c;font-weight:700}
 
-/* ===== 考卷紙 ===== */
-.paper{background:var(--paper);color:var(--paper-ink);border-radius:10px;
-  box-shadow:0 14px 36px rgba(20,50,80,.28);padding:30px 30px 34px;
-  border-top:10px solid #c1272d}
-@media(max-width:640px){.paper{padding:20px 15px 26px}}
-.paper-head{text-align:center;border-bottom:3px double var(--paper-line);padding-bottom:14px}
-.paper-head .school{font-family:"Noto Serif TC",serif;font-size:clamp(21px,4.6vw,29px);font-weight:900;letter-spacing:.14em}
-.paper-head .exam-title{font-family:"Noto Serif TC",serif;font-size:clamp(19px,4vw,25px);font-weight:900;margin-top:4px}
-.paper-head .range{color:#5a7186;font-size:15.5px;margin-top:5px;font-weight:600}
-.id-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:18px;font-weight:700}
-.id-row label{display:inline-flex;align-items:center;gap:6px}
-.id-row input{width:92px;min-height:48px;font-size:20px;text-align:center;border:0;
-  border-bottom:2.5px solid var(--paper-ink);background:transparent;color:var(--paper-ink);border-radius:0}
-.id-row input.name{width:130px}
-.score-box{display:none;margin:18px 0 4px;border:3.5px solid #c1272d;border-radius:14px;
-  padding:16px 18px;background:#fff5f5;color:#5c1212}
+/* ===== 練習小卡（取代考卷紙） ===== */
+.sheet{background:#fffdf6;border:3px solid #ffd166;border-radius:28px;
+  box-shadow:0 14px 36px rgba(255,180,0,.22);padding:26px 26px 30px}
+@media(max-width:640px){.sheet{padding:20px 14px 26px}}
+.sheet-head{text-align:center;padding-bottom:14px;border-bottom:3px dashed #ffd166}
+.sheet-title{font-size:clamp(26px,5.5vw,36px);font-weight:900;color:#d6336c}
+.sheet-range{color:#8a6d9b;font-size:16px;margin-top:6px;font-weight:700}
+.score-box{display:none;margin:18px 0 4px;border:3.5px solid #ff8fab;border-radius:20px;
+  padding:16px 18px;background:linear-gradient(135deg,#fff0f5,#fff8d9);color:#5c2a4d}
 .score-box.show{display:block}
-.score-box .total{font-size:clamp(30px,6.5vw,42px);font-weight:900;color:#c1272d;line-height:1.25}
-.score-box .total small{font-size:19px;color:#5c1212}
+.score-box .total{font-size:clamp(30px,6.5vw,42px);font-weight:900;color:#d6336c;line-height:1.25}
+.score-box .total small{font-size:19px;color:#5c2a4d}
 .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
-.score-grid div{background:#fff;border:1.5px solid #efc3c3;border-radius:10px;padding:8px 11px;font-size:16.5px;font-weight:700}
-.score-grid b{color:#c1272d;font-size:19px}
+.score-grid div{background:#fff;border:2px solid #ffc2d4;border-radius:12px;padding:8px 11px;font-size:16.5px;font-weight:700}
+.score-grid b{color:#d6336c;font-size:19px}
 .wrong-list{margin-top:13px;font-size:16.5px;line-height:1.75}
 .wrong-list h4{margin:0 0 5px;font-size:18px}
 .wrong-list li{margin-bottom:4px}
 .wrong-list .ans{color:#12805c;font-weight:900}
 .exam-sec{margin-top:28px}
-.exam-sec>h3{font-family:"Noto Serif TC",serif;font-size:clamp(21px,4.4vw,26px);font-weight:900;
-  margin:0 0 4px;border-bottom:2px solid var(--paper-line);padding-bottom:6px}
-.exam-sec>h3 .pts{color:#c1272d;font-size:.78em;margin-left:8px;white-space:nowrap}
-.exam-sec>.sec-note{color:#5a7186;font-size:16px;margin:5px 0 12px;font-weight:600}
-.q{position:relative;padding:14px 12px 14px 46px;border-radius:12px;margin-bottom:8px}
-.q:nth-child(even){background:#f4f9fd}
-.q .qno{position:absolute;left:10px;top:15px;font-weight:900;font-size:19px;color:var(--blue-dark)}
+.exam-sec>h3{font-size:clamp(22px,4.6vw,28px);font-weight:900;
+  margin:0 0 4px;border-bottom:3px dashed #ffd6e5;padding-bottom:8px}
+.exam-sec>h3 .pts{color:#d6336c;font-size:.78em;margin-left:8px;white-space:nowrap}
+.exam-sec>.sec-note{color:#8a6d9b;font-size:16px;margin:5px 0 12px;font-weight:700}
+.q{position:relative;padding:14px 12px 14px 46px;border-radius:16px;margin-bottom:10px;background:#fff}
+.q:nth-child(even){background:#fdf0f5}
+.q .qno{position:absolute;left:10px;top:15px;font-weight:900;font-size:19px;color:#d6336c}
 .q .mark{position:absolute;right:8px;top:6px;font-size:40px;font-weight:900;line-height:1;display:none}
 .q.graded-ok .mark{display:block;color:#12805c}
-.q.graded-bad .mark{display:block;color:#d92b2b}
-.q.graded-ok{box-shadow:inset 0 0 0 2px #9fd8bf}
-.q.graded-bad{box-shadow:inset 0 0 0 2px #f3b3b3}
-.qtext{font-size:clamp(20px,4.3vw,24px);font-weight:700;line-height:1.75;padding-right:36px}
-.qtext .zy{color:var(--blue-dark);letter-spacing:.1em;white-space:nowrap}
-.passage{background:#fdf3dc;border:1.5px solid #e8cf96;border-radius:12px;
-  padding:16px 18px;font-size:clamp(19px,4vw,22px);line-height:1.95;margin-bottom:14px;text-indent:2em}
+.q.graded-bad .mark{display:block;color:#e63946}
+.q.graded-ok{box-shadow:inset 0 0 0 3px #9fd8bf}
+.q.graded-bad{box-shadow:inset 0 0 0 3px #f3b3b3}
+.qtext{font-size:clamp(20px,4.3vw,24px);font-weight:700;line-height:1.9;padding-right:36px}
+.qtext .zy{color:#3d8bfd;letter-spacing:.1em;white-space:nowrap}
+.passage{background:#fff8d9;border:2px solid #ffe08a;border-radius:16px;
+  padding:16px 18px;font-size:clamp(19px,4vw,22px);line-height:2;margin-bottom:14px;text-indent:2em}
 .passage.no-indent{text-indent:0}
 .char-input{width:76px;height:64px;font-size:34px;font-weight:900;text-align:center;
-  border:3px solid var(--paper-ink);border-radius:8px;background:#fff;color:var(--paper-ink);
-  vertical-align:middle;margin:0 6px;background-image:linear-gradient(#e3edf5 1.5px,transparent 1.5px),linear-gradient(90deg,#e3edf5 1.5px,transparent 1.5px);
-  background-size:100% 50%,50% 100%;background-position:center}
+  border:3px solid #9b7ede;border-radius:12px;background:#fff;color:var(--ink);
+  vertical-align:middle;margin:0 6px}
 .punct-select{min-height:52px;font-size:23px;font-weight:900;text-align:center;
-  border:2.5px solid var(--orange);border-radius:10px;background:#fff7ec;color:#8a3c00;
+  border:2.5px solid var(--orange);border-radius:12px;background:#fff7ec;color:#8a3c00;
   padding:4px 6px;margin:2px 3px;vertical-align:middle}
 .q.punct-q{display:inline;padding:0;margin:0;background:none!important;box-shadow:none!important}
 .q.punct-q .mark{position:static;font-size:30px;vertical-align:middle}
 .q.punct-q.graded-ok .mark,.q.punct-q.graded-bad .mark{display:inline}
 .q.punct-q .explain{display:none!important}
 .q.punct-q.graded-ok .punct-select{border-color:#12805c;background:#e2f6ec;color:#0b5c40}
-.q.punct-q.graded-bad .punct-select{border-color:#d92b2b;background:#fde8e8;color:#8c1d1d}
+.q.punct-q.graded-bad .punct-select{border-color:#e63946;background:#fde8e8;color:#8c1d1d}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 @media(max-width:640px){.opts{grid-template-columns:1fr}}
-.opt{display:flex;align-items:center;gap:11px;background:#fff;border:2.5px solid var(--paper-line);
-  border-radius:14px;padding:12px 14px;min-height:60px;font-size:20px;font-weight:700;cursor:pointer;line-height:1.45}
-.opt input{width:26px;height:26px;flex:0 0 auto;accent-color:var(--blue)}
-.opt:has(input:checked){border-color:var(--blue);background:#e8f3fc}
+.opt{display:flex;align-items:center;gap:11px;background:#fff;border:2.5px solid #ffd6e5;
+  border-radius:16px;padding:12px 14px;min-height:60px;font-size:20px;font-weight:700;cursor:pointer;line-height:1.5}
+.opt input{width:26px;height:26px;flex:0 0 auto;accent-color:#ff5d8f}
+.opt:has(input:checked){border-color:#ff5d8f;background:#ffe3ec}
 .opt.is-correct{border-color:#12805c;background:#e2f6ec;color:#0b5c40}
-.opt.is-wrong{border-color:#d92b2b;background:#fde8e8;color:#8c1d1d}
-.explain{display:none;margin-top:11px;font-size:17.5px;line-height:1.7;border-radius:10px;padding:10px 13px}
+.opt.is-wrong{border-color:#e63946;background:#fde8e8;color:#8c1d1d}
+.explain{display:none;margin-top:11px;font-size:17.5px;line-height:1.7;border-radius:12px;padding:10px 13px}
 .q.graded-ok .explain,.q.graded-bad .explain{display:block}
 .q.graded-ok .explain{background:#e2f6ec;color:#0b5c40}
 .q.graded-bad .explain{background:#fde8e8;color:#7a1d1d}
 .explain .ans{font-weight:900}
-.q-write-btn{margin-top:11px;min-height:56px;border-radius:14px;border:2.5px solid #b9820a;
+.q-write-btn{margin-top:11px;min-height:56px;border-radius:999px;border:2.5px solid #f0a500;
   background:#fff3cf;color:#5c3d00;font-size:19px;font-weight:900;padding:9px 18px}
-.sentence-input{width:100%;min-height:64px;font-size:22px;line-height:1.6;border:2.5px solid var(--paper-line);
-  border-radius:12px;padding:12px 14px;background:#fff;color:var(--paper-ink);margin-top:10px}
+.sentence-input{width:100%;min-height:64px;font-size:22px;line-height:1.6;border:2.5px solid #ffd6e5;
+  border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink);margin-top:10px}
 .self-row{display:none;gap:10px;flex-wrap:wrap;margin-top:10px}
 .q.graded-ok .self-row,.q.graded-bad .self-row{display:flex}
 .self-row button{min-height:52px;border-radius:12px;font-size:17.5px;font-weight:800;padding:8px 16px;
-  border:2.5px solid var(--paper-line);background:#fff;color:var(--paper-ink)}
+  border:2.5px solid #ffd6e5;background:#fff;color:var(--ink)}
 .self-row button[aria-pressed="true"]{border-color:#12805c;background:#e2f6ec;color:#0b5c40}
 /* 連連看 */
 .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:6px}
 .match-col{display:grid;gap:12px;align-content:start}
-.match-btn{min-height:64px;border-radius:14px;border:2.5px solid var(--paper-line);background:#fff;
-  font-size:22px;font-weight:800;color:var(--paper-ink);padding:10px}
+.match-btn{min-height:64px;border-radius:16px;border:2.5px solid #ffd6e5;background:#fff;
+  font-size:22px;font-weight:800;color:var(--ink);padding:10px}
 .match-btn.sel{border-color:var(--orange);background:#fff1e3}
-.match-btn.paired{border-color:var(--blue);background:#e8f3fc}
-.match-btn .tag{display:block;font-size:16px;color:var(--blue-dark);font-weight:800}
+.match-btn.paired{border-color:#3d8bfd;background:#e8f3fc}
+.match-btn .tag{display:block;font-size:16px;color:#3d8bfd;font-weight:800}
 .match-btn.pair-ok{border-color:#12805c;background:#e2f6ec}
-.match-btn.pair-bad{border-color:#d92b2b;background:#fde8e8}
+.match-btn.pair-bad{border-color:#e63946;background:#fde8e8}
 /* 直式 */
 .vertical{display:inline-block;font-size:38px;font-weight:800;line-height:1.25;
   font-variant-numeric:tabular-nums;letter-spacing:.22em;margin:6px 0 2px 8px}
 .vertical .row{text-align:right;white-space:nowrap}
 .vertical .op{float:left;letter-spacing:0}
-.vertical .line{border-top:4px solid var(--paper-ink);margin:4px 0 8px}
+.vertical .line{border-top:4px solid var(--ink);margin:4px 0 8px}
 .vertical .ans-input{width:150px;height:62px;font-size:36px;font-weight:900;text-align:right;
-  border:3px dashed var(--orange);border-radius:10px;background:#fff7ec;color:var(--paper-ink);padding-right:12px}
+  border:3px dashed var(--orange);border-radius:12px;background:#fff7ec;color:var(--ink);padding-right:12px}
 .num-input{width:150px;height:60px;font-size:30px;font-weight:900;text-align:center;
-  border:3px dashed var(--orange);border-radius:10px;background:#fff7ec;color:var(--paper-ink);
+  border:3px dashed var(--orange);border-radius:12px;background:#fff7ec;color:var(--ink);
   vertical-align:middle;margin:0 6px}
 .area-vis{display:flex;gap:34px;flex-wrap:wrap;margin:10px 0 4px}
 .area-fig{text-align:center;font-weight:900;font-size:19px}
 .area-grid{display:grid;gap:3px;margin-bottom:5px}
 .area-grid i{width:32px;height:32px;background:#ffd9a8;border:2px solid #d98a1f;border-radius:5px;display:block}
-.area-grid.blue i{background:#bfe1f8;border-color:var(--blue)}
-.submit-zone{margin-top:32px;border-top:3px double var(--paper-line);padding-top:20px;text-align:center}
-.submit-btn{width:100%;min-height:82px;border:0;border-radius:18px;background:#c1272d;color:#fff;
-  font-size:clamp(26px,5.5vw,33px);font-weight:900;box-shadow:0 6px 0 #7d161b;padding:14px}
-.submit-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #7d161b}
-.again-btn{width:100%;min-height:76px;border:0;border-radius:18px;background:var(--blue);color:#fff;
-  font-size:26px;font-weight:900;box-shadow:0 6px 0 var(--blue-dark);padding:14px;margin-top:12px;display:none}
+.area-grid.blue i{background:#bfe1f8;border-color:#3d8bfd}
+.submit-zone{margin-top:32px;border-top:3px dashed #ffd166;padding-top:20px;text-align:center}
+.submit-btn{width:100%;min-height:82px;border:0;border-radius:22px;
+  background:linear-gradient(135deg,#ff5d8f,#ff8fab);color:#fff;
+  font-size:clamp(26px,5.5vw,33px);font-weight:900;box-shadow:0 6px 0 #c22e5c;padding:14px}
+.submit-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c22e5c}
+.again-btn{width:100%;min-height:76px;border:0;border-radius:22px;
+  background:linear-gradient(135deg,#5aa9e6,#3d8bfd);color:#fff;
+  font-size:26px;font-weight:900;box-shadow:0 6px 0 #2b5ea8;padding:14px;margin-top:12px;display:none}
 .again-btn.show{display:block}
 .warn{display:none;background:#fff1e3;border:2.5px solid var(--orange);color:#7a4200;
-  border-radius:14px;padding:13px 16px;font-size:19px;font-weight:800;margin-bottom:14px;text-align:left}
+  border-radius:16px;padding:13px 16px;font-size:19px;font-weight:800;margin-bottom:14px;text-align:left}
 .warn.show{display:block}
-.progress-note{color:#5a7186;font-weight:700;font-size:16.5px;margin-top:10px}
+.progress-note{color:#8a6d9b;font-weight:700;font-size:16.5px;margin-top:10px}
 
 /* ===== 每天練習 ===== */
-.pill{background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:5px 15px;font-weight:800;font-size:17px}
+.pill{background:var(--yellow-soft);border:2px solid #ffd166;border-radius:999px;padding:5px 15px;font-weight:800;font-size:17px}
 .daily-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.daily-top .score-now{margin-left:auto;font-weight:900;color:var(--orange);font-size:21px}
-.bar{height:15px;background:var(--soft);border:2px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:18px}
-.bar>div{height:100%;width:0;background:var(--orange);transition:width .3s}
+.daily-top .score-now{margin-left:auto;font-weight:900;color:#d6336c;font-size:21px}
+.bar{height:15px;background:var(--soft);border:2px solid #ffd6e5;border-radius:999px;overflow:hidden;margin-bottom:18px}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,#ff8fab,#ffc93c);transition:width .3s}
 .daily-q{font-size:clamp(23px,4.8vw,30px);font-weight:800;line-height:1.65;margin-bottom:16px}
 .daily-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.daily-opts{grid-template-columns:1fr}}
-.daily-opt{min-height:68px;border-radius:16px;border:3px solid var(--line);background:var(--soft);
+.daily-opt{min-height:68px;border-radius:18px;border:3px solid #ffd6e5;background:var(--soft);
   color:var(--ink);font-size:22px;font-weight:800;padding:13px;text-align:left}
 .daily-opt.correct{background:#e2f6ec;border-color:#12805c;color:#0b5c40}
-.daily-opt.wrong{background:#fde8e8;border-color:#d92b2b;color:#8c1d1d}
-.feedback{display:none;margin-top:16px;border-radius:16px;padding:15px 17px;font-size:19px;line-height:1.7}
+.daily-opt.wrong{background:#fde8e8;border-color:#e63946;color:#8c1d1d}
+.feedback{display:none;margin-top:16px;border-radius:18px;padding:15px 17px;font-size:19px;line-height:1.7}
 .feedback.show{display:block}
 .feedback.good{background:#e2f6ec;color:#0b5c40}
 .feedback.bad{background:#fff1e3;color:#7a4200}
-.next-btn{display:none;margin-top:14px;width:100%;border:0;border-radius:16px;min-height:68px;
+.next-btn{display:none;margin-top:14px;width:100%;border:0;border-radius:18px;min-height:68px;
   background:var(--orange);color:#fff;font-size:24px;font-weight:900;box-shadow:0 5px 0 #a63e00}
 .next-btn.show{display:block}
 .daily-result{text-align:center}
-.daily-result .big{font-size:clamp(34px,8vw,52px);font-weight:900;color:#c1272d}
+.daily-result .big{font-size:clamp(34px,8vw,52px);font-weight:900;color:#d6336c}
 
 /* ===== 生字卡 / 地圖 ===== */
 .lesson-pills{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
-.lesson-pills button{border:2.5px solid var(--line);background:var(--card);color:var(--ink);
+.lesson-pills button{border:2.5px solid #ffd6e5;background:var(--card);color:var(--ink);
   border-radius:999px;padding:11px 17px;font-size:18px;font-weight:800;min-height:54px}
-.lesson-pills button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.lesson-pills button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
 .char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:12px}
-.char-card{border:2.5px solid var(--line);background:var(--card);border-radius:18px;
+.char-card{border:2.5px solid #ffd6e5;background:var(--card);border-radius:20px;
   padding:13px 5px 10px;text-align:center;color:var(--ink);min-height:126px}
 .char-card .ch{font-size:50px;font-weight:900;line-height:1.15;display:block}
-.char-card .zy{color:var(--blue);font-weight:800;font-size:17px;letter-spacing:.12em;display:block}
-@media (prefers-color-scheme: dark){.char-card .zy{color:#9fd0f5}}
+.char-card .zy{color:#3d8bfd;font-weight:800;font-size:17px;letter-spacing:.12em;display:block}
 .char-card .word{color:var(--muted);font-size:16px;display:block}
 .char-card .tap{font-size:14.5px;font-weight:800;color:var(--orange);display:block;margin-top:3px}
 .char-note{color:var(--muted);font-size:16.5px;margin:14px 0 0}
@@ -218,60 +219,72 @@ section>.sub{color:var(--muted);margin:0 0 14px;font-size:17px}
 .map-col h3{font-size:23px;margin:0 0 12px}
 .map-item{display:flex;gap:11px;align-items:center;background:var(--soft);border-radius:14px;
   padding:11px 14px;margin-bottom:9px;font-size:18.5px;font-weight:700}
-.map-item .no{flex:0 0 auto;background:var(--blue);color:#fff;border-radius:9px;
+.map-item .no{flex:0 0 auto;background:var(--pink);color:#fff;border-radius:9px;
   min-width:52px;text-align:center;padding:2px 8px;font-size:16px;font-weight:900}
-.map-col.math .no{background:#12805c}
+.map-col.math .no{background:#5aa9e6}
 .map-item.locked{opacity:.62}
-.map-item.locked .no{background:#93a9bc}
+.map-item.locked .no{background:#c9a9c4}
 .map-item .later{margin-left:auto;font-size:15px;color:var(--muted);font-weight:700;white-space:nowrap}
 footer{margin-top:36px;color:var(--muted);font-size:16px;line-height:1.8;
-  background:var(--card);border-radius:20px;padding:18px 22px;box-shadow:var(--shadow)}
+  background:var(--card);border-radius:22px;padding:18px 22px;box-shadow:var(--shadow);border:3px solid #ffe3ec}
 footer b{color:var(--ink)}
 
-/* ===== 全螢幕手寫板 ===== */
-.modal{position:fixed;inset:0;z-index:9999;background:rgba(10,30,48,.72);
-  display:none;align-items:center;justify-content:center;
-  padding:max(env(safe-area-inset-top,0px),10px) 10px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),10px)}
-.modal.open{display:flex}
-.modal-box{background:#fffdf7;color:#1d2733;border-radius:22px;width:min(640px,100%);
-  max-height:100%;overflow-y:auto;padding:16px 16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.modal-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.modal-head h2{margin:0;font-size:clamp(23px,5vw,30px);font-weight:900;flex:1;line-height:1.3}
-.close-btn{flex:0 0 auto;min-height:60px;min-width:118px;border:0;border-radius:15px;
-  background:#c1272d;color:#fff;font-size:21px;font-weight:900;padding:10px 16px;box-shadow:0 4px 0 #7d161b}
+/* ===== 手寫板（田字格） ===== */
+.board-card.flash{animation:flashRing 1s ease-in-out 2}
+@keyframes flashRing{0%,100%{box-shadow:0 0 0 0 rgba(244,132,43,0)}50%{box-shadow:0 0 0 9px rgba(244,132,43,.55)}}
 .trace-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .trace-row label{font-weight:900;font-size:18px}
 .trace-row select{flex:1 1 210px;min-height:58px;font-size:20px;font-weight:700;
-  border:2.5px solid var(--paper-line);border-radius:13px;padding:9px 12px;background:#fff;color:#1d2733}
-.board{position:relative;width:min(100%,520px,calc(100dvh - 330px));min-width:250px;
-  aspect-ratio:1/1;margin:0 auto;background:#fff;border:4px solid #b96a00;border-radius:14px;
-  overflow:hidden;touch-action:none;
-  background-image:linear-gradient(to right,transparent calc(50% - 1px),#e5b26a calc(50% - 1px),#e5b26a calc(50% + 1px),transparent calc(50% + 1px)),
-                   linear-gradient(to bottom,transparent calc(50% - 1px),#e5b26a calc(50% - 1px),#e5b26a calc(50% + 1px),transparent calc(50% + 1px))}
-.trace{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  border:2.5px solid #ffd6e5;border-radius:13px;padding:9px 12px;background:#fff;color:var(--ink)}
+.board{position:relative;width:min(100%,520px);aspect-ratio:1/1;margin:0 auto;
+  background:#fff;border:5px solid #e8820e;border-radius:18px;
+  overflow:hidden;touch-action:none}
+.board.modal-board{width:min(100%,520px,calc(100dvh - 360px));min-width:250px}
+.cross-v{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#f0b26a;pointer-events:none;z-index:1}
+.cross-h{position:absolute;top:50%;left:0;right:0;height:3px;margin-top:-1.5px;background:#f0b26a;pointer-events:none;z-index:1}
+.trace{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2;
   font-size:min(70vw,340px);font-weight:900;color:rgba(90,120,150,.22);line-height:1;user-select:none;-webkit-user-select:none}
-#pad{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;
+.board canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:3;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tool-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px;justify-content:center}
-.tool{border:2.5px solid var(--paper-line);background:#fff;color:#1d2733;border-radius:14px;
+.tool{border:2.5px solid #ffd6e5;background:#fff;color:var(--ink);border-radius:14px;
   min-height:60px;padding:9px 17px;font-size:20px;font-weight:900;display:inline-flex;align-items:center;gap:9px}
 .tool .dot{width:26px;height:26px;border-radius:50%;display:inline-block;border:2px solid rgba(0,0,0,.18)}
 .tool[aria-pressed="true"]{border-color:var(--orange);background:#fff1e3;color:#7a4200}
-.tool.danger{color:#c1272d}
-.modal-tip{text-align:center;color:#5a7186;font-size:16px;font-weight:700;margin:11px 0 0}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.tool.danger{color:#e63946}
+.board-tip{text-align:center;color:#8a6d9b;font-size:16px;font-weight:700;margin:11px 0 0}
+
+/* ===== 全螢幕手寫板 modal（最簡單的 class 切換，不鎖捲動、不聚焦） ===== */
+.modal{position:fixed;inset:0;z-index:9999;background:rgba(60,20,60,.55);
+  display:none;align-items:center;justify-content:center;
+  padding:max(env(safe-area-inset-top,0px),10px) 10px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),10px)}
+.modal.open{display:flex}
+.modal-box{background:#fffdf7;color:#1d2733;border-radius:26px;width:min(640px,100%);
+  max-height:100%;overflow-y:auto;padding:16px 16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.modal-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.modal-head h2{margin:0;font-size:clamp(23px,5vw,30px);font-weight:900;flex:1;line-height:1.3}
+.close-btn{flex:0 0 auto;min-height:64px;min-width:128px;border:0;border-radius:16px;
+  background:#e63946;color:#fff;font-size:22px;font-weight:900;padding:10px 18px;box-shadow:0 4px 0 #a11e2a}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<div class="rainbow-bar"></div>
 <div class="wrap">
 
-  <div class="scope">📌 <b>範圍：</b>康軒版 <b>115 學年度 2 上</b>期中考範圍——<b>國語第 1–6 課、數學第 1–6 單元</b>。國語第 7–12 課、數學第 7–10 單元（乘法在第 7 單元才開始）<b>下半學期再補</b>，這裡不出乘法。生字用已驗證的：第 5、6 課完整 18 字，第 1–4 課先用已驗證的 5 字。</div>
+  <header class="hero">
+    <div class="stars">🌈 ⭐ 🌟 ✨ 🎈</div>
+    <h1>二年級複習樂園</h1>
+    <p>康軒版 2 上・國語＋數學・每天玩一點，期中考不怕！💪</p>
+  </header>
+
+  <div class="scope">📌 <b>玩什麼：</b>康軒版 <b>115 學年度 2 上</b>期中考範圍——<b>國語第 1–6 課、數學第 1–6 單元</b>。國語第 7–12 課、數學第 7–10 單元（乘法在第 7 單元才開始）<b>下半學期再補</b>，這裡不出乘法。生字用已驗證的：第 5、6 課完整 18 字，第 1–4 課先用已驗證的 5 字。題目裡還沒教過的字，旁邊都有注音，讀題不卡關喔！</div>
 
   <div class="top-actions">
-    <button class="big-btn btn-chi" id="btnChiExam" aria-pressed="true">📝 國語考卷<small>像老師期中考卷・滿分 100 分・35 題</small></button>
-    <button class="big-btn btn-math" id="btnMathExam" aria-pressed="false">📝 數學考卷<small>直式加減・滿分 100 分・20 題</small></button>
+    <button class="big-btn btn-chi" id="btnChiExam" aria-pressed="true">📖 國語小挑戰<small>生字・標點・故事・造句・滿分 100 分・35 題</small></button>
+    <button class="big-btn btn-math" id="btnMathExam" aria-pressed="false">🔢 數學小挑戰<small>直式加減・量長度・滿分 100 分・20 題</small></button>
   </div>
-  <button class="write-open-btn" id="btnWriteTop" type="button">🖐️ 打開手寫板<small>點一下就跳出全螢幕田字格，用手指寫字</small></button>
+  <button class="write-open-btn" id="btnWriteTop" type="button">🖐️ 打開手寫板<small>點一下跳出全螢幕田字格，用手指寫字</small></button>
 
   <div class="sub-actions">
     <button id="btnDaily" type="button" aria-pressed="false">⭐ 每天練習 10 題（暖身）</button>
@@ -279,12 +292,37 @@ footer b{color:var(--ink)}
     <a href="#map">🗺️ 課次地圖</a>
   </div>
 
+  <section id="writeInline">
+    <h2>✍️ 手寫樂園</h2>
+    <p class="sub">不用點開，這裡隨時可以寫！想描字就選一個字，格子裡慢慢寫。</p>
+    <div class="card board-card" id="inlineBoardCard">
+      <div class="trace-row">
+        <label for="traceSelectInline">要描的字：</label>
+        <select id="traceSelectInline"></select>
+      </div>
+      <div class="board" id="boardInline">
+        <div class="cross-v"></div><div class="cross-h"></div>
+        <div class="trace" id="traceInline" aria-hidden="true"></div>
+        <canvas id="padInline" role="img" aria-label="手寫田字格，用手指寫字"></canvas>
+      </div>
+      <div class="tool-row" id="toolsInline" role="group" aria-label="筆的顏色">
+        <button class="tool" type="button" data-color="#1d2733" aria-pressed="true"><span class="dot" style="background:#1d2733"></span>黑筆</button>
+        <button class="tool" type="button" data-color="#1463a8" aria-pressed="false"><span class="dot" style="background:#1463a8"></span>藍筆</button>
+        <button class="tool" type="button" data-color="#d92b2b" aria-pressed="false"><span class="dot" style="background:#d92b2b"></span>紅筆</button>
+        <button class="tool" type="button" data-act="eraser" aria-pressed="false">🧽 橡皮擦</button>
+        <button class="tool" type="button" data-act="trace" aria-pressed="true">👀 描寫字</button>
+        <button class="tool danger" type="button" data-act="clear">🗑️ 全部清除</button>
+      </div>
+      <p class="board-tip" id="inlineTip">👆 格子隨時可以寫，不用等按鈕喔！</p>
+    </div>
+  </section>
+
   <section id="examChiWrap">
-    <div class="paper" id="paperChi"></div>
+    <div class="sheet" id="paperChi"></div>
   </section>
 
   <section id="examMathWrap" class="hidden">
-    <div class="paper" id="paperMath"></div>
+    <div class="sheet" id="paperMath"></div>
   </section>
 
   <section id="dailyWrap" class="hidden">
@@ -321,8 +359,9 @@ footer b{color:var(--ink)}
   </section>
 
   <footer>
-    <b>考卷範圍：</b>國語第 1 課新學年新希望、第 2 課一起做早餐、第 3 課走過小巷、第 4 課運動會、第 5 課坐竹籃船、第 6 課小鎮的柿餅節；數學第 1 單元 200 以內的數、第 2 單元二位數直式加減、第 3 單元量長度、第 4 單元加減關係與應用、第 5 單元面積大小比較、第 6 單元兩步驟加減。<br>
-    <b>還沒補的部分：</b>第 1–4 課生字完整清單尚未驗證，先只用已驗證的 5 字出題；國語第 7–12 課、數學第 7–10 單元等下半學期教到再補。題目是照老師出題方式另外寫的練習考卷，短文是改寫的，沒有抄課文和考卷。
+    <b>範圍：</b>國語第 1 課新學年新希望、第 2 課一起做早餐、第 3 課走過小巷、第 4 課運動會、第 5 課坐竹籃船、第 6 課小鎮的柿餅節；數學第 1 單元 200 以內的數、第 2 單元二位數直式加減、第 3 單元量長度、第 4 單元加減關係與應用、第 5 單元面積大小比較、第 6 單元兩步驟加減。<br>
+    <b>老師會考的重點都有練到：</b>每課生字（形近字、同音字、多音字）、句型（要……還要……、一邊……一邊……、因為……所以……、先……再……、越來越……）、課文主旨理解、標點用法。<br>
+    <b>還沒補的部分：</b>第 1–4 課生字完整清單尚未驗證，先只用已驗證的 5 字出題；國語第 7–12 課、數學第 7–10 單元等下半學期教到再補。題目是照老師出題方式另外寫的練習題，短文是改寫的，沒有抄課文和考卷。
   </footer>
 </div>
 
@@ -334,22 +373,23 @@ footer b{color:var(--ink)}
       <button class="close-btn" id="writeClose" type="button">✕ 關閉</button>
     </div>
     <div class="trace-row">
-      <label for="traceSelect">要描的字：</label>
-      <select id="traceSelect"></select>
+      <label for="traceSelectModal">要描的字：</label>
+      <select id="traceSelectModal"></select>
     </div>
-    <div class="board" id="board">
-      <div class="trace" id="trace" aria-hidden="true"></div>
-      <canvas id="pad" role="img" tabindex="0" aria-label="手寫田字格，用手指寫字"></canvas>
+    <div class="board modal-board" id="boardModal">
+      <div class="cross-v"></div><div class="cross-h"></div>
+      <div class="trace" id="traceModal" aria-hidden="true"></div>
+      <canvas id="padModal" role="img" tabindex="0" aria-label="手寫田字格，用手指寫字"></canvas>
     </div>
-    <div class="tool-row" role="group" aria-label="筆的顏色">
+    <div class="tool-row" id="toolsModal" role="group" aria-label="筆的顏色">
       <button class="tool" type="button" data-color="#1d2733" aria-pressed="true"><span class="dot" style="background:#1d2733"></span>黑筆</button>
       <button class="tool" type="button" data-color="#1463a8" aria-pressed="false"><span class="dot" style="background:#1463a8"></span>藍筆</button>
       <button class="tool" type="button" data-color="#d92b2b" aria-pressed="false"><span class="dot" style="background:#d92b2b"></span>紅筆</button>
-      <button class="tool" type="button" id="eraserBtn" aria-pressed="false">🧽 橡皮擦</button>
-      <button class="tool" type="button" id="traceToggle" aria-pressed="true">👀 描寫字</button>
-      <button class="tool danger" type="button" id="clearBtn">🗑️ 全部清除</button>
+      <button class="tool" type="button" data-act="eraser" aria-pressed="false">🧽 橡皮擦</button>
+      <button class="tool" type="button" data-act="trace" aria-pressed="true">👀 描寫字</button>
+      <button class="tool danger" type="button" data-act="clear">🗑️ 全部清除</button>
     </div>
-    <p class="modal-tip">用手指在格子裡慢慢寫。寫完按右上角「✕ 關閉」回到考卷。</p>
+    <p class="board-tip">用手指在格子裡慢慢寫。寫完按右上角「✕ 關閉」回到題目。</p>
   </div>
 </div>
 
@@ -359,6 +399,52 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 function shuffled(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function pickN(a,n){return shuffled(a).slice(0,n);}
 function rnd(min,max){return min+Math.floor(Math.random()*(max-min+1));}
+
+/* ================= 沒教過的字加注音（顯示用 ruby，數值比對用原字） ================= */
+/* [詞, 每字注音]：只放 L1–L6 已驗證生字以外的難字 */
+var RUBY_WORDS=[
+ ["捨不得",["ㄕㄜˇ","ㄅㄨˊ","ㄉㄜˊ"]],
+ ["體驗",["ㄊㄧˇ","ㄧㄢˋ"]],
+ ["欣賞",["ㄒㄧㄣ","ㄕㄤˇ"]],
+ ["分享",["ㄈㄣ","ㄒㄧㄤˇ"]],
+ ["燈籠",["ㄉㄥ","ㄌㄨㄥˊ"]],
+ ["整齊",["ㄓㄥˇ","ㄑㄧˊ"]],
+ ["忽然",["ㄏㄨ","ㄖㄢˊ"]],
+ ["新鮮",["ㄒㄧㄣ","ㄒㄧㄢ"]],
+ ["努力",["ㄋㄨˇ","ㄌㄧˋ"]],
+ ["特別",["ㄊㄜˋ","ㄅㄧㄝˊ"]],
+ ["滋味",["ㄗ","ㄨㄟˋ"]],
+ ["散開",["ㄙㄢˋ","ㄎㄞ"]],
+ ["涼涼",["ㄌㄧㄤˊ","ㄌㄧㄤˊ"]],
+ ["軟軟",["ㄖㄨㄢˇ","ㄖㄨㄢˇ"]],
+ ["曬",["ㄕㄞˋ"]],
+ ["濺",["ㄐㄧㄢˋ"]],
+ ["摘",["ㄓㄞ"]],
+ ["削",["ㄒㄧㄠ"]],
+ ["搖",["ㄧㄠˊ"]],
+ ["迎",["ㄧㄥˊ"]],
+ ["彈珠",["ㄉㄢˋ","ㄓㄨ"]],
+ ["貼紙",["ㄊㄧㄝ","ㄓˇ"]],
+ ["果園",["ㄍㄨㄛˇ","ㄩㄢˊ"]]
+];
+var RUBY_RE=null;
+(function(){
+  var words=RUBY_WORDS.map(function(w){return w[0];}).sort(function(a,b){return b.length-a.length;});
+  RUBY_RE=new RegExp(words.join("|"),"g");
+})();
+function rubyWord(w){
+  var entry=null;
+  for(var i=0;i<RUBY_WORDS.length;i++){if(RUBY_WORDS[i][0]===w){entry=RUBY_WORDS[i];break;}}
+  if(!entry)return esc(w);
+  var out="";
+  for(var j=0;j<w.length;j++){out+="<ruby>"+esc(w[j])+"<rt>"+entry[1][j]+"</rt></ruby>";}
+  return out;
+}
+function fmt(s){
+  var e=esc(s);
+  return e.replace(RUBY_RE,function(m){return rubyWord(m);});
+}
+function stripRuby(s){return String(s).replace(/<ruby>(.*?)<rt>.*?<\/rt><\/ruby>/g,"$1");}
 
 /* ================= 生字資料（已驗證） ================= */
 var LESSONS=[
@@ -373,145 +459,162 @@ var CHI_LATER=["國王的新衣裳","「聰明」的小熊","大象有多重？"
 var MATH_UNITS=["200 以內的數","二位數直式加減","量長度","加減關係與應用","面積大小比較","兩步驟加減"];
 var MATH_LATER=["2、5、4、8 的乘法","幾時幾分","3、6、9、7 的乘法","容量與重量"];
 
-/* ================= 全螢幕手寫板 ================= */
-var modal=document.getElementById("writeModal");
-var pad=document.getElementById("pad"), pctx=pad.getContext("2d");
-var traceEl=document.getElementById("trace");
-var traceSelect=document.getElementById("traceSelect");
-var pen={color:"#1d2733",eraser:false,drawing:false,x:0,y:0,pointerId:null};
-var traceOn=true, lastFocus=null, padReady=false;
-
-(function buildTraceSelect(){
+/* ================= 手寫板（兩塊：全螢幕 modal＋一直看得到的中段板） ================= */
+function buildTraceOptions(selectEl){
   var o0=document.createElement("option");o0.value="";o0.textContent="✍️ 自由寫（不描字）";
-  traceSelect.appendChild(o0);
+  selectEl.appendChild(o0);
   LESSONS.forEach(function(L){
     var g=document.createElement("optgroup");g.label="第"+L.no+"課 "+L.title;
     L.chars.forEach(function(c){
       var o=document.createElement("option");o.value=c[0];
       o.textContent=c[0]+"（"+c[1]+"）"+c[2];g.appendChild(o);
     });
-    traceSelect.appendChild(g);
+    selectEl.appendChild(g);
   });
-  traceSelect.addEventListener("change",function(){ setTrace(traceSelect.value,true); });
-})();
+}
+function makeBoard(ids){
+  var pad=document.getElementById(ids.pad), pctx=pad.getContext("2d");
+  var traceEl=document.getElementById(ids.trace), selectEl=document.getElementById(ids.select);
+  var toolsRoot=document.getElementById(ids.tools);
+  var st={color:"#1d2733",eraser:false,drawing:false,x:0,y:0,pointerId:null,traceOn:true,ready:false};
+  buildTraceOptions(selectEl);
+  selectEl.addEventListener("change",function(){ setTrace(selectEl.value,true); });
+  function setTrace(ch,clear){
+    traceEl.textContent=ch||"";
+    traceEl.style.display=(st.traceOn&&ch)?"grid":"none";
+    if(selectEl.value!==ch) selectEl.value=ch;
+    if(clear) clearPad();
+  }
+  function clearPad(){
+    pctx.save();pctx.setTransform(1,0,0,1,0,0);
+    pctx.clearRect(0,0,pad.width,pad.height);pctx.restore();
+  }
+  function size(){
+    var r=pad.getBoundingClientRect();
+    if(r.width<10) return false;
+    var dpr=window.devicePixelRatio||1;
+    var w=Math.round(r.width*dpr), h=Math.round(r.height*dpr);
+    if(pad.width===w&&pad.height===h&&st.ready) return true;
+    var copy=null;
+    if(st.ready&&pad.width>0){copy=document.createElement("canvas");copy.width=pad.width;copy.height=pad.height;copy.getContext("2d").drawImage(pad,0,0);}
+    pad.width=w;pad.height=h;
+    pctx.setTransform(dpr,0,0,dpr,0,0);
+    pctx.lineCap="round";pctx.lineJoin="round";
+    if(copy){pctx.save();pctx.setTransform(1,0,0,1,0,0);pctx.drawImage(copy,0,0,w,h);pctx.restore();}
+    st.ready=true;
+    return true;
+  }
+  function point(clientX,clientY){
+    var r=pad.getBoundingClientRect();
+    return {x:clientX-r.left,y:clientY-r.top};
+  }
+  function strokeTo(p){
+    pctx.globalCompositeOperation=st.eraser?"destination-out":"source-over";
+    pctx.strokeStyle=st.color;
+    pctx.lineWidth=st.eraser?38:11;
+    pctx.beginPath();pctx.moveTo(st.x,st.y);pctx.lineTo(p.x,p.y);pctx.stroke();
+    st.x=p.x;st.y=p.y;
+  }
+  function dotAt(p){
+    pctx.globalCompositeOperation=st.eraser?"destination-out":"source-over";
+    pctx.fillStyle=st.color;
+    pctx.beginPath();pctx.arc(p.x,p.y,st.eraser?19:5.5,0,Math.PI*2);pctx.fill();
+    st.x=p.x;st.y=p.y;
+  }
+  function startStroke(clientX,clientY){
+    size();
+    st.drawing=true;dotAt(point(clientX,clientY));
+  }
+  pad.addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    try{pad.setPointerCapture(e.pointerId);}catch(err){}
+    st.pointerId=e.pointerId;
+    startStroke(e.clientX,e.clientY);
+  });
+  pad.addEventListener("pointermove",function(e){
+    if(!st.drawing) return;
+    e.preventDefault();
+    strokeTo(point(e.clientX,e.clientY));
+  });
+  function endPointer(e){ if(st.pointerId===null||e.pointerId===st.pointerId){st.drawing=false;st.pointerId=null;} }
+  pad.addEventListener("pointerup",endPointer);
+  pad.addEventListener("pointercancel",endPointer);
+  pad.addEventListener("touchstart",function(e){
+    e.preventDefault();
+    var t=e.changedTouches[0];startStroke(t.clientX,t.clientY);
+  },{passive:false});
+  pad.addEventListener("touchmove",function(e){
+    e.preventDefault();
+    if(!st.drawing) return;
+    var t=e.changedTouches[0];strokeTo(point(t.clientX,t.clientY));
+  },{passive:false});
+  pad.addEventListener("touchend",function(e){e.preventDefault();st.drawing=false;},{passive:false});
+  pad.addEventListener("touchcancel",function(){st.drawing=false;},{passive:false});
+  toolsRoot.querySelectorAll("[data-color]").forEach(function(b){
+    b.addEventListener("click",function(){
+      st.color=b.getAttribute("data-color");st.eraser=false;
+      toolsRoot.querySelectorAll("[data-color]").forEach(function(x){x.setAttribute("aria-pressed",x===b);});
+      var er=toolsRoot.querySelector('[data-act="eraser"]');if(er)er.setAttribute("aria-pressed","false");
+    });
+  });
+  toolsRoot.querySelectorAll('[data-act]').forEach(function(b){
+    b.addEventListener("click",function(){
+      var act=b.getAttribute("data-act");
+      if(act==="eraser"){
+        st.eraser=!st.eraser;b.setAttribute("aria-pressed",st.eraser);
+        if(st.eraser) toolsRoot.querySelectorAll("[data-color]").forEach(function(x){x.setAttribute("aria-pressed","false");});
+      }else if(act==="clear"){
+        clearPad();
+      }else if(act==="trace"){
+        st.traceOn=!st.traceOn;
+        traceEl.style.display=(st.traceOn&&traceEl.textContent)?"grid":"none";
+        b.setAttribute("aria-pressed",st.traceOn);
+        b.textContent=st.traceOn?"👀 描寫字":"✍️ 自由寫";
+      }
+    });
+  });
+  return {size:size,clear:clearPad,setTrace:setTrace,el:pad};
+}
+var inlineBoard=makeBoard({pad:"padInline",trace:"traceInline",select:"traceSelectInline",tools:"toolsInline"});
+var modalBoard=makeBoard({pad:"padModal",trace:"traceModal",select:"traceSelectModal",tools:"toolsModal"});
 
-function setTrace(ch,clear){
-  traceEl.textContent=ch||"";
-  traceEl.style.display=(traceOn&&ch)?"grid":"none";
-  if(traceSelect.value!==ch) traceSelect.value=ch;
-  if(clear) clearPad();
-}
-function clearPad(){
-  pctx.save();pctx.setTransform(1,0,0,1,0,0);
-  pctx.clearRect(0,0,pad.width,pad.height);pctx.restore();
-}
-function sizePad(){
-  var r=pad.getBoundingClientRect();
-  if(r.width<10) return;
-  var dpr=window.devicePixelRatio||1;
-  var w=Math.round(r.width*dpr), h=Math.round(r.height*dpr);
-  if(pad.width===w&&pad.height===h&&padReady) return;
-  var copy=null;
-  if(padReady&&pad.width>0){copy=document.createElement("canvas");copy.width=pad.width;copy.height=pad.height;copy.getContext("2d").drawImage(pad,0,0);}
-  pad.width=w;pad.height=h;
-  pctx.setTransform(dpr,0,0,dpr,0,0);
-  pctx.lineCap="round";pctx.lineJoin="round";
-  if(copy){pctx.save();pctx.setTransform(1,0,0,1,0,0);pctx.drawImage(copy,0,0,w,h);pctx.restore();}
-  padReady=true;
+var modal=document.getElementById("writeModal");
+function scrollToEl(el,opts){ try{ el.scrollIntoView(opts); }catch(err){} }
+function fallbackToInline(ch){
+  modal.classList.remove("open");
+  if(ch) inlineBoard.setTrace(ch,true);
+  var card=document.getElementById("inlineBoardCard");
+  scrollToEl(card,{block:"center"});
+  card.classList.add("flash");
+  inlineBoard.size();
+  document.getElementById("inlineTip").textContent="✨ 手寫板在這裡！直接在格子裡寫就可以了。";
+  setTimeout(function(){card.classList.remove("flash");},2500);
 }
 function openWrite(ch,title){
-  lastFocus=document.activeElement;
   document.getElementById("writeTitle").textContent=title||"🖐️ 手寫板";
   modal.classList.add("open");
-  document.body.style.overflow="hidden";
-  setTrace(ch||"",true);
-  requestAnimationFrame(function(){ sizePad(); clearPad();
-    document.getElementById("writeClose").focus({preventScroll:true}); });
+  modalBoard.setTrace(ch||"",true);
+  requestAnimationFrame(function(){ modalBoard.size(); });
+  setTimeout(function(){
+    if(!modal.classList.contains("open")) return;
+    var cs=getComputedStyle(modal);
+    var r=modal.getBoundingClientRect();
+    var visible=cs.display!=="none"&&cs.visibility!=="hidden"&&r.height>10&&r.width>10;
+    if(!visible){ fallbackToInline(ch); }
+    else { modalBoard.size(); }
+  },300);
 }
 function closeWrite(){
   modal.classList.remove("open");
-  document.body.style.overflow="";
-  pen.drawing=false;
-  if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
 }
 document.getElementById("writeClose").addEventListener("click",closeWrite);
 document.getElementById("btnWriteTop").addEventListener("click",function(){openWrite("","🖐️ 手寫板");});
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&modal.classList.contains("open")) closeWrite();
 });
-window.addEventListener("resize",function(){ if(modal.classList.contains("open")) sizePad(); });
-
-function padPoint(clientX,clientY){
-  var r=pad.getBoundingClientRect();
-  return {x:clientX-r.left,y:clientY-r.top};
-}
-function strokeTo(p){
-  pctx.globalCompositeOperation=pen.eraser?"destination-out":"source-over";
-  pctx.strokeStyle=pen.color;
-  pctx.lineWidth=pen.eraser?38:11;
-  pctx.beginPath();pctx.moveTo(pen.x,pen.y);pctx.lineTo(p.x,p.y);pctx.stroke();
-  pen.x=p.x;pen.y=p.y;
-}
-function dotAt(p){
-  pctx.globalCompositeOperation=pen.eraser?"destination-out":"source-over";
-  pctx.fillStyle=pen.color;
-  pctx.beginPath();pctx.arc(p.x,p.y,pen.eraser?19:5.5,0,Math.PI*2);pctx.fill();
-  pen.x=p.x;pen.y=p.y;
-}
-function startStroke(clientX,clientY){
-  sizePad();
-  pen.drawing=true;dotAt(padPoint(clientX,clientY));
-}
-/* Pointer 事件（主要） */
-pad.addEventListener("pointerdown",function(e){
-  e.preventDefault();
-  try{pad.setPointerCapture(e.pointerId);}catch(err){}
-  pen.pointerId=e.pointerId;
-  startStroke(e.clientX,e.clientY);
-});
-pad.addEventListener("pointermove",function(e){
-  if(!pen.drawing) return;
-  e.preventDefault();
-  strokeTo(padPoint(e.clientX,e.clientY));
-});
-function endPointer(e){ if(pen.pointerId===null||e.pointerId===pen.pointerId){pen.drawing=false;pen.pointerId=null;} }
-pad.addEventListener("pointerup",endPointer);
-pad.addEventListener("pointercancel",endPointer);
-/* Touch 事件備援（舊 WebView 沒有 pointer 時也能寫） */
-pad.addEventListener("touchstart",function(e){
-  e.preventDefault();
-  var t=e.changedTouches[0];startStroke(t.clientX,t.clientY);
-},{passive:false});
-pad.addEventListener("touchmove",function(e){
-  e.preventDefault();
-  if(!pen.drawing) return;
-  var t=e.changedTouches[0];strokeTo(padPoint(t.clientX,t.clientY));
-},{passive:false});
-pad.addEventListener("touchend",function(e){
-  e.preventDefault();
-  pen.drawing=false;
-},{passive:false});
-pad.addEventListener("touchcancel",function(){pen.drawing=false;},{passive:false});
-
-document.querySelectorAll("[data-color]").forEach(function(b){
-  b.addEventListener("click",function(){
-    pen.color=b.getAttribute("data-color");pen.eraser=false;
-    document.querySelectorAll("[data-color]").forEach(function(x){x.setAttribute("aria-pressed",x===b);});
-    document.getElementById("eraserBtn").setAttribute("aria-pressed","false");
-  });
-});
-document.getElementById("eraserBtn").addEventListener("click",function(){
-  pen.eraser=!pen.eraser;this.setAttribute("aria-pressed",pen.eraser);
-  if(pen.eraser) document.querySelectorAll("[data-color]").forEach(function(x){x.setAttribute("aria-pressed","false");});
-});
-document.getElementById("clearBtn").addEventListener("click",clearPad);
-document.getElementById("traceToggle").addEventListener("click",function(){
-  traceOn=!traceOn;
-  traceEl.style.display=(traceOn&&traceEl.textContent)?"grid":"none";
-  this.setAttribute("aria-pressed",traceOn);
-  this.textContent=traceOn?"👀 描寫字":"✍️ 自由寫";
-});
-/* 每一題旁邊的手寫按鈕（事件委派，考卷重出題也有效） */
+window.addEventListener("resize",function(){ inlineBoard.size(); if(modal.classList.contains("open")) modalBoard.size(); });
+window.addEventListener("load",function(){ inlineBoard.size(); });
+/* 每一題旁邊的手寫按鈕（事件委派，題目重出也有效） */
 document.addEventListener("click",function(e){
   var b=e.target.closest?e.target.closest(".q-write-btn"):null;
   if(!b) return;
@@ -521,7 +624,7 @@ function writeBtn(title){
   return '<button type="button" class="q-write-btn" data-title="'+esc(title||"🖐️ 手寫板（打草稿）")+'">🖐️ 打開手寫板</button>';
 }
 
-/* ================= 考卷引擎（交卷才批改、打分數） ================= */
+/* ================= 練習引擎（寫完才批改、打分數） ================= */
 var exams={};
 function qWrap(kind,item,no,inner){
   return '<div class="q" id="q-'+kind+'-'+item.id+'"><span class="qno">'+no+'.</span>'
@@ -532,8 +635,8 @@ function mcHtml(kind,item){
   var opts=shuffled(item.options);
   var h='<div class="opts" role="radiogroup" aria-label="選項">';
   opts.forEach(function(o,i){
-    h+='<label class="opt" data-val="'+esc(o)+'"><input type="radio" name="'+kind+'-'+item.id+'" value="'+esc(o)+'">'
-      +'<span>'+["①","②","③","④"][i]+" "+esc(o)+'</span></label>';
+    h+='<label class="opt" data-val="'+esc(stripRuby(o))+'"><input type="radio" name="'+kind+'-'+item.id+'" value="'+esc(stripRuby(o))+'">'
+      +'<span>'+["①","②","③","④"][i]+" "+fmt(o)+'</span></label>';
   });
   return h+"</div>";
 }
@@ -542,28 +645,24 @@ function renderExam(kind,built){
   var items=[];
   built.sections.forEach(function(sec,si){ sec.items.forEach(function(it){it.sec=si;items.push(it);}); });
   exams[kind]={built:built,items:items,graded:false,warned:false,matchPairs:{}};
-  var h='<div class="paper-head"><div class="school">高雄市加昌國民小學</div>'
-    +'<div class="exam-title">115 學年度第 1 學期　'+esc(built.subject)+'科期中考查</div>'
-    +'<div class="range">'+esc(built.range)+'　・　滿分 100 分　・　全部寫完再按最下面的「交卷」</div>'
-    +'<div class="id-row"><label>二年<input inputmode="numeric" aria-label="班級" placeholder="">班</label>'
-    +'<label>座號<input inputmode="numeric" aria-label="座號"></label>'
-    +'<label>姓名<input class="name" aria-label="姓名"></label></div></div>'
+  var h='<div class="sheet-head"><div class="sheet-title">'+(kind==="chi"?"📖 國語小挑戰":"🔢 數學小挑戰")+'</div>'
+    +'<div class="sheet-range">'+fmt(built.range)+'　・　滿分 100 分 ⭐　・　全部寫完再按最下面的「交卷看分數」</div></div>'
     +'<div class="score-box" id="score-'+kind+'" role="status"></div>';
   built.sections.forEach(function(sec,si){
-    h+='<div class="exam-sec"><h3>'+esc(sec.title)+'<span class="pts">（共 '+sec.pts+' 分）</span></h3>';
-    if(sec.note) h+='<p class="sec-note">'+esc(sec.note)+'</p>';
+    h+='<div class="exam-sec"><h3>'+fmt(sec.title)+'<span class="pts">（共 '+sec.pts+' 分）</span></h3>';
+    if(sec.note) h+='<p class="sec-note">'+fmt(sec.note)+'</p>';
     h+=sec.html+"</div>";
   });
   h+='<div class="submit-zone"><div class="score-box" id="scoreb-'+kind+'" role="status" style="text-align:left;margin-bottom:16px"></div><div class="warn" id="warn-'+kind+'"></div>'
-    +'<button type="button" class="submit-btn" id="submit-'+kind+'">📩 交卷（老師改考卷）</button>'
-    +'<button type="button" class="again-btn" id="again-'+kind+'">🔁 再考一次（換一組題目）</button>'
+    +'<button type="button" class="submit-btn" id="submit-'+kind+'">🎉 交卷看分數</button>'
+    +'<button type="button" class="again-btn" id="again-'+kind+'">🔁 再玩一次（換一組題目）</button>'
     +'<p class="progress-note" id="prog-'+kind+'"></p></div>';
   paper.innerHTML=h;
   bindMatch(kind,paper);
   document.getElementById("submit-"+kind).addEventListener("click",function(){ submitExam(kind); });
   document.getElementById("again-"+kind).addEventListener("click",function(){
     if(kind==="chi") renderExam("chi",buildChiExam()); else renderExam("math",buildMathExam());
-    document.getElementById(kind==="chi"?"examChiWrap":"examMathWrap").scrollIntoView({block:"start"});
+    scrollToEl(document.getElementById(kind==="chi"?"examChiWrap":"examMathWrap"),{block:"start"});
   });
   paper.addEventListener("input",function(){ updateProgress(kind); });
   paper.addEventListener("change",function(){ updateProgress(kind); });
@@ -605,7 +704,7 @@ function refreshMatch(kind,paper){
   paper.querySelectorAll('.match-btn[data-side="left"]').forEach(function(b){
     var v=b.getAttribute("data-val"), paired=ex.matchPairs[v];
     b.classList.remove("sel");b.classList.toggle("paired",!!paired);
-    b.innerHTML=esc(v)+(paired?'<span class="tag">➜ '+esc(paired)+"</span>":"");
+    b.innerHTML=fmt(v)+(paired?'<span class="tag">➜ '+fmt(paired)+"</span>":"");
   });
   paper.querySelectorAll('.match-btn[data-side="right"]').forEach(function(b){
     var v=b.getAttribute("data-val");
@@ -636,22 +735,21 @@ function submitExam(kind){
   if(un>0&&!ex.warned){
     ex.warned=true;
     var w=document.getElementById("warn-"+kind);
-    w.textContent="⚠️ 還有 "+un+" 題沒有寫！先回去檢查，真的要交卷就再按一次「交卷」。";
+    w.textContent="⚠️ 還有 "+un+" 題沒有寫！先回去檢查，真的要交卷就再按一次「交卷看分數」。";
     w.classList.add("show");
-    w.scrollIntoView({block:"center"});
+    scrollToEl(w,{block:"center"});
     return;
   }
   ex.graded=true;
   document.getElementById("warn-"+kind).classList.remove("show");
   var paper=document.getElementById(kind==="chi"?"paperChi":"paperMath");
   paper.querySelectorAll("input,select,textarea").forEach(function(el){
-    if(el.closest(".id-row")) return;
     el.disabled=true;
   });
   document.getElementById("submit-"+kind).style.display="none";
   document.getElementById("again-"+kind).classList.add("show");
   paintGrades(kind);
-  document.getElementById("score-"+kind).scrollIntoView({block:"start"});
+  scrollToEl(document.getElementById("score-"+kind),{block:"start"});
 }
 function paintGrades(kind){
   var ex=exams[kind];
@@ -669,8 +767,8 @@ function paintGrades(kind){
       wrap.classList.toggle("graded-bad",!ok);
       wrap.querySelector(".mark").textContent=ok?"✓":"✕";
       var exEl=wrap.querySelector(".explain");
-      exEl.innerHTML=(ok?"✓ 答對了！（+"+it.pts+" 分）":"✕ 答錯了。正確答案：<span class='ans'>"+esc(it.answerText)+"</span>。")
-        +" "+esc(it.explain)
+      exEl.innerHTML=(ok?"✓ 答對了！（+"+it.pts+" 分）":"✕ 答錯了。正確答案：<span class='ans'>"+fmt(it.answerText)+"</span>。")
+        +" "+fmt(it.explain)
         +(it.type==="sentence"
           ? '<span class="self-row"><button type="button" data-self="1" data-item="'+it.id+'" aria-pressed="'+(it.override===true)+'">👨‍👩‍👧 家長確認：寫得好，給分</button>'
             +'<button type="button" data-self="0" data-item="'+it.id+'" aria-pressed="'+(it.override===false)+'">還要再練習，不給分</button></span>'
@@ -691,8 +789,8 @@ function paintGrades(kind){
     var it=ex.items.filter(function(x){return x.type==="match"&&x.left===left;})[0];
     if(it){b.classList.toggle("pair-ok",it.ok);b.classList.toggle("pair-bad",!it.ok);
       var paired=ex.matchPairs[left];
-      b.innerHTML=(it.ok?'<span style="color:#12805c;font-size:28px">✓ </span>':'<span style="color:#d92b2b;font-size:28px">✕ </span>')
-        +esc(left)+(paired?'<span class="tag">➜ '+esc(paired)+"</span>":"");}
+      b.innerHTML=(it.ok?'<span style="color:#12805c;font-size:28px">✓ </span>':'<span style="color:#e63946;font-size:28px">✕ </span>')
+        +fmt(left)+(paired?'<span class="tag">➜ '+fmt(paired)+"</span>":"");}
   });
   paper.querySelectorAll(".self-row button").forEach(function(b){
     b.addEventListener("click",function(){
@@ -702,17 +800,17 @@ function paintGrades(kind){
     });
   });
   var box=document.getElementById("score-"+kind);
-  var h='<div class="total">總分 '+total+' <small>/ 100 分</small></div>'
-    +'<div style="font-weight:800;font-size:18px">'+(total>=90?"太厲害了，幾乎全對！":total>=80?"做得很好，把錯的看一次就更棒了！":total>=60?"不錯喔，錯題訂正完再考一次試試看。":"沒關係，先看下面錯題的正確答案，訂正後再考一次。")+"</div>"
+  var h='<div class="total">🌟 總分 '+total+' <small>/ 100 分</small></div>'
+    +'<div style="font-weight:800;font-size:18px">'+(total>=90?"太厲害了，幾乎全對！⭐⭐⭐":total>=80?"做得很好，把錯的看一次就更棒了！":total>=60?"不錯喔，錯題訂正完再玩一次試試看。":"沒關係，先看下面錯題的正確答案，訂正後再玩一次。")+"</div>"
     +'<div class="score-grid">';
   ex.built.sections.forEach(function(sec,si){
-    h+="<div>"+esc(sec.short)+"：<b>"+secGot[si]+"</b> / "+sec.pts+" 分</div>";
+    h+="<div>"+fmt(sec.short)+"：<b>"+secGot[si]+"</b> / "+sec.pts+" 分</div>";
   });
   h+="</div>";
   if(wrong.length){
     h+='<div class="wrong-list"><h4>✕ 錯題清單（共 '+wrong.length+' 題，要訂正喔）</h4><ol>';
     wrong.forEach(function(it){
-      h+="<li>"+esc(it.label)+"——正確答案：<span class='ans'>"+esc(it.answerText)+"</span>。"+esc(it.explain)+"</li>";
+      h+="<li>"+fmt(it.label)+"——正確答案：<span class='ans'>"+fmt(it.answerText)+"</span>。"+fmt(it.explain)+"</li>";
     });
     h+="</ol></div>";
   }else{
@@ -723,11 +821,11 @@ function paintGrades(kind){
   var boxB=document.getElementById("scoreb-"+kind);
   if(boxB){boxB.innerHTML=h;boxB.classList.add("show");}
   var prog=document.getElementById("prog-"+kind);
-  if(prog) prog.textContent="已經交卷批改完了。綠色 ✓ 是答對，紅色 ✕ 是答錯，訂正完可以按「再考一次」換一組題目。";
+  if(prog) prog.textContent="已經交卷批改完了。綠色 ✓ 是答對，紅色 ✕ 是答錯，訂正完可以按「再玩一次」換一組題目。";
 }
 
-/* ================= 國語考卷題庫 ================= */
-/* 一、看注音寫國字：[前半句, 後半句, 注音, 答案, 解說] */
+/* ================= 國語題庫（老師會考的重點：生字形近／同音／多音、句型、主旨、標點） ================= */
+/* 生字小挑戰：[前半句, 後半句, 注音, 答案, 解說] */
 var CHAR_CORE=[
  ["請","在自己的位子上。","ㄗㄨㄛˋ","坐","「坐下」的「坐」沒有广字頭；有广字頭的「座」是座位的座。"],
  ["媽媽","了一個圓圓的荷包蛋。","ㄐㄧㄢ","煎","「煎蛋」的「煎」下面有火；「尖」是尖尖的尖，不要寫錯。"],
@@ -769,7 +867,7 @@ var CHAR_POOL=[
  ["","人吃了柿餅都說好。","ㄎㄜˋ","客","「客人」的「客」有宀字頭。"],
  ["這是媽媽的心","。","ㄧˋ","意","「心意」的「意」下面是心。"]
 ];
-/* 二、標點符號：parts 之間填 answers */
+/* 標點小關卡：parts 之間填 answers */
 var PUNCT_SETS=[
  {parts:["媽媽問：「你今天想吃什麼","」我說：「我想吃柿餅","也想喝牛奶","」媽媽笑了","說：「好","我們一起做早餐！」"],
   answers:["？","，","。","，","，"],
@@ -781,7 +879,7 @@ var PUNCT_SETS=[
   answers:["，","。","。","，","。"],
   explains:["「因為……所以……」中間用逗號「，」。","一句話說完了，用句號「。」。","老師的話說完了，用句號「。」。","「一邊……一邊……」中間用逗號「，」。","最後一句說完了，用句號「。」。"]}
 ];
-/* 三、文章理解（課文改寫短文） */
+/* 故事小偵探（課文改寫短文，難字會自動加注音） */
 var PASSAGES=[
  {title:"坐竹籃船",
   text:"暑假的時候，我到鄉下找阿公。阿公說要帶我去坐一種很特別的船，我跑到河邊一看，原來是一隻用竹子編成的大籃子！我小心的跨進去，坐在裡面，覺得自己好像坐在一個大碗裡。阿公拿起槳，慢慢的划，竹船在水面上輕輕搖，水波一圈一圈散開。一條魚忽然跳出水面，濺起好多水花，嚇了我一跳，又覺得好好玩。風吹過來，涼涼的，遠遠的還聽見鳥叫聲。阿公說，這種竹籃船以前是捕魚的人用的。船慢慢靠近岸邊，我還捨不得下來，心裡想：明年暑假，我還要再來坐一次！",
@@ -802,13 +900,13 @@ var PASSAGES=[
    ["這篇短文主要告訴我們什麼？",["柿子樹很高","好吃的柿餅是許多人一起努力做出來的","客人喜歡排隊","秋天會變冷"],"好吃的柿餅是許多人一起努力做出來的","最後作者想到，一顆柿子要經過許多人的努力才變好吃。"]
   ]}
 ];
-/* 四、連連看 */
+/* 連連看小遊戲 */
 var MATCH_SETS=[
  [["蘋果","平平安安"],["橘子","大吉大利"],["柿子","心想事成"]],
  [["一起做早餐","煎蛋"],["走過小巷","小貓"],["坐竹籃船","竹籃船"]],
  [["運動會","彩旗"],["小鎮的柿餅節","柿餅"],["新學年新希望","新希望"]]
 ];
-/* 五、選出最適當的答案：課文主旨（每課一題） */
+/* 課文主旨理解（每課一題） */
 var MAIN_QS=[
  ["〈新學年新希望〉主要在告訴我們什麼？",["新學年要許下希望，並一步一步努力做到","開學要買很多新玩具","放假時要睡到中午","下雨天不要出門"],"新學年要許下希望，並一步一步努力做到","這一課寫新學年許下希望，再努力完成。"],
  ["〈一起做早餐〉主要在告訴我們什麼？",["早餐不要吃太多","和家人一起動手做早餐，是快樂的時光","番茄是紅色的","牛奶要冰冰的才好喝"],"和家人一起動手做早餐，是快樂的時光","這一課寫全家一起做早餐的快樂。"],
@@ -817,14 +915,27 @@ var MAIN_QS=[
  ["〈坐竹籃船〉主要在告訴我們什麼？",["竹子可以做很多東西","暑假在鄉下坐竹籃船，是新鮮又好玩的體驗","鳥叫聲很好聽","鄉下的風很大"],"暑假在鄉下坐竹籃船，是新鮮又好玩的體驗","這一課寫在鄉下坐竹籃船的新鮮體驗。"],
  ["〈小鎮的柿餅節〉主要在告訴我們什麼？",["柿子是橘紅色的","小鎮的人一起做柿餅、迎客人，分享甜甜的滋味","客人喜歡買東西","秋天天氣會變冷"],"小鎮的人一起做柿餅、迎客人，分享甜甜的滋味","柿餅節是大家一起努力、分享甜滋味的節日。"]
 ];
+/* 形近字／同音字 */
 var CONFUSE_QS=[
  ["請坐在自己的（　）上。",["坐位","座位","作位","做位"],"座位","「座位」的「座」有广字頭；「坐」是坐下的坐。"],
  ["媽媽（　）了一個荷包蛋。",["尖","間","煎","肩"],"煎","「煎蛋」的「煎」下面有火；「尖」是尖尖的尖。"],
  ["公（　）裡有大樹和花。",["圓","園","員","原"],"園","「公園」的「園」是種花草的地方；「圓」是圓形的圓。"],
  ["客人走（　）小鎮買柿餅。",["近","今","金","進"],"進","「走進」是走進來，用「進」；「近」是靠近的近。"],
  ["走過小（　），看見一隻小貓。",["向","巷","像","象"],"巷","「小巷」的「巷」是小街道；「向」是方向的向。"],
- ["竹船慢慢靠（　）岸邊。",["進","近","盡","勁"],"近","「靠近」是距離很近，用「近」；「進」是進去的進。"]
+ ["竹船慢慢靠（　）岸邊。",["進","近","盡","勁"],"近","「靠近」是距離很近，用「近」；「進」是進去的進。"],
+ ["「圓圓的月亮」的「圓」，和哪個字最容易寫錯？",["園","員","元","原"],"園","「圓形」的「圓」和「公園」的「園」長得很像，意思不一樣。"],
+ ["「再見」的「再」和「在」有什麼不同？",["意思一樣","「再」是又一次，「在」是正在、在哪裡","「再」是地點","沒有不同"],"「再」是又一次，「在」是正在、在哪裡","「再見」是又一次見面；「在學校」是在哪裡。"]
 ];
+/* 多音字 */
+var POLY_QS=[
+ ["「快樂」的「樂」讀什麼？",["ㄌㄜˋ","ㄩㄝˋ"],"ㄌㄜˋ","「快樂」的「樂」讀 ㄌㄜˋ；「音樂」的「樂」讀 ㄩㄝˋ，同一個字有兩種讀音。"],
+ ["「音樂」的「樂」讀什麼？",["ㄌㄜˋ","ㄩㄝˋ"],"ㄩㄝˋ","「音樂」的「樂」讀 ㄩㄝˋ；「快樂」的「樂」讀 ㄌㄜˋ。"],
+ ["「長大」的「長」讀什麼？",["ㄔㄤˊ","ㄓㄤˇ"],"ㄓㄤˇ","「長大」的「長」讀 ㄓㄤˇ；「很長」的「長」讀 ㄔㄤˊ。"],
+ ["「銀行」的「行」讀什麼？",["ㄒㄧㄥˊ","ㄏㄤˊ"],"ㄏㄤˊ","「銀行」的「行」讀 ㄏㄤˊ；「行走」的「行」讀 ㄒㄧㄥˊ。"],
+ ["「都是」的「都」讀什麼？",["ㄉㄨ","ㄉㄡ"],"ㄉㄡ","「都是」的「都」讀 ㄉㄡ；「首都」的「都」讀 ㄉㄨ。"],
+ ["「只有」的「只」讀什麼？",["ㄓˇ","ㄓ"],"ㄓˇ","「只有」的「只」讀 ㄓˇ；「一隻小貓」的「隻」讀 ㄓ。"]
+];
+/* 句型：要……還要……、一邊……一邊……、因為……所以……、先……再……、越來越…… */
 var PATTERN_QS={
  because:["照樣造句：「因為下雨，所以比賽改天。」哪一句是照樣造的？",
    ["因為我累了，所以先休息一下。","因為下雨真好玩。","所以我去學校，因為。","因為因為，所以所以。"],
@@ -837,7 +948,10 @@ var PATTERN_QS={
    "我要學畫畫，還要學唱歌。","「要……還要……」表示想要做兩件事。"],
  side:["照樣造句：「媽媽一邊煮飯，一邊聽音樂。」哪一句是照樣造的？",
    ["我一邊跑步很快。","一邊一邊真好玩。","他唱歌一邊。","妹妹一邊唱歌，一邊跳舞。"],
-   "妹妹一邊唱歌，一邊跳舞。","「一邊……一邊……」表示兩件事同時做。"]
+   "妹妹一邊唱歌，一邊跳舞。","「一邊……一邊……」表示兩件事同時做。"],
+ increasing:["照樣造句：「天氣越來越冷了。」哪一句是照樣造的？",
+   ["天氣越來越熱了。","越來越越來越。","天氣冷了越來越。","天氣越來越。"],
+   "天氣越來越熱了。","「越來越……」表示程度一直增加。"]
 };
 var SENTENCE_QS={
  because:{prompt:"用「因為……所以……」造一個句子。",example:"因為天氣很熱，所以我想吃冰。",
@@ -851,35 +965,38 @@ var SENTENCE_QS={
    check:function(v){return v.indexOf("要")>-1&&v.indexOf("還要")>v.indexOf("要")&&v.length>=9;}},
  side:{prompt:"用「一邊……一邊……」造一個句子。",example:"妹妹一邊唱歌，一邊跳舞。",
    model:"例如：妹妹一邊唱歌，一邊跳舞。兩件事要同時做。",
-   check:function(v){var a=v.indexOf("一邊");return a>-1&&v.indexOf("一邊",a+2)>-1&&v.length>=9;}}
+   check:function(v){var a=v.indexOf("一邊");return a>-1&&v.indexOf("一邊",a+2)>-1&&v.length>=9;}},
+ increasing:{prompt:"用「越來越……」造一個句子。",example:"我長得越來越高了。",
+   model:"例如：我長得越來越高了。說一件慢慢變多、變大、變好的事。",
+   check:function(v){return v.indexOf("越來越")>-1&&v.length>=8;}}
 };
 
 function buildChiExam(){
   var sections=[];
-  /* 一、看注音寫國字 10 格 ×2 分 */
+  /* 生字小挑戰 10 格 ×2 分 */
   var chars=shuffled(pickN(CHAR_CORE,5).concat(pickN(CHAR_POOL,5)));
   var items1=chars.map(function(c,i){
     return {id:"c1-"+i,type:"char",pts:2,answer:c[3],answerText:c[3],
-      label:"一、看注音寫國字第 "+(i+1)+" 格（"+c[2]+"）",explain:c[4]};
+      label:"生字小挑戰第 "+(i+1)+" 格（"+c[2]+"）",explain:c[4]};
   });
   var html1=chars.map(function(c,i){
     return qWrap("chi",items1[i],i+1,
-      '<div class="qtext">'+esc(c[0])+'<input class="char-input" id="chi-c1-'+i+'" maxlength="2" autocomplete="off" aria-label="第 '+(i+1)+' 格，寫出國字">'
-      +'<span class="zy">（'+esc(c[2])+'）</span>'+esc(c[1])+'</div>'+writeBtn("🖐️ 手寫板（先在格子裡練寫，再打字填答案）"));
+      '<div class="qtext">'+fmt(c[0])+'<input class="char-input" id="chi-c1-'+i+'" maxlength="2" autocomplete="off" aria-label="第 '+(i+1)+' 格，寫出國字">'
+      +'<span class="zy">（'+esc(c[2])+'）</span>'+fmt(c[1])+'</div>'+writeBtn("🖐️ 手寫板（先在格子裡練寫，再打字填答案）"));
   }).join("");
-  sections.push({title:"一、看注音，寫國字",short:"一、看注音寫國字",pts:20,
+  sections.push({title:"🔤 生字小挑戰",short:"🔤 生字",pts:20,
     note:"每格 2 分，共 20 分。看注音，把正確的國字寫進格子裡（可以用手寫板先練寫，再用鍵盤打字填進去）。",
     html:html1,items:items1});
-  /* 二、標點符號 5 格 ×2 分 */
+  /* 標點小關卡 5 格 ×2 分 */
   var ps=PUNCT_SETS[rnd(0,PUNCT_SETS.length-1)];
   var items2=ps.answers.map(function(a,i){
     return {id:"c2-"+i,type:"punct",pts:2,answer:a,answerText:"「"+a+"」",
-      label:"二、標點符號第 "+(i+1)+" 格",explain:ps.explains[i]};
+      label:"標點小關卡第 "+(i+1)+" 格",explain:ps.explains[i]};
   });
   var punctOpts=["","，","。","？","！","：","、"];
   var html2='<div class="passage no-indent">';
   ps.parts.forEach(function(part,i){
-    html2+=esc(part);
+    html2+=fmt(part);
     if(i<ps.answers.length){
       html2+='<span class="q punct-q" id="q-chi-c2-'+i+'"><select class="punct-select" id="chi-c2-'+i+'" aria-label="標點符號第 '+(i+1)+' 格">'
         +punctOpts.map(function(o){return '<option value="'+o+'">'+(o||"（　）")+"</option>";}).join("")
@@ -887,71 +1004,72 @@ function buildChiExam(){
     }
   });
   html2+="</div>"+writeBtn("🖐️ 手寫板（打草稿）");
-  sections.push({title:"二、把標點符號填入文章中",short:"二、標點符號",pts:10,
+  sections.push({title:"✏️ 標點小關卡",short:"✏️ 標點",pts:10,
     note:"每格 2 分，共 10 分。選出正確的標點符號：， 。 ？ ！ ： 、",
     html:html2,items:items2});
-  /* 三、文章理解 5 題 ×4 分 */
+  /* 故事小偵探 5 題 ×4 分 */
   var pg=PASSAGES[rnd(0,PASSAGES.length-1)];
   var items3=pg.qs.map(function(q,i){
     return {id:"c3-"+i,type:"mc",pts:4,options:q[1],answer:q[2],answerText:q[2],
-      label:"三、文章理解第 "+(i+1)+" 題",explain:q[3]};
+      label:"故事小偵探第 "+(i+1)+" 題",explain:q[3]};
   });
-  var html3='<div class="passage">'+esc(pg.text)+"</div>"+pg.qs.map(function(q,i){
-    return qWrap("chi",items3[i],i+1,'<div class="qtext">'+esc(q[0])+"</div>"+mcHtml("chi",items3[i])+writeBtn());
+  var html3='<div class="passage">'+fmt(pg.text)+"</div>"+pg.qs.map(function(q,i){
+    return qWrap("chi",items3[i],i+1,'<div class="qtext">'+fmt(q[0])+"</div>"+mcHtml("chi",items3[i])+writeBtn());
   }).join("");
-  sections.push({title:"三、根據文章內容作答",short:"三、文章理解",pts:20,
-    note:"每題 4 分，共 20 分。先把短文看完，再選出正確的答案。",
+  sections.push({title:"📖 故事小偵探",short:"📖 故事理解",pts:20,
+    note:"每題 4 分，共 20 分。先把短文看完，再選出正確的答案。難字旁邊有注音喔！",
     html:html3,items:items3});
-  /* 四、連連看 3 組 ×4 分 */
+  /* 連連看小遊戲 3 組 ×4 分 */
   var pairs=MATCH_SETS[rnd(0,MATCH_SETS.length-1)];
   var items4=pairs.map(function(p,i){
     return {id:"c4-"+i,type:"match",pts:4,left:p[0],answer:p[1],answerText:p[0]+" ➜ "+p[1],
-      label:"四、連連看「"+p[0]+"」",explain:"「"+p[0]+"」要配「"+p[1]+"」。"};
+      label:"連連看「"+p[0]+"」",explain:"「"+p[0]+"」要配「"+p[1]+"」。"};
   });
   var rights=shuffled(pairs.map(function(p){return p[1];}));
   var html4='<p class="sec-note">先點左邊一個，再點右邊配對的。</p><div class="match-grid"><div class="match-col">'
-    +pairs.map(function(p){return '<button type="button" class="match-btn" data-side="left" data-val="'+esc(p[0])+'">'+esc(p[0])+"</button>";}).join("")
+    +pairs.map(function(p){return '<button type="button" class="match-btn" data-side="left" data-val="'+esc(p[0])+'">'+fmt(p[0])+"</button>";}).join("")
     +'</div><div class="match-col">'
-    +rights.map(function(r){return '<button type="button" class="match-btn" data-side="right" data-val="'+esc(r)+'">'+esc(r)+"</button>";}).join("")
+    +rights.map(function(r){return '<button type="button" class="match-btn" data-side="right" data-val="'+esc(r)+'">'+fmt(r)+"</button>";}).join("")
     +"</div></div>"+writeBtn();
-  sections.push({title:"四、連連看",short:"四、連連看",pts:12,
+  sections.push({title:"🔗 連連看小遊戲",short:"🔗 連連看",pts:12,
     note:"每組 4 分，共 12 分。把左邊和右邊配起來。",
     html:html4,items:items4});
-  /* 五、選出最適當的答案 10 題 ×3 分 */
-  var pairA=Math.random()<0.5;
-  var patKeys=pairA?["because","first"]:["want","side"];
-  var sentKeys=pairA?["want","side"]:["because","first"];
-  var qs5=MAIN_QS.concat(pickN(CONFUSE_QS,2)).concat(patKeys.map(function(k){return PATTERN_QS[k];}));
+  /* 選答案小達人 10 題 ×3 分：6 主旨＋2 形近／同音／多音＋2 句型 */
+  var allPatKeys=["because","first","want","side","increasing"];
+  var patKeys=pickN(allPatKeys,2);
+  var restPatKeys=allPatKeys.filter(function(k){return patKeys.indexOf(k)<0;});
+  var sentKeys=pickN(restPatKeys,2);
+  var qs5=MAIN_QS.concat(pickN(CONFUSE_QS.concat(POLY_QS),2)).concat(patKeys.map(function(k){return PATTERN_QS[k];}));
   var items5=qs5.map(function(q,i){
     return {id:"c5-"+i,type:"mc",pts:3,options:q[1],answer:q[2],answerText:q[2],
-      label:"五、選出最適當的答案第 "+(i+1)+" 題",explain:q[3]};
+      label:"選答案小達人第 "+(i+1)+" 題",explain:q[3]};
   });
   var html5=qs5.map(function(q,i){
-    return qWrap("chi",items5[i],i+1,'<div class="qtext">'+esc(q[0])+"</div>"+mcHtml("chi",items5[i])+writeBtn());
+    return qWrap("chi",items5[i],i+1,'<div class="qtext">'+fmt(q[0])+"</div>"+mcHtml("chi",items5[i])+writeBtn());
   }).join("");
-  sections.push({title:"五、選出最適當的答案",short:"五、課文主旨與句型",pts:30,
-    note:"每題 3 分，共 30 分。前面考每一課主要在說什麼，後面考形近字和句型。",
+  sections.push({title:"🎯 選答案小達人",short:"🎯 主旨・句型",pts:30,
+    note:"每題 3 分，共 30 分。前面考每一課主要在說什麼，中間考形近字、同音字和多音字，後面考句型。",
     html:html5,items:items5});
-  /* 六、照樣造句 2 題 ×4 分 */
+  /* 照樣造句小高手 2 題 ×4 分 */
   var items6=sentKeys.map(function(k,i){
     var s=SENTENCE_QS[k];
     return {id:"c6-"+i,type:"sentence",pts:4,check:s.check,override:null,
-      answerText:s.example,label:"六、照樣造句第 "+(i+1)+" 題",explain:s.model};
+      answerText:s.example,label:"照樣造句第 "+(i+1)+" 題",explain:s.model};
   });
   var html6=sentKeys.map(function(k,i){
     var s=SENTENCE_QS[k];
     return qWrap("chi",items6[i],i+1,
-      '<div class="qtext">'+esc(s.prompt)+'</div>'
+      '<div class="qtext">'+fmt(s.prompt)+'</div>'
       +'<input class="sentence-input" id="chi-c6-'+i+'" autocomplete="off" placeholder="在這裡打字造句，或先用手寫板寫好再打進來" aria-label="照樣造句第 '+(i+1)+' 題">'
       +writeBtn("🖐️ 手寫板（先寫句子，再打字填進來）"));
   }).join("");
-  sections.push({title:"六、照樣造句",short:"六、照樣造句",pts:8,
+  sections.push({title:"✍️ 照樣造句小高手",short:"✍️ 照樣造句",pts:8,
     note:"每題 4 分，共 8 分。用手寫板先寫，再打字填進來；交卷後對照範例句，家長可以確認給分。",
     html:html6,items:items6});
   return {subject:"國語",range:"範圍：第 1–6 課",sections:sections};
 }
 
-/* ================= 數學考卷 ================= */
+/* ================= 數學題庫 ================= */
 var CN_DIG=["零","一","二","三","四","五","六","七","八","九"];
 function readNum(n){
   var h=Math.floor(n/100),t=Math.floor(n%100/10),o=n%10,s="";
@@ -970,7 +1088,7 @@ function uniqOpts(correct,others){
 }
 function buildMathExam(){
   var sections=[];
-  /* 一、200 以內的數 4×5 */
+  /* 數數小偵探 4×5 */
   var gen1=[
     function(){var n=rnd(112,198);if(n%10===0)n+=3;
       return {q:n+" 讀作什麼？",options:uniqOpts(readNum(n),[readNum(n+9>199?n-18:n+9),readNum(Math.floor(n/10)+(n%10)*10+100>199?n-11:n+11),"一"+String(n).slice(1)]),
@@ -993,12 +1111,12 @@ function buildMathExam(){
   ];
   var qs1=pickN(gen1,4).map(function(g){return g();});
   var items1=qs1.map(function(q,i){return {id:"m1-"+i,type:"mc",pts:5,options:q.options,answer:q.answer,
-    answerText:q.answer,label:"一、200 以內的數第 "+(i+1)+" 題",explain:q.explain};});
-  sections.push({title:"一、200 以內的數",short:"一、200 以內的數",pts:20,
+    answerText:q.answer,label:"數數小偵探第 "+(i+1)+" 題",explain:q.explain};});
+  sections.push({title:"🔢 數數小偵探",short:"🔢 200 以內的數",pts:20,
     note:"每題 5 分，共 20 分。選出正確的答案。",
-    html:qs1.map(function(q,i){return qWrap("math",items1[i],i+1,'<div class="qtext">'+esc(q.q)+"</div>"+mcHtml("math",items1[i])+writeBtn("🖐️ 手寫板（打草稿）"));}).join(""),
+    html:qs1.map(function(q,i){return qWrap("math",items1[i],i+1,'<div class="qtext">'+fmt(q.q)+"</div>"+mcHtml("math",items1[i])+writeBtn("🖐️ 手寫板（打草稿）"));}).join(""),
     items:items1});
-  /* 二、直式加減 5×5 */
+  /* 直式小高手 5×5 */
   function vertItem(i,kind){
     var a,b,ans,op,explain,tries=0;
     do{
@@ -1025,8 +1143,8 @@ function buildMathExam(){
   var vkinds=shuffled(["addCarry","subBorrow","add","sub","addCarry"]);
   var vs=vkinds.map(function(k,i){return vertItem(i,k);});
   var items2=vs.map(function(v,i){return {id:"m2-"+i,type:"vertical",pts:5,answer:v.ans,
-    answerText:String(v.ans),label:"二、直式加減第 "+(i+1)+" 題（"+v.a+v.op+v.b+"）",explain:v.explain};});
-  sections.push({title:"二、用直式算算看",short:"二、直式加減",pts:25,
+    answerText:String(v.ans),label:"直式小高手第 "+(i+1)+" 題（"+v.a+v.op+v.b+"）",explain:v.explain};});
+  sections.push({title:"➕ 直式小高手",short:"➕ 直式加減",pts:25,
     note:"每題 5 分，共 25 分。個位對個位、十位對十位，把答案寫在橫線下面。可以用手寫板打草稿。",
     html:vs.map(function(v,i){
       return qWrap("math",items2[i],i+1,
@@ -1035,7 +1153,7 @@ function buildMathExam(){
         +'<input class="ans-input" id="math-m2-'+i+'" inputmode="numeric" autocomplete="off" aria-label="直式第 '+(i+1)+' 題答案"></div><br>'
         +writeBtn("🖐️ 手寫板（打草稿算直式）"));
     }).join(""),items:items2});
-  /* 三、量長度 3×5 */
+  /* 量長度小達人 3×5 */
   var gen3=[
     function(){var m=rnd(2,3);return {q:m+" 公尺是幾公分？",options:uniqOpts((m*100)+" 公分",[(m*10)+" 公分","100 公分",(m*100+10)+" 公分"]),
       answer:(m*100)+" 公分",explain:"1 公尺＝100 公分，"+m+" 公尺就是 "+(m*100)+" 公分。"};},
@@ -1052,12 +1170,12 @@ function buildMathExam(){
   ];
   var qs3=pickN(gen3,3).map(function(g){return g();});
   var items3=qs3.map(function(q,i){return {id:"m3-"+i,type:"mc",pts:5,options:q.options,answer:q.answer,
-    answerText:q.answer,label:"三、量長度第 "+(i+1)+" 題",explain:q.explain};});
-  sections.push({title:"三、量長度",short:"三、量長度",pts:15,
+    answerText:q.answer,label:"量長度小達人第 "+(i+1)+" 題",explain:q.explain};});
+  sections.push({title:"📏 量長度小達人",short:"📏 量長度",pts:15,
     note:"每題 5 分，共 15 分。記住：1 公尺＝100 公分。",
-    html:qs3.map(function(q,i){return qWrap("math",items3[i],i+1,'<div class="qtext">'+esc(q.q)+"</div>"+mcHtml("math",items3[i])+writeBtn());}).join(""),
+    html:qs3.map(function(q,i){return qWrap("math",items3[i],i+1,'<div class="qtext">'+fmt(q.q)+"</div>"+mcHtml("math",items3[i])+writeBtn());}).join(""),
     items:items3});
-  /* 四、加減關係 3×5 */
+  /* 加減好朋友 3×5 */
   var gen4=[
     function(){var a=rnd(14,38),x=rnd(16,45),b=a+x;
       return {q:"□ ＋ "+a+" ＝ "+b+"，□ 是多少？",ans:x,explain:"用減法想："+b+"－"+a+"＝"+x+"，所以 □ 是 "+x+"。"};},
@@ -1072,14 +1190,14 @@ function buildMathExam(){
   ];
   var qs4=pickN(gen4,3).map(function(g){return g();});
   var items4=qs4.map(function(q,i){return {id:"m4-"+i,type:"num",pts:5,answer:q.ans,
-    answerText:String(q.ans),label:"四、加減關係第 "+(i+1)+" 題",explain:q.explain};});
-  sections.push({title:"四、加減關係與應用",short:"四、加減關係",pts:15,
+    answerText:String(q.ans),label:"加減好朋友第 "+(i+1)+" 題",explain:q.explain};});
+  sections.push({title:"🔄 加減好朋友",short:"🔄 加減關係",pts:15,
     note:"每題 5 分，共 15 分。想一想 □ 裡要填多少，把答案寫進格子。",
     html:qs4.map(function(q,i){
-      return qWrap("math",items4[i],i+1,'<div class="qtext">'+esc(q.q)
+      return qWrap("math",items4[i],i+1,'<div class="qtext">'+fmt(q.q)
         +'<input class="num-input" id="math-m4-'+i+'" inputmode="numeric" autocomplete="off" aria-label="第 '+(i+1)+' 題答案"></div>'+writeBtn());
     }).join(""),items:items4});
-  /* 五、面積 2×5 */
+  /* 面積數格子 2×5 */
   function areaFig(label,w,h,cls){
     var cells="";for(var i=0;i<w*h;i++)cells+="<i></i>";
     return '<div class="area-fig"><div class="area-grid '+cls+'" style="grid-template-columns:repeat('+w+',32px)">'+cells+"</div>"+label+"</div>";
@@ -1090,12 +1208,12 @@ function buildMathExam(){
   var cw=rnd(3,5),ch=rnd(3,4);
   var items5=[
     {id:"m5-0",type:"mc",pts:5,options:["甲比較大","乙比較大","一樣大","看不出來"],answer:big,
-     answerText:big,label:"五、面積第 1 題",
+     answerText:big,label:"面積數格子第 1 題",
      explain:"甲有 "+aCells+" 格，乙有 "+bCells+" 格，格子多的面積比較大，所以"+big+"。"},
-    {id:"m5-1",type:"num",pts:5,answer:cw*ch,answerText:(cw*ch)+" 格",label:"五、面積第 2 題",
+    {id:"m5-1",type:"num",pts:5,answer:cw*ch,answerText:(cw*ch)+" 格",label:"面積數格子第 2 題",
      explain:"一排 "+cw+" 格，有 "+ch+" 排，"+Array(ch).fill(cw).join("＋")+"＝"+(cw*ch)+"，一共 "+(cw*ch)+" 格。"}
   ];
-  sections.push({title:"五、面積的大小比較",short:"五、面積數格子",pts:10,
+  sections.push({title:"🟧 面積數格子",short:"🟧 面積數格子",pts:10,
     note:"每題 5 分，共 10 分。數一數格子有幾格。",
     html:qWrap("math",items5[0],1,'<div class="qtext">甲圖和乙圖，哪一個面積比較大？</div>'
         +'<div class="area-vis">'+areaFig("甲",aw,ah,"")+areaFig("乙",bw,bh,"blue")+"</div>"
@@ -1104,7 +1222,7 @@ function buildMathExam(){
         +'<input class="num-input" id="math-m5-1" inputmode="numeric" autocomplete="off" aria-label="面積第 2 題答案">格</div>'
         +'<div class="area-vis">'+areaFig("",cw,ch,"")+"</div>"+writeBtn()),
     items:items5});
-  /* 六、兩步驟 3×5 */
+  /* 兩步驟小偵探 3×5 */
   var gen6=[
     function(){var a=rnd(24,48),b=rnd(13,29),c=rnd(9,25),ans=a+b-c;
       return {q:"小明有 "+a+" 顆彈珠，又買了 "+b+" 顆，送給朋友 "+c+" 顆，現在有幾顆？",ans:ans,unit:"顆",
@@ -1124,12 +1242,12 @@ function buildMathExam(){
   ];
   var qs6=pickN(gen6,3).map(function(g){return g();});
   var items6=qs6.map(function(q,i){return {id:"m6-"+i,type:"num",pts:5,answer:q.ans,
-    answerText:q.ans+" "+q.unit,label:"六、兩步驟應用題第 "+(i+1)+" 題",explain:q.explain};});
-  sections.push({title:"六、兩步驟的加減應用題",short:"六、兩步驟應用題",pts:15,
+    answerText:q.ans+" "+q.unit,label:"兩步驟小偵探第 "+(i+1)+" 題",explain:q.explain};});
+  sections.push({title:"🛒 兩步驟小偵探",short:"🛒 兩步驟應用題",pts:15,
     note:"每題 5 分，共 15 分。要算兩步，先想第一步算什麼。可以用手寫板打草稿。",
     html:qs6.map(function(q,i){
-      return qWrap("math",items6[i],i+1,'<div class="qtext">'+esc(q.q)
-        +'<input class="num-input" id="math-m6-'+i+'" inputmode="numeric" autocomplete="off" aria-label="應用題第 '+(i+1)+' 題答案">'+esc(q.unit)+"</div>"
+      return qWrap("math",items6[i],i+1,'<div class="qtext">'+fmt(q.q)
+        +'<input class="num-input" id="math-m6-'+i+'" inputmode="numeric" autocomplete="off" aria-label="應用題第 '+(i+1)+' 題答案">'+fmt(q.unit)+"</div>"
         +writeBtn("🖐️ 手寫板（打草稿算應用題）"));
     }).join(""),items:items6});
   return {subject:"數學",range:"範圍：第 1–6 單元（不出乘法）",sections:sections};
@@ -1157,7 +1275,7 @@ function dailyMathQ(){
     explain:"先算 "+a+"＋"+b+"＝"+(a+b)+"，再算 "+(a+b)+"－"+c+"＝"+(a+b-c)+" 顆。"};
 }
 function startDaily(){
-  var chiPool=MAIN_QS.concat(CONFUSE_QS).concat(Object.keys(PATTERN_QS).map(function(k){return PATTERN_QS[k];}));
+  var chiPool=MAIN_QS.concat(CONFUSE_QS).concat(POLY_QS).concat(Object.keys(PATTERN_QS).map(function(k){return PATTERN_QS[k];}));
   var chi=pickN(chiPool,5).map(function(q){
     return {subj:"國語",q:q[0],options:q[1],answer:q[2],explain:q[3]};
   });
@@ -1175,23 +1293,24 @@ function renderDailyQ(){
   var fb=document.getElementById("dailyFeedback");fb.className="feedback";fb.innerHTML="";
   document.getElementById("dailyNext").className="next-btn";
   var area=document.getElementById("dailyArea");
-  area.innerHTML='<div class="daily-q">'+esc(q.q)+'</div><div class="daily-opts"></div>'+writeBtn("🖐️ 手寫板（打草稿）");
+  area.innerHTML='<div class="daily-q">'+fmt(q.q)+'</div><div class="daily-opts"></div>'+writeBtn("🖐️ 手寫板（打草稿）");
   var box=area.querySelector(".daily-opts");
   shuffled(q.options).forEach(function(o,i){
     var b=document.createElement("button");b.type="button";b.className="daily-opt";
-    b.textContent=["①","②","③","④"][i]+" "+o;
+    b.innerHTML=["①","②","③","④"][i]+" "+fmt(o);
+    b.setAttribute("data-val",stripRuby(o));
     b.addEventListener("click",function(){
       if(daily.answered)return;daily.answered=true;
-      var ok=o===q.answer;
+      var ok=stripRuby(o)===q.answer;
       if(ok)daily.correct++;else daily.wrong.push(q);
       Array.prototype.forEach.call(box.children,function(x){
         x.disabled=true;
-        if(x.textContent.slice(2)===q.answer)x.classList.add("correct");
+        if(x.getAttribute("data-val")===q.answer)x.classList.add("correct");
       });
       if(!ok)b.classList.add("wrong");
       document.getElementById("dailyScore").textContent="目前 "+(daily.correct*10)+" 分（答對 "+daily.correct+" 題）";
       fb.className="feedback show "+(ok?"good":"bad");
-      fb.innerHTML="<b>"+(ok?"🎉 答對了！+10 分":"💪 差一點，正確答案是「"+esc(q.answer)+"」。")+"</b> "+esc(q.explain);
+      fb.innerHTML="<b>"+(ok?"🎉 答對了！+10 分":"💪 差一點，正確答案是「"+fmt(q.answer)+"」。")+"</b> "+fmt(q.explain);
       var nb=document.getElementById("dailyNext");
       nb.textContent=daily.idx===9?"看分數 🏆":"下一題 ➜";
       nb.className="next-btn show";
@@ -1213,7 +1332,7 @@ document.getElementById("dailyNext").addEventListener("click",function(){
       h+='<div style="text-align:left;max-width:640px;margin:14px auto">';
       daily.wrong.forEach(function(q){
         h+='<p style="background:var(--soft);border-radius:12px;padding:11px 14px"><b style="color:var(--red)">再複習：</b>'
-          +esc(q.q)+"<br>正確答案：<b>"+esc(q.answer)+"</b>。"+esc(q.explain)+"</p>";
+          +fmt(q.q)+"<br>正確答案：<b>"+fmt(q.answer)+"</b>。"+fmt(q.explain)+"</p>";
       });
       h+="</div>";
     }
@@ -1251,12 +1370,12 @@ function renderChars(){
 }
 (function renderMap(){
   var h="";
-  LESSONS.forEach(function(L){h+='<div class="map-item"><span class="no">第'+L.no+"課</span>"+esc(L.title)+"</div>";});
-  CHI_LATER.forEach(function(t,i){h+='<div class="map-item locked"><span class="no">第'+(i+7)+"課</span>"+esc(t)+'<span class="later">下半學期再補</span></div>';});
+  LESSONS.forEach(function(L){h+='<div class="map-item"><span class="no">第'+L.no+"課</span>"+fmt(L.title)+"</div>";});
+  CHI_LATER.forEach(function(t,i){h+='<div class="map-item locked"><span class="no">第'+(i+7)+"課</span>"+fmt(t)+'<span class="later">下半學期再補</span></div>';});
   document.getElementById("chiMap").innerHTML=h;
   h="";
-  MATH_UNITS.forEach(function(t,i){h+='<div class="map-item"><span class="no">U'+(i+1)+"</span>"+esc(t)+"</div>";});
-  MATH_LATER.forEach(function(t,i){h+='<div class="map-item locked"><span class="no">U'+(i+7)+"</span>"+esc(t)+'<span class="later">下半學期再補</span></div>';});
+  MATH_UNITS.forEach(function(t,i){h+='<div class="map-item"><span class="no">U'+(i+1)+"</span>"+fmt(t)+"</div>";});
+  MATH_LATER.forEach(function(t,i){h+='<div class="map-item locked"><span class="no">U'+(i+7)+"</span>"+fmt(t)+'<span class="later">下半學期再補</span></div>';});
   document.getElementById("mathMap").innerHTML=h;
 })();
 
@@ -1277,6 +1396,7 @@ renderExam("math",buildMathExam());
 renderPills();renderChars();
 startDaily();
 showMode("chi");
+inlineBoard.size();
 </script>
 </body>
 </html>

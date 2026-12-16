@@ -57,16 +57,17 @@ section>.sub{color:#8a6d9b;margin:0 0 14px;font-size:17px}
 .card{background:#ffffff;border-radius:26px;box-shadow:0 10px 28px rgba(255,143,171,.25);padding:22px;border:3px solid #ffe3ec}
 @media(max-width:640px){.card{padding:17px 14px}}
 .hidden{display:none!important}
-/* 注音直式：像課本一樣，注音在國字右手邊、直的顯示（舊 iPad 也支援的寫法，不用 ruby-position）。
-   用 table-cell 讓注音欄和國字並排、頂對齊，注音欄不會掉到字下面，整格高度貼著國字，不會把行距撐大。 */
-.zyu{display:inline-table;vertical-align:middle;white-space:nowrap;border-collapse:collapse}
-.zyu-ch{display:table-cell;vertical-align:top;line-height:1.25}
-.zyu-ph{display:table-cell;vertical-align:top;padding-left:1px;font-size:8px;line-height:1.05;color:#c2410c;font-weight:700;text-align:center}
+/* 注音直式：像課本一樣，注音在國字右手邊、直的顯示。
+   實測證明 inline-table 和 inline-flex 都會把注音欄撐開幾十 px（Safari、Chrome 都一樣），
+   只有「國字 inline-block + 注音絕對定位在右邊」能緊貼國字（2026-12-16 測試頁三種寫法比對驗證）。 */
+.zyu{position:relative;display:inline-block;vertical-align:middle;white-space:nowrap;padding-right:11px}
+.zyu-ch{display:inline-block;vertical-align:top;line-height:1.25}
+.zyu-ph{position:absolute;right:0;top:0;font-size:8px;line-height:1.05;color:#c2410c;font-weight:700;text-align:center}
 .zyu-ph i{display:block;font-style:normal}
-.char-card .zyu{display:table;margin:0 auto}
+.char-card .zyu{padding-right:20px}
 .char-card .zyu-ch{font-size:50px;font-weight:900;line-height:1.15}
 .char-card .zyu-ph{font-size:14px;line-height:1.05}
-.cand-btn .zyu{display:table;margin:0 auto}
+.cand-btn .zyu{padding-right:13px}
 .cand-btn .zyu-ch{font-size:34px;font-weight:900;line-height:1.1;color:#3d2c4f}
 .cand-btn .zyu-ph{font-size:10px;line-height:1.05}
 .all-chars .cand-btn .zyu-ch{font-size:28px}

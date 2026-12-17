@@ -1490,7 +1490,7 @@ function buildMathExam(){
     function(){
       var widths=[34,50,66];
       var order=shuffled(["甲","乙","丙"]);
-      var cups=order.map(function(lab,i){return {w:widths[i],fill:1,label:lab};});
+      var cups=order.map(function(lab,i){return {w:widths[i],fill:0.9,label:lab};});
       var ansLab=order[2];
       return {pic:cupsPic(cups),q:"哪一個容器裝的水最多？",
         options:["甲","乙","丙"],answer:ansLab,

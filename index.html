@@ -1445,10 +1445,11 @@ function cupsPic(cups){
   return h+"</div>";
 }
 function clockFacesFor(h,m){
-  var cands=[{h:h,m:m},{h:h,m:(m+15)%60},{h:(h%12)+1,m:m},{h:(h%12)+1,m:(m+30)%60}];
+  /* 干擾選項只差一點點：分針差 5 分，或時針差 1 小時 */
+  var cands=[{h:h,m:m},{h:h,m:(m+5)%60},{h:(h%12)+1,m:m},{h:h,m:(m+55)%60}];
   var seen={},uniq=[],i,k,hh,mm,faces,ansLab="";
   cands.forEach(function(c){k=c.h+":"+c.m;if(!seen[k]){seen[k]=1;uniq.push(c);}});
-  while(uniq.length<4){hh=rnd(1,12);mm=[0,15,30,45][rnd(0,3)];k=hh+":"+mm;if(!seen[k]){seen[k]=1;uniq.push({h:hh,m:mm});}}
+  while(uniq.length<4){hh=rnd(1,12);mm=[0,5,10,15,20,25,30,35,40,45,50,55][rnd(0,11)];k=hh+":"+mm;if(!seen[k]){seen[k]=1;uniq.push({h:hh,m:mm});}}
   faces=shuffled(uniq);
   for(i=0;i<faces.length;i++){
     faces[i].label=["甲","乙","丙","丁"][i];
@@ -1457,6 +1458,10 @@ function clockFacesFor(h,m){
   return {faces:faces,ansLab:ansLab};
 }
 
+/* 難一點的乘法：7、8、9 的乘法比重大 */
+var HARD_A=[7,8,9,7,8,9,6,3,4,5,2];
+function hardA(){return HARD_A[rnd(0,HARD_A.length-1)];}
+
 function buildMathExam(){
   var sections=[];
   function clockStr(h,m){return m===0?h+"時整":h+"時"+m+"分";}
@@ -1464,10 +1469,10 @@ function buildMathExam(){
   var gen1=[
     function(){
       var em=["🍎","🍪","⭐","🐟","🍊"][rnd(0,4)];
-      var g=rnd(2,5),p=rnd(2,5),t=g*p;
+      var g=rnd(2,5),p=rnd(3,6),t=g*p;
       var unit=em==="🐟"?"條":em==="🍪"?"片":"顆";
       return {pic:emojiGrid(em,g,p),q:"數一數，圖裡一共有幾個？",
-        options:uniqOpts(t+unit,[(t+g)+unit,(t-p)+unit,(t+1)+unit]),answer:t+unit,
+        options:uniqOpts(t+unit,[(t+1)+unit,(t-1)+unit,(t+g)+unit]),answer:t+unit,
         explain:"圖裡有 "+g+" 組，每組 "+p+" 個，"+g+"×"+p+"＝"+t+"，一共有 "+t+unit+"。"};
     },
     function(){
@@ -1476,14 +1481,14 @@ function buildMathExam(){
       if(g===p)p=(g===5?2:g+1);
       t=g*p;
       return {pic:emojiGrid(em,g,p),q:"圖裡的東西寫成乘法算式，哪一個對？",
-        options:uniqOpts(g+"×"+p+"＝"+t,[(g+1)+"×"+p+"＝"+((g+1)*p),g+"×"+(p+1)+"＝"+(g*(p+1)),g+"＋"+p+"＝"+(g+p)]),
+        options:uniqOpts(g+"×"+p+"＝"+t,[(g+1)+"×"+p+"＝"+((g+1)*p),g+"×"+(p-1)+"＝"+(g*(p-1)),(g-1)+"×"+p+"＝"+((g-1)*p)]),
         answer:g+"×"+p+"＝"+t,
         explain:"有 "+g+" 組，每組 "+p+" 個，寫成乘法是 "+g+"×"+p+"＝"+t+"。"};
     },
     function(){
       var h=rnd(1,12),m=[0,5,10,15,20,25,30,35,40,45,50,55][rnd(0,11)];
       return {pic:'<div style="margin:6px 0">'+clockSVG(h,m)+"</div>",q:"這個時鐘是幾時幾分？",
-        options:uniqOpts(clockStr(h,m),[clockStr(h,(m+15)%60),clockStr((h%12)+1,m),clockStr(h,(m+30)%60)]),
+        options:uniqOpts(clockStr(h,m),[clockStr(h,(m+5)%60),clockStr((h%12)+1,m),clockStr(h,(m+55)%60)]),
         answer:clockStr(h,m),
         explain:"短針是時針，指著 "+h+"；長針是分針，指著 "+(m===0?12:m/5)+"，就是 "+m+" 分，所以是 "+clockStr(h,m)+"。"};
     },
@@ -1495,13 +1500,19 @@ function buildMathExam(){
       return {pic:cupsPic(cups),q:"哪一個容器裝的水最多？",
         options:["甲","乙","丙"],answer:ansLab,
         explain:"三個容器一樣高，"+ansLab+" 最寬，裝的水最多。"};
+    },
+    function(){
+      var nums=shuffled([2,3,4,5,6]).slice(0,3),a=nums[0],b=nums[1],c=nums[2];
+      return {q:"甲裝 "+a+" 公升，乙裝 "+b+" 公升，丙裝 "+c+" 公升，甲和乙一共裝幾公升？",
+        options:uniqOpts((a+b)+" 公升",[(a+c)+" 公升",(b+c)+" 公升",(a+b+c)+" 公升"]),answer:(a+b)+" 公升",
+        explain:"甲 "+a+" 公升，乙 "+b+" 公升，"+a+"＋"+b+"＝"+(a+b)+" 公升。答："+(a+b)+" 公升。"};
     }
   ];
   var qs1=pickN(gen1,4).map(function(g){return g();});
   var items1=qs1.map(function(q,i){return {id:"m1-"+i,type:"mc",pts:5,options:q.options,answer:q.answer,
     answerText:q.answer,label:"數一數第 "+(i+1)+" 題",explain:q.explain};});
   sections.push({title:"🔢 一、數一數、看圖回答問題",short:"🔢 數一數、看圖回答",pts:20,
-    note:"每題 5 分，共 20 分。先看圖，再回答。",
+    note:"每題 5 分，共 20 分。先看圖，再回答。乘法表 7、8、9 要背熟。",
     html:qs1.map(function(q,i){return qWrap("math",items1[i],i+1,'<div class="qtext">'+(q.pic||"")+fmt(q.q)+"</div>"+mcHtml("math",items1[i])+writeBtn("🖐️ 手寫板（打草稿）"));}).join(""),
     items:items1});
   /* 二、畫一畫（2×5＝10 分）：像考卷第二大題，看時鐘選出正確的 */
@@ -1525,37 +1536,68 @@ function buildMathExam(){
   var items2=qs2.map(function(q,i){return {id:"m2-"+i,type:"mc",pts:5,options:q.options,answer:q.answer,
     answerText:q.answer,label:"畫一畫第 "+(i+1)+" 題",explain:q.explain};});
   sections.push({title:"🖌️ 二、畫一畫",short:"🖌️ 畫一畫",pts:10,
-    note:"每題 5 分，共 10 分。看清楚時鐘上的短針和長針，再選。",
+    note:"每題 5 分，共 10 分。看清楚短針和長針再選，有的時鐘只差 5 分鐘。",
     html:qs2.map(function(q,i){return qWrap("math",items2[i],i+1,'<div class="qtext">'+(q.pic||"")+fmt(q.q)+"</div>"+mcHtml("math",items2[i])+writeBtn());}).join(""),
     items:items2});
   /* 三、計算題（4×5＝20 分）：像考卷第三大題，直式算一算 */
   var vs=[],vi;
   for(vi=0;vi<4;vi++){
-    var a=rnd(2,9),b=rnd(2,9);
-    vs.push({a:a,b:b,ans:a*b,explain:a+"×"+b+" 是 "+b+" 個 "+a+" 相加，答案是 "+(a*b)+"。"});
+    if(vi===2){
+      /* 乘數未知：□×7＝42，□ 是多少？ */
+      var f=hardA(),g=rnd(3,9);
+      vs.push({a:"□",b:f,prod:f*g,ans:g,missing:true,
+        explain:"□×"+f+"＝"+(f*g)+"，想一想："+f+"×"+g+"＝"+(f*g)+"，所以 □ 是 "+g+"。"});
+    }else{
+      var a=hardA(),b=rnd(3,9);
+      vs.push({a:a,b:b,ans:a*b,explain:a+"×"+b+" 是 "+b+" 個 "+a+" 相加，答案是 "+(a*b)+"。"});
+    }
   }
   var items3=vs.map(function(v,i){return {id:"m3-"+i,type:"vertical",pts:5,answer:v.ans,
     answerText:String(v.ans),label:"計算題第 "+(i+1)+" 題（"+v.a+"×"+v.b+"）",explain:v.explain};});
   sections.push({title:"✏️ 三、計算題",short:"✏️ 計算題",pts:20,
-    note:"每題 5 分，共 20 分。直式算一算，把答案寫在橫線下面。",
+    note:"每題 5 分，共 20 分。直式算一算，把答案寫在橫線下面。有一題是 □ 裡要填多少，想一想再寫。",
     html:vs.map(function(v,i){
       return qWrap("math",items3[i],i+1,
-        '<div class="qtext">算算看：</div><div class="vertical"><div class="row">'+v.a+'</div>'
+        '<div class="qtext">'+(v.missing?("□×"+v.b+"＝"+v.prod+"，□ 是多少？"):"算算看：")+'</div><div class="vertical"><div class="row">'+v.a+'</div>'
         +'<div class="row"><span class="op">×</span>'+v.b+'</div><div class="line"></div>'
         +'<input class="ans-input" id="math-m3-'+i+'" inputmode="numeric" autocomplete="off" aria-label="計算題第 '+(i+1)+' 題答案"></div><br>'
         +writeBtn("🖐️ 手寫板（打草稿算直式）"));
     }).join(""),items:items3});
   /* 四、填填看（6×5＝30 分）：像考卷第四大題，空格裡要填什麼 */
   var gen4=[
-    function(){var a=rnd(2,9),b=rnd(2,9);
+    function(){var a=hardA(),b=rnd(3,9);
       return {kind:"num",q:a+"×□＝"+(a*b)+"，□ 是多少？",ans:b,unit:"",
         explain:a+"×"+b+"＝"+(a*b)+"，所以 □ 是 "+b+"。"};},
-    function(){var a=rnd(2,9),b=rnd(2,9);
-      return {kind:"num",q:a+"×"+b+"＝"+(a*b)+"，"+(a*b)+" 是 ( ) 個 "+a,ans:b,unit:"個",
-        explain:(a*b)+" 是 "+b+" 個 "+a+" 相加，所以是 "+b+" 個。"};},
+    function(){var a=hardA(),b=rnd(3,9);
+      if(rnd(0,1)===0){
+        return {kind:"num",q:a+"×"+b+"＝"+(a*b)+"，"+(a*b)+" 是 ( ) 個 "+a,ans:b,unit:"個",
+          explain:(a*b)+" 是 "+b+" 個 "+a+" 相加，所以是 "+b+" 個。"};}
+      return {kind:"num",q:(a*b)+" 是 "+a+" 的 ( ) 倍",ans:b,unit:"",
+        explain:(a*b)+" 是 "+a+" 的 "+b+" 倍，因為 "+a+"×"+b+"＝"+(a*b)+"。"};},
     function(){var h=rnd(1,12),m=[5,10,15,20,25,30,35,40,45,50,55][rnd(0,10)];
       return {kind:"num",q:"時鐘是 "+clockStr(h,m)+"，長針指著 ( )",ans:m/5,unit:"",
         explain:"長針走 1 格是 5 分，"+m+" 分就是指著 "+(m/5)+"，所以填 "+(m/5)+"。"};},
+    function(){var h=rnd(1,11),m=[10,20,25,35,40,50,55][rnd(0,6)];
+      var n1=h,n2=(h%12)+1,n3=(h+1)%12+1;
+      return {kind:"mc",q:clockStr(h,m)+"，短針在幾和幾之間？",
+        options:uniqOpts(n1+"和"+n2,[n2+"和"+n3,((h+10)%12+1)+"和"+n1,n1+"和"+n3]),answer:n1+"和"+n2,
+        explain:clockStr(h,m)+"，短針還沒走到 "+n2+"，在 "+n1+" 和 "+n2+" 之間。"};},
+    function(){var c=[
+      {q:"一瓶水 2 公升，3 瓶水一共 ( )",ans:6,unit:"公升",ex:"一瓶 2 公升，3 瓶就是 2×3＝6 公升。"},
+      {q:"一袋米 5 公斤，2 袋米一共 ( )",ans:10,unit:"公斤",ex:"一袋 5 公斤，2 袋就是 5×2＝10 公斤。"},
+      {q:"一杯水 200 毫升，3 杯水一共 ( )",ans:600,unit:"毫升",ex:"一杯 200 毫升，3 杯就是 200＋200＋200＝600 毫升。"},
+      {q:"一瓶果汁 3 公升，4 瓶果汁一共 ( )",ans:12,unit:"公升",ex:"一瓶 3 公升，4 瓶就是 3×4＝12 公升。"}
+    ][rnd(0,3)];
+      return {kind:"num",q:c.q,ans:c.ans,unit:c.unit,explain:c.ex};},
+    function(){var a=hardA(),b=rnd(3,9),t=a*b;
+      if(t%10===0){return {kind:"num",q:a+"×"+b+"＝"+t+"，"+t+" 比 "+(t+10)+" 小多少？",ans:10,unit:"",explain:t+" 比 "+(t+10)+" 小 10。"};}
+      var ref=Math.floor(t/10)*10;
+      if(ref===0){return {kind:"num",q:a+"×"+b+"＝"+t+"，"+t+" 比 10 小多少？",ans:10-t,unit:"",explain:"10－"+t+"＝"+(10-t)+"，所以小 "+(10-t)+"。"};}
+      if(rnd(0,1)===0){return {kind:"num",q:a+"×"+b+"＝"+t+"，"+t+" 比 "+ref+" 大多少？",ans:t-ref,unit:"",explain:t+"－"+ref+"＝"+(t-ref)+"，所以大 "+(t-ref)+"。"};}
+      return {kind:"num",q:a+"×"+b+"＝"+t+"，"+t+" 比 "+(ref+10)+" 小多少？",ans:ref+10-t,unit:"",explain:(ref+10)+"－"+t+"＝"+(ref+10-t)+"，所以小 "+(ref+10-t)+"。"};},
+    function(){var a=hardA(),b=rnd(2,5);
+      if(rnd(0,1)===0){return {kind:"num",q:a+" 的 "+b+" 倍是 ( )",ans:a*b,unit:"",explain:a+" 的 "+b+" 倍就是 "+a+"×"+b+"＝"+(a*b)+"。"};}
+      return {kind:"num",q:(a*b)+" 是 "+a+" 的 ( ) 倍",ans:b,unit:"",explain:(a*b)+" 是 "+a+" 的 "+b+" 倍，因為 "+a+"×"+b+"＝"+(a*b)+"。"};},
     function(){var fixed=[
       {q:"量一杯水有多少，用什麼單位比較合適？",options:["毫升","公升","公斤","公克"],answer:"毫升",explain:"一杯水不多，用毫升量比較合適；一大桶水才用公升。"},
       {q:"秤一本書有多重，用什麼單位比較合適？",options:["公克","公斤","公升","毫升"],answer:"公克",explain:"一本書不重，用公克秤比較合適；一袋米才用公斤。"},
@@ -1564,20 +1606,22 @@ function buildMathExam(){
     ];
       var f=fixed[rnd(0,fixed.length-1)];
       return {kind:"mc",q:f.q,options:f.options,answer:f.answer,explain:f.explain};},
-    function(){var a=rnd(2,9),b=rnd(2,9);
+    function(){var a=hardA(),b=rnd(3,9);
       if(rnd(0,1)===0){
         return {kind:"mc",q:a+"×"+b+"＝"+(a*b)+"，對不對？",options:["○","×"],answer:"○",
           explain:a+"×"+b+"＝"+(a*b)+"，說法是對的。"};}
-      var wrong=(a*b)+rnd(1,9);
+      var d=[1,-1,2,-2][rnd(0,3)],wrong=(a*b)+d;
       return {kind:"mc",q:a+"×"+b+"＝"+wrong+"，對不對？",options:["○","×"],answer:"×",
         explain:a+"×"+b+"＝"+(a*b)+"，不是 "+wrong+"，說法是錯的。"};},
     function(){
       var fills=shuffled([90,60,30]);
       var cups=[{w:52,fill:fills[0]/100,label:"甲"},{w:52,fill:fills[1]/100,label:"乙"},{w:52,fill:fills[2]/100,label:"丙"}];
-      var order=cups.slice().sort(function(x,y){return y.fill-x.fill;}).map(function(c){return c.label;}).join("→");
-      return {kind:"mc",pic:cupsPic(cups),q:"三杯水由多到少，順序是哪一個？",
+      var desc=cups.slice().sort(function(x,y){return y.fill-x.fill;}).map(function(c){return c.label;});
+      var rev=rnd(0,1)===0;
+      var order=(rev?desc.slice().reverse():desc).join("→");
+      return {kind:"mc",pic:cupsPic(cups),q:rev?"三杯水由少到多，順序是哪一個？":"三杯水由多到少，順序是哪一個？",
         options:uniqOpts(order,["甲→乙→丙","甲→丙→乙","乙→甲→丙","乙→丙→甲","丙→甲→乙","丙→乙→甲"].filter(function(o){return o!==order;})),
-        answer:order,explain:"水裝得最高的那杯最多，"+order+" 就是由多到少的順序。"};
+        answer:order,explain:rev?("水裝得最少的那杯最少，"+order+" 就是由少到多的順序。"):("水裝得最高的那杯最多，"+order+" 就是由多到少的順序。")};
     }
   ];
   var qs4=pickN(gen4,6).map(function(g){return g();});
@@ -1598,22 +1642,45 @@ function buildMathExam(){
     }).join(""),items:items4});
   /* 五、應用問題（4×5＝20 分）：像考卷第五大題，生活裡的數學 */
   var gen5=[
-    function(){var a=rnd(2,9),b=rnd(2,5);
+    function(){var a=hardA(),b=rnd(2,5);
       return {kind:"num",q:"一包餅乾有 "+a+" 片，媽媽買了 "+b+" 包，一共有幾片？",ans:a*b,unit:"片",
         explain:"一包 "+a+" 片，"+b+" 包就是 "+a+"×"+b+"＝"+(a*b)+" 片。答："+(a*b)+" 片。"};},
-    function(){var a=rnd(2,9),b=rnd(2,5);
+    function(){var a=hardA(),b=rnd(2,5);
       return {kind:"num",q:"一枝筆 "+a+" 元，小明買了 "+b+" 枝，一共要幾元？",ans:a*b,unit:"元",
         explain:"一枝 "+a+" 元，"+b+" 枝就是 "+a+"×"+b+"＝"+(a*b)+" 元。答："+(a*b)+" 元。"};},
-    function(){var a=rnd(3,9),b=rnd(2,4);
+    function(){var a=hardA(),b=rnd(2,4);
       return {kind:"num",q:"一包花枝丸有 "+a+" 顆，媽媽買了 "+b+" 包，一共有幾顆花枝丸？",ans:a*b,unit:"顆",
         explain:"一包 "+a+" 顆，"+b+" 包就是 "+a+"×"+b+"＝"+(a*b)+" 顆。答："+(a*b)+" 顆。"};},
-    function(){var h=rnd(1,10),m=[0,15,30,45][rnd(0,3)],k=[15,30][rnd(0,1)];
+    function(){var h=rnd(1,10),m=[0,5,10,15,20,25,30,35,40,45,50,55][rnd(0,11)],k=[20,25,35,40,50,55][rnd(0,5)];
       var endM=m+k,endH=h;
       if(endM>=60){endM-=60;endH=h+1;}
       return {kind:"mc",q:"小明 "+clockStr(h,m)+" 開始寫功課，寫了 "+k+" 分鐘，幾時幾分寫完？",
         options:uniqOpts(clockStr(endH,endM),[clockStr(h,m),clockStr(endH,(endM+15)%60),clockStr((endH%12)+1,endM)]),
         answer:clockStr(endH,endM),
-        explain:"從 "+clockStr(h,m)+" 再過 "+k+" 分鐘，就是 "+clockStr(endH,endM)+"。答："+clockStr(endH,endM)+"。"};}
+        explain:"從 "+clockStr(h,m)+" 再過 "+k+" 分鐘，就是 "+clockStr(endH,endM)+"。答："+clockStr(endH,endM)+"。"};},
+    function(){var a=[6,7,8,9][rnd(0,3)],b=rnd(2,4),c=rnd(2,6),t=a*b-c;
+      return {kind:"num",q:"一包餅乾有 "+a+" 片，媽媽買了 "+b+" 包，吃掉 "+c+" 片，還剩幾片？",ans:t,unit:"片",
+        explain:"先算買了幾片："+a+"×"+b+"＝"+(a*b)+" 片，再減掉吃掉的 "+c+" 片："+(a*b)+"－"+c+"＝"+t+" 片。答："+t+" 片。"};},
+    function(){var a=hardA(),b=rnd(2,4),c=rnd(2,9);
+      return {kind:"num",q:"小明有 "+c+" 顆糖，媽媽又買了 "+b+" 包，一包有 "+a+" 顆，現在一共有幾顆？",ans:a*b+c,unit:"顆",
+        explain:"媽媽買了 "+a+"×"+b+"＝"+(a*b)+" 顆，再加上原來的 "+c+" 顆："+(a*b)+"＋"+c+"＝"+(a*b+c)+" 顆。答："+(a*b+c)+" 顆。"};},
+    function(){var c=[
+      {q:"一瓶水 2 公升，買了 3 瓶，一共幾公升？",ans:6,unit:"公升",ex:"一瓶 2 公升，3 瓶就是 2×3＝6 公升。答：6 公升。"},
+      {q:"一袋米 5 公斤，買了 2 袋，一共幾公斤？",ans:10,unit:"公斤",ex:"一袋 5 公斤，2 袋就是 5×2＝10 公斤。答：10 公斤。"},
+      {q:"一杯果汁 200 毫升，喝了 3 杯，一共喝了幾毫升？",ans:600,unit:"毫升",ex:"一杯 200 毫升，3 杯就是 200＋200＋200＝600 毫升。答：600 毫升。"},
+      {q:"一包糖果 8 顆，買了 7 包，一共幾顆？",ans:56,unit:"顆",ex:"一包 8 顆，7 包就是 8×7＝56 顆。答：56 顆。"}
+    ][rnd(0,3)];
+      return {kind:"num",q:c.q,ans:c.ans,unit:c.unit,explain:c.ex};},
+    function(){var a=rnd(2,9),b=rnd(2,5);
+      return {kind:"num",q:"小華有 "+a+" 顆彈珠，小明有的彈珠是小華的 "+b+" 倍，小明有幾顆？",ans:a*b,unit:"顆",
+        explain:"小明的彈珠是小華的 "+b+" 倍，就是 "+a+"×"+b+"＝"+(a*b)+" 顆。答："+(a*b)+" 顆。"};},
+    function(){var h=rnd(2,11),m=[5,10,15,20,25,30,35,40,45,50,55][rnd(0,10)],k=[10,15,20,25][rnd(0,3)];
+      var endM=m-k,endH=h;
+      if(endM<0){endM+=60;endH=h-1;}
+      return {kind:"mc",q:"電影 "+clockStr(h,m)+" 開始，小明提早 "+k+" 分鐘到，是幾時幾分？",
+        options:uniqOpts(clockStr(endH,endM),[clockStr(h,m),clockStr(endH,(endM+30)%60),clockStr((endH%12)+1,endM)]),
+        answer:clockStr(endH,endM),
+        explain:"提早 "+k+" 分鐘，就是從 "+clockStr(h,m)+" 往前 "+k+" 分鐘，是 "+clockStr(endH,endM)+"。答："+clockStr(endH,endM)+"。"};}
   ];
   var qs5=pickN(gen5,4).map(function(g){return g();});
   var items5=qs5.map(function(q,i){
@@ -1623,7 +1690,7 @@ function buildMathExam(){
       answerText:q.answer,label:"應用問題第 "+(i+1)+" 題",explain:q.explain};
   });
   sections.push({title:"🛒 五、應用問題",short:"🛒 應用問題",pts:20,
-    note:"每題 5 分，共 20 分。先想：這題是幾乘幾？寫完記得寫答。",
+    note:"每題 5 分，共 20 分。先想：這題是幾乘幾？有的題目要算兩次。寫完記得寫答。",
     html:qs5.map(function(q,i){
       if(q.kind==="num"){
         return qWrap("math",items5[i],i+1,'<div class="qtext">'+fmt(q.q)
@@ -1639,17 +1706,17 @@ function buildMathExam(){
 var daily={list:[],idx:0,correct:0,answered:false,wrong:[]};
 function dailyMathQ(){
   function clockStr(h,m){return m===0?h+"時整":h+"時"+m+"分";}
-  var kind=rnd(0,7),a,b;
-  if(kind===0){a=[2,5,4,8,3,6,9,7][rnd(0,7)];b=rnd(2,9);
-    return {subj:"數學",q:a+"×"+b+"＝？",options:uniqOpts(a*b,[a*b+8,a*b-8,a*b+2]),answer:String(a*b),
+  var kind=rnd(0,9),a,b;
+  if(kind===0){a=hardA();b=rnd(2,9);
+    return {subj:"數學",q:a+"×"+b+"＝？",options:uniqOpts(a*b,[a*b+1,a*b-1,a*b+2]),answer:String(a*b),
       explain:a+"×"+b+" 是 "+b+" 個 "+a+" 相加，答案是 "+(a*b)+"。"};}
   if(kind===1){var h=rnd(1,12),m=[0,15,30,45][rnd(0,3)];
     return {subj:"數學",q:"短針指著 "+h+"，長針指著 "+(m===0?12:m/5)+"，是幾時幾分？",
-      options:uniqOpts(clockStr(h,m),[clockStr(h,(m+15)%60),clockStr((h%12)+1,m),clockStr(h,(m+30)%60)]),
+      options:uniqOpts(clockStr(h,m),[clockStr(h,(m+5)%60),clockStr((h%12)+1,m),clockStr(h,(m+55)%60)]),
       answer:clockStr(h,m),explain:"短針是時針，長針是分針，長針走 1 格是 5 分，答案是 "+clockStr(h,m)+"。"};}
-  if(kind===2){a=rnd(2,9);b=rnd(2,5);
+  if(kind===2){a=hardA();b=rnd(2,5);
     return {subj:"數學",q:"一排有 "+a+" 顆糖，"+b+" 排有幾顆？",
-      options:uniqOpts((a*b)+" 顆",[(a*b+5)+" 顆",(a*b+10)+" 顆",(a*b-3)+" 顆"]),answer:(a*b)+" 顆",
+      options:uniqOpts((a*b)+" 顆",[(a*b+1)+" 顆",(a*b-1)+" 顆",(a*b+5)+" 顆"]),answer:(a*b)+" 顆",
       explain:b+" 排，每排 "+a+" 顆，"+a+"×"+b+"＝"+(a*b)+" 顆。"};}
   if(kind===3){var fixed=[
     {q:"一大瓶果汁和一小瓶果汁，哪一個容量比較大？",options:["大瓶的","小瓶的","一樣大","看不出來"],answer:"大瓶的",explain:"瓶子大的，裝的果汁比較多。"},
@@ -1658,24 +1725,32 @@ function dailyMathQ(){
     {q:"秤一袋米有多重，用什麼單位比較合適？",options:["公斤","公克","公升","毫升"],answer:"公斤",explain:"一袋米很重，用公斤秤比較合適。"}
   ];
     return fixed[rnd(0,fixed.length-1)];}
-  if(kind===4){a=rnd(2,9);b=rnd(2,9);
+  if(kind===4){a=hardA();b=rnd(2,9);
     return {subj:"數學",q:"□×"+a+"＝"+(a*b)+"，□ 是多少？",
       options:uniqOpts(b,[b+1,b-1,b+2]),answer:String(b),
       explain:a+"×"+b+"＝"+(a*b)+"，所以 □ 是 "+b+"。"};}
-  if(kind===5){var em=["🍎","🍪","⭐","🍊"][rnd(0,3)];var g=rnd(2,5),p=rnd(2,5),t=g*p;
+  if(kind===5){var em=["🍎","🍪","⭐","🍊"][rnd(0,3)];var g=rnd(2,5),p=rnd(3,6),t=g*p;
     return {subj:"數學",pic:emojiGrid(em,g,p),q:"數一數，圖裡一共有幾個？",
-      options:uniqOpts(t+" 個",[(t+g)+" 個",(t-p)+" 個",(t+1)+" 個"]),answer:t+" 個",
+      options:uniqOpts(t+" 個",[(t+1)+" 個",(t-1)+" 個",(t+g)+" 個"]),answer:t+" 個",
       explain:"圖裡有 "+g+" 組，每組 "+p+" 個，"+g+"×"+p+"＝"+t+"，一共有 "+t+" 個。"};}
   if(kind===6){var h2=rnd(1,12),m2=[0,15,30,45][rnd(0,3)];
     var r=clockFacesFor(h2,m2);
     return {subj:"數學",pic:clockPickPic(r.faces),q:"哪一個時鐘是 "+clockStr(h2,m2)+"？",
       options:["甲","乙","丙","丁"],answer:r.ansLab,
       explain:clockStr(h2,m2)+" 的短針指著 "+h2+"，長針指著 "+(m2===0?12:m2/5)+"，所以是 "+r.ansLab+"。"};}
-  var a2=rnd(2,9),b2=rnd(2,9);
+  if(kind===8){var a8=hardA(),b8=rnd(2,5);
+    return {subj:"數學",q:a8+" 的 "+b8+" 倍是多少？",
+      options:uniqOpts(a8*b8,[a8*(b8+1),a8*(b8-1),a8*b8+1]),answer:String(a8*b8),
+      explain:a8+" 的 "+b8+" 倍就是 "+a8+"×"+b8+"＝"+(a8*b8)+"。"};}
+  if(kind===9){var a9=[6,7,8,9][rnd(0,3)],b9=rnd(2,4),c9=rnd(2,6),t9=a9*b9-c9;
+    return {subj:"數學",q:"一包餅乾有 "+a9+" 片，買了 "+b9+" 包，吃掉 "+c9+" 片，還剩幾片？",
+      options:uniqOpts(t9+" 片",[(t9+1)+" 片",(t9-1)+" 片",(t9+c9)+" 片"]),answer:t9+" 片",
+      explain:"先算買了幾片："+a9+"×"+b9+"＝"+(a9*b9)+" 片，再減掉 "+c9+" 片："+(a9*b9)+"－"+c9+"＝"+t9+" 片。"};}
+  var a2=hardA(),b2=rnd(3,9);
   if(rnd(0,1)===0){
     return {subj:"數學",q:a2+"×"+b2+"＝"+(a2*b2)+"，對不對？",options:["○","×"],answer:"○",
       explain:a2+"×"+b2+"＝"+(a2*b2)+"，說法是對的。"};}
-  var wrong=(a2*b2)+rnd(1,9);
+  var wrong=(a2*b2)+[1,-1,2,-2][rnd(0,3)];
   return {subj:"數學",q:a2+"×"+b2+"＝"+wrong+"，對不對？",options:["○","×"],answer:"×",
     explain:a2+"×"+b2+"＝"+(a2*b2)+"，不是 "+wrong+"，說法是錯的。"};
 }

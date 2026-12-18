@@ -292,6 +292,8 @@ footer b{color:#3d2c4f}
   <div class="top-actions">
     <button class="big-btn btn-chi" id="btnChiExam" aria-pressed="true">📖 國語小挑戰<small>生字・標點・故事・造句・滿分 100 分・35 題</small></button>
     <button class="big-btn btn-math" id="btnMathExam" aria-pressed="false">🔢 數學小挑戰<small>乘法・時鐘・容量重量・滿分 100 分・20 題</small></button>
+    <button class="big-btn btn-chi" id="btnChiFinal" aria-pressed="false">📚 國語期末總複習<small>第 7–12 課總複習・滿分 100 分・50 題</small></button>
+    <button class="big-btn btn-math" id="btnMathFinal" aria-pressed="false">🔢 數學期末總複習<small>第 7–10 單元總複習・滿分 100 分・25 題</small></button>
   </div>
   <button class="write-open-btn" id="btnWriteTop" type="button">✍️ 去手寫樂園寫字<small>不用跳出新視窗，直接在下面的格子寫</small></button>
 
@@ -342,6 +344,14 @@ footer b{color:#3d2c4f}
 
   <section id="examMathWrap" class="hidden">
     <div class="sheet" id="paperMath"></div>
+  </section>
+
+  <section id="examChiFWrap" class="hidden">
+    <div class="sheet" id="paperChiF"></div>
+  </section>
+
+  <section id="examMathFWrap" class="hidden">
+    <div class="sheet" id="paperMathF"></div>
   </section>
 
   <section id="dailyWrap" class="hidden">
@@ -761,20 +771,20 @@ document.addEventListener("click",function(e){
   if(!b)return;
   gotoWrite(b.getAttribute("data-trace")||"");
 });
-function miniPadHtml(qid){
-  return '<div class="mini-pad" data-input="chi-'+qid+'" data-pad="pad-'+qid+'" data-tools="tools-'+qid+'" data-cand="cand-'+qid+'" data-all="all-'+qid+'" data-hint="hint-'+qid+'">'
+function miniPadHtml(kind,qid){
+  return '<div class="mini-pad" data-input="'+kind+'-'+qid+'" data-pad="pad-'+kind+'-'+qid+'" data-tools="tools-'+kind+'-'+qid+'" data-cand="cand-'+kind+'-'+qid+'" data-all="all-'+kind+'-'+qid+'" data-hint="hint-'+kind+'-'+qid+'">'
   +'<div class="mini-head">✏️ 不會打字？在下面格子寫這個字：</div>'
   +'<div class="board mini"><div class="cross-v"></div><div class="cross-h"></div>'
-  +'<canvas id="pad-'+qid+'" role="img" aria-label="在這裡寫字"></canvas></div>'
-  +'<div class="tool-row" id="tools-'+qid+'">'
+  +'<canvas id="pad-'+kind+'-'+qid+'" role="img" aria-label="在這裡寫字"></canvas></div>'
+  +'<div class="tool-row" id="tools-'+kind+'-'+qid+'">'
   +'<button type="button" class="tool" data-act="recog">🔍 看看我寫的是什麼字</button>'
   +'<button type="button" class="tool danger" data-act="clear">🗑️ 清掉重寫</button></div>'
-  +'<div class="cand-row" id="cand-'+qid+'"></div>'
-  +'<div class="all-chars" id="all-'+qid+'" style="display:none"></div>'
-  +'<p class="recog-hint" id="hint-'+qid+'">寫完停一下，候選字就會出現，點一下填進上面格子。</p></div>';
+  +'<div class="cand-row" id="cand-'+kind+'-'+qid+'"></div>'
+  +'<div class="all-chars" id="all-'+kind+'-'+qid+'" style="display:none"></div>'
+  +'<p class="recog-hint" id="hint-'+kind+'-'+qid+'">寫完停一下，候選字就會出現，點一下填進上面格子。</p></div>';
 }
 function bindMiniPads(kind){
-  var paper=document.getElementById(kind==="chi"?"paperChi":"paperMath");
+  var paper=document.getElementById(EXAM_PAPERS[kind]);
   var pads=paper.querySelectorAll(".mini-pad");
   eachList(pads,function(mp){
     var inputId=mp.getAttribute("data-input");
@@ -824,6 +834,10 @@ function writeBtn(title){
 
 /* ================= 練習引擎（寫完才批改、打分數） ================= */
 var exams={};
+/* 四種測驗的紙張、區塊和出題器：chi 國語小挑戰、math 數學小挑戰、chiF 國語期末總複習、mathF 數學期末總複習 */
+var EXAM_PAPERS={chi:"paperChi",math:"paperMath",chiF:"paperChiF",mathF:"paperMathF"};
+var EXAM_WRAPS={chi:"examChiWrap",math:"examMathWrap",chiF:"examChiFWrap",mathF:"examMathFWrap"};
+var EXAM_BUILDERS={chi:function(){return buildChiExam(false);},math:function(){return buildMathExam(false);},chiF:function(){return buildChiExam(true);},mathF:function(){return buildMathExam(true);}};
 function qWrap(kind,item,no,inner){
   return '<div class="q" id="q-'+kind+'-'+item.id+'"><span class="qno">'+no+'.</span>'
     +'<span class="mark" aria-hidden="true"></span>'+inner
@@ -839,11 +853,11 @@ function mcHtml(kind,item){
   return h+"</div>";
 }
 function renderExam(kind,built){
-  var paper=document.getElementById(kind==="chi"?"paperChi":"paperMath");
+  var paper=document.getElementById(EXAM_PAPERS[kind]);
   var items=[];
   built.sections.forEach(function(sec,si){ sec.items.forEach(function(it){it.sec=si;items.push(it);}); });
   exams[kind]={built:built,items:items,graded:false,warned:false,matchPairs:{}};
-  var h='<div class="sheet-head"><div class="sheet-title">'+(kind==="chi"?"📖 國語小挑戰":"🔢 數學小挑戰")+'</div>'
+  var h='<div class="sheet-head"><div class="sheet-title">'+(built.title||(kind==="chi"?"📖 國語小挑戰":"🔢 數學小挑戰"))+'</div>'
     +'<div class="sheet-range">'+fmt(built.range)+'　・　滿分 100 分 ⭐　・　全部寫完再按最下面的「交卷看分數」</div></div>'
     +'<div class="score-box" id="score-'+kind+'" role="status"></div>';
   built.sections.forEach(function(sec,si){
@@ -860,8 +874,8 @@ function renderExam(kind,built){
   bindMiniPads(kind);
   document.getElementById("submit-"+kind).addEventListener("click",function(){ submitExam(kind); });
   document.getElementById("again-"+kind).addEventListener("click",function(){
-    if(kind==="chi") renderExam("chi",buildChiExam()); else renderExam("math",buildMathExam());
-    scrollToEl(document.getElementById(kind==="chi"?"examChiWrap":"examMathWrap"),{block:"start"});
+    renderExam(kind,EXAM_BUILDERS[kind]());
+    scrollToEl(document.getElementById(EXAM_WRAPS[kind]),{block:"start"});
   });
   paper.addEventListener("input",function(){ updateProgress(kind); });
   paper.addEventListener("change",function(e){
@@ -875,7 +889,7 @@ function renderExam(kind,built){
   updateProgress(kind);
 }
 function itemAnswered(kind,it){
-  var paper=document.getElementById(kind==="chi"?"paperChi":"paperMath");
+  var paper=document.getElementById(EXAM_PAPERS[kind]);
   if(it.type==="mc") return !!paper.querySelector('input[name="'+kind+'-'+it.id+'"]:checked');
   if(it.type==="match") return !!exams[kind].matchPairs[it.left];
   var el=document.getElementById(kind+"-"+it.id);
@@ -919,7 +933,7 @@ function refreshMatch(kind,paper){
   });
 }
 function gradeItem(kind,it){
-  var paper=document.getElementById(kind==="chi"?"paperChi":"paperMath");
+  var paper=document.getElementById(EXAM_PAPERS[kind]);
   if(it.type==="mc"){
     var c=paper.querySelector('input[name="'+kind+'-'+it.id+'"]:checked');
     return !!(c&&c.value===it.answer);
@@ -948,7 +962,7 @@ function submitExam(kind){
   }
   ex.graded=true;
   document.getElementById("warn-"+kind).classList.remove("show");
-  var paper=document.getElementById(kind==="chi"?"paperChi":"paperMath");
+  var paper=document.getElementById(EXAM_PAPERS[kind]);
   paper.querySelectorAll("input,select,textarea").forEach(function(el){
     el.disabled=true;
   });
@@ -959,7 +973,7 @@ function submitExam(kind){
 }
 function paintGrades(kind){
   var ex=exams[kind];
-  var paper=document.getElementById(kind==="chi"?"paperChi":"paperMath");
+  var paper=document.getElementById(EXAM_PAPERS[kind]);
   var secGot=ex.built.sections.map(function(){return 0;});
   var total=0, wrong=[];
   ex.items.forEach(function(it){
@@ -1282,21 +1296,23 @@ var SENTENCE_QS={
 
 };
 
-function buildChiExam(){
+function buildChiExam(final){
+  var K=final?"chiF":"chi";
   var sections=[];
-  /* 生字小挑戰 10 格 ×2 分 */
-  var chars=shuffled(pickN(CHAR_CORE,5).concat(pickN(CHAR_POOL,5)));
+  /* 生字小挑戰：小挑戰 10 格 ×2 分，期末總複習 15 格 ×2 分 */
+  var nChar=final?15:10;
+  var chars=shuffled(pickN(CHAR_CORE,final?6:5).concat(pickN(CHAR_POOL,final?9:5)));
   var items1=chars.map(function(c,i){
     return {id:"c1-"+i,type:"char",pts:2,answer:c[3],answerText:c[3],
       label:"生字小挑戰第 "+(i+1)+" 格（"+c[2]+"）",explain:c[4]};
   });
   var html1=chars.map(function(c,i){
-    return qWrap("chi",items1[i],i+1,
-      '<div class="qtext">'+fmt(c[0])+'<input class="char-input" id="chi-c1-'+i+'" maxlength="2" autocomplete="off" aria-label="第 '+(i+1)+' 格，寫出國字">'
-      +'<span class="zy">（'+esc(c[2])+'）</span>'+fmt(c[1])+'</div>'+miniPadHtml("c1-"+i));
+    return qWrap(K,items1[i],i+1,
+      '<div class="qtext">'+fmt(c[0])+'<input class="char-input" id="'+K+'-c1-'+i+'" maxlength="2" autocomplete="off" aria-label="第 '+(i+1)+' 格，寫出國字">'
+      +'<span class="zy">（'+esc(c[2])+'）</span>'+fmt(c[1])+'</div>'+miniPadHtml(K,"c1-"+i));
   }).join("");
-  sections.push({title:"🔤 生字小挑戰",short:"🔤 生字",pts:20,
-    note:"每格 2 分，共 20 分。看注音，把正確的國字寫進格子裡（不會打字沒關係，在下面格子寫這個字，點候選字就填進去了）。",
+  sections.push({title:"🔤 生字小挑戰",short:"🔤 生字",pts:nChar*2,
+    note:"每格 2 分，共 "+(nChar*2)+" 分。看注音，把正確的國字寫進格子裡（不會打字沒關係，在下面格子寫這個字，點候選字就填進去了）。",
     html:html1,items:items1});
   /* 標點小關卡 5 格 ×2 分 */
   var ps=PUNCT_SETS[rnd(0,PUNCT_SETS.length-1)];
@@ -1309,7 +1325,7 @@ function buildChiExam(){
   ps.parts.forEach(function(part,i){
     html2+=fmt(part);
     if(i<ps.answers.length){
-      html2+='<span class="q punct-q" id="q-chi-c2-'+i+'"><select class="punct-select" id="chi-c2-'+i+'" aria-label="標點符號第 '+(i+1)+' 格">'
+      html2+='<span class="q punct-q" id="q-'+K+'-c2-'+i+'"><select class="punct-select" id="'+K+'-c2-'+i+'" aria-label="標點符號第 '+(i+1)+' 格">'
         +punctOpts.map(function(o){return '<option value="'+o+'">'+(o||"（　）")+"</option>";}).join("")
         +'</select><span class="mark"></span><span class="explain"></span></span>';
     }
@@ -1318,66 +1334,75 @@ function buildChiExam(){
   sections.push({title:"✏️ 標點小關卡",short:"✏️ 標點",pts:10,
     note:"每格 2 分，共 10 分。選出正確的標點符號：， 。 ？ ！ ： 、",
     html:html2,items:items2});
-  /* 故事小偵探 5 題 ×4 分 */
-  var pg=PASSAGES[rnd(0,PASSAGES.length-1)];
-  var items3=pg.qs.map(function(q,i){
-    return {id:"c3-"+i,type:"mc",pts:4,options:q[1],answer:q[2],answerText:q[2],
-      label:"故事小偵探第 "+(i+1)+" 題",explain:q[3]};
+  /* 故事小偵探：小挑戰 1 篇 5 題 ×4 分，期末總複習 2 篇共 10 題 ×2 分 */
+  var pgs=final?shuffled(PASSAGES).slice(0,2):[PASSAGES[rnd(0,PASSAGES.length-1)]];
+  var items3=[],html3="";
+  pgs.forEach(function(pg){
+    html3+='<div class="passage">'+fmt(pg.text)+"</div>";
+    pg.qs.forEach(function(q){
+      var idx=items3.length;
+      items3.push({id:"c3-"+idx,type:"mc",pts:final?2:4,options:q[1],answer:q[2],answerText:q[2],
+        label:"故事小偵探第 "+(idx+1)+" 題",explain:q[3]});
+      html3+=qWrap(K,items3[idx],idx+1,'<div class="qtext">'+fmt(q[0])+"</div>"+mcHtml(K,items3[idx])+writeBtn());
+    });
   });
-  var html3='<div class="passage">'+fmt(pg.text)+"</div>"+pg.qs.map(function(q,i){
-    return qWrap("chi",items3[i],i+1,'<div class="qtext">'+fmt(q[0])+"</div>"+mcHtml("chi",items3[i])+writeBtn());
-  }).join("");
-  sections.push({title:"📖 故事小偵探",short:"📖 故事理解",pts:20,
-    note:"每題 4 分，共 20 分。先把短文看完，再選出正確的答案。",
+  sections.push({title:"📖 故事小偵探",short:"📖 故事理解",pts:items3.length*(final?2:4),
+    note:final?"每題 2 分，共 20 分。兩篇短文，先看完再選出正確的答案。":"每題 4 分，共 20 分。先把短文看完，再選出正確的答案。",
     html:html3,items:items3});
-  /* 連連看小遊戲 3 組 ×4 分 */
-  var pairs=MATCH_SETS[rnd(0,MATCH_SETS.length-1)];
-  var items4=pairs.map(function(p,i){
-    return {id:"c4-"+i,type:"match",pts:4,left:p[0],answer:p[1],answerText:p[0]+" ➜ "+p[1],
-      label:"連連看「"+p[0]+"」",explain:"「"+p[0]+"」要配「"+p[1]+"」。"};
+  /* 連連看小遊戲：小挑戰 1 組 3 組 ×4 分，期末總複習 2 組共 6 組 ×2 分（兩組左邊的字不重複） */
+  var mIdx=final?(rnd(0,1)===0?[0,1]:[1,2]):[rnd(0,MATCH_SETS.length-1)];
+  var items4=[],html4='<p class="sec-note">先點左邊一個，再點右邊配對的。</p>';
+  mIdx.forEach(function(si){
+    var pairs=MATCH_SETS[si];
+    var rights=shuffled(pairs.map(function(p){return p[1];}));
+    pairs.forEach(function(p){
+      items4.push({id:"c4-"+items4.length,type:"match",pts:final?2:4,left:p[0],answer:p[1],answerText:p[0]+" ➜ "+p[1],
+        label:"連連看「"+p[0]+"」",explain:"「"+p[0]+"」要配「"+p[1]+"」。"});
+    });
+    html4+='<div class="match-grid"><div class="match-col">'
+      +pairs.map(function(p){return '<button type="button" class="match-btn" data-side="left" data-val="'+esc(p[0])+'">'+fmt(p[0])+"</button>";}).join("")
+      +'</div><div class="match-col">'
+      +rights.map(function(r){return '<button type="button" class="match-btn" data-side="right" data-val="'+esc(r)+'">'+fmt(r)+"</button>";}).join("")
+      +"</div></div>";
   });
-  var rights=shuffled(pairs.map(function(p){return p[1];}));
-  var html4='<p class="sec-note">先點左邊一個，再點右邊配對的。</p><div class="match-grid"><div class="match-col">'
-    +pairs.map(function(p){return '<button type="button" class="match-btn" data-side="left" data-val="'+esc(p[0])+'">'+fmt(p[0])+"</button>";}).join("")
-    +'</div><div class="match-col">'
-    +rights.map(function(r){return '<button type="button" class="match-btn" data-side="right" data-val="'+esc(r)+'">'+fmt(r)+"</button>";}).join("")
-    +"</div></div>"+writeBtn();
-  sections.push({title:"🔗 連連看小遊戲",short:"🔗 連連看",pts:12,
-    note:"每組 4 分，共 12 分。把左邊和右邊配起來。",
+  html4+=writeBtn();
+  sections.push({title:"🔗 連連看小遊戲",short:"🔗 連連看",pts:items4.length*(final?2:4),
+    note:final?"每組 2 分，共 12 分。把左邊和右邊配起來。":"每組 4 分，共 12 分。把左邊和右邊配起來。",
     html:html4,items:items4});
-  /* 選答案小達人 10 題 ×3 分：6 主旨＋2 形近／同音／多音＋2 句型 */
+  /* 選答案小達人：小挑戰 10 題 ×3 分，期末總複習 10 題 ×2 分：6 主旨＋2 形近／同音／多音＋2 句型 */
   var allPatKeys=["clear","indeed","first","although","one","busy","think","surprise"];
   var patKeys=pickN(allPatKeys,2);
   var restPatKeys=allPatKeys.filter(function(k){return patKeys.indexOf(k)<0;});
-  var sentKeys=pickN(restPatKeys,2);
+  var sentKeys=pickN(restPatKeys,final?4:2);
   var qs5=MAIN_QS.concat(pickN(CONFUSE_QS.concat(POLY_QS),2)).concat(patKeys.map(function(k){return PATTERN_QS[k];}));
   var items5=qs5.map(function(q,i){
-    return {id:"c5-"+i,type:"mc",pts:3,options:q[1],answer:q[2],answerText:q[2],
+    return {id:"c5-"+i,type:"mc",pts:final?2:3,options:q[1],answer:q[2],answerText:q[2],
       label:"選答案小達人第 "+(i+1)+" 題",explain:q[3]};
   });
   var html5=qs5.map(function(q,i){
-    return qWrap("chi",items5[i],i+1,'<div class="qtext">'+fmt(q[0])+"</div>"+mcHtml("chi",items5[i])+writeBtn());
+    return qWrap(K,items5[i],i+1,'<div class="qtext">'+fmt(q[0])+"</div>"+mcHtml(K,items5[i])+writeBtn());
   }).join("");
-  sections.push({title:"🎯 選答案小達人",short:"🎯 主旨・句型",pts:30,
-    note:"每題 3 分，共 30 分。前面考每一課主要在說什麼，中間考形近字、同音字和多音字，後面考句型。",
+  sections.push({title:"🎯 選答案小達人",short:"🎯 主旨・句型",pts:items5.length*(final?2:3),
+    note:final?"每題 2 分，共 20 分。前面考每一課主要在說什麼，中間考形近字、同音字和多音字，後面考句型。":"每題 3 分，共 30 分。前面考每一課主要在說什麼，中間考形近字、同音字和多音字，後面考句型。",
     html:html5,items:items5});
-  /* 照樣造句小高手 2 題 ×4 分 */
+  /* 照樣造句小高手：小挑戰 2 題 ×4 分，期末總複習 4 題 ×2 分 */
   var items6=sentKeys.map(function(k,i){
     var s=SENTENCE_QS[k];
-    return {id:"c6-"+i,type:"sentence",pts:4,check:s.check,override:null,
+    return {id:"c6-"+i,type:"sentence",pts:final?2:4,check:s.check,override:null,
       answerText:s.example,label:"照樣造句第 "+(i+1)+" 題",explain:s.model};
   });
   var html6=sentKeys.map(function(k,i){
     var s=SENTENCE_QS[k];
-    return qWrap("chi",items6[i],i+1,
+    return qWrap(K,items6[i],i+1,
       '<div class="qtext">'+fmt(s.prompt)+'</div>'
-      +'<input class="sentence-input" id="chi-c6-'+i+'" autocomplete="off" placeholder="在這裡打字造句，或先用手寫板寫好再打進來" aria-label="照樣造句第 '+(i+1)+' 題">'
+      +'<input class="sentence-input" id="'+K+'-c6-'+i+'" autocomplete="off" placeholder="在這裡打字造句，或先用手寫板寫好再打進來" aria-label="照樣造句第 '+(i+1)+' 題">'
       +writeBtn("🖐️ 手寫板（先寫句子，再打字填進來）"));
   }).join("");
-  sections.push({title:"✍️ 照樣造句小高手",short:"✍️ 照樣造句",pts:8,
-    note:"每題 4 分，共 8 分。用手寫板先寫，再打字填進來；交卷後對照範例句，家長可以確認給分。",
+  sections.push({title:"✍️ 照樣造句小高手",short:"✍️ 照樣造句",pts:items6.length*(final?2:4),
+    note:final?"每題 2 分，共 8 分。用手寫板先寫，再打字填進來；交卷後對照範例句，家長可以確認給分。":"每題 4 分，共 8 分。用手寫板先寫，再打字填進來；交卷後對照範例句，家長可以確認給分。",
     html:html6,items:items6});
-  return {subject:"國語",range:"範圍：第 7–12 課",sections:sections};
+  return {subject:"國語",range:final?"範圍：第 7–12 課・期末總複習":"範圍：第 7–12 課",
+    title:final?"📖 國語期末總複習":"📖 國語小挑戰",sections:sections};
 }
 
 /* ================= 數學題庫 ================= */
@@ -1462,7 +1487,9 @@ function clockFacesFor(h,m){
 var HARD_A=[7,8,9,7,8,9,6,3,4,5,2];
 function hardA(){return HARD_A[rnd(0,HARD_A.length-1)];}
 
-function buildMathExam(){
+function buildMathExam(final){
+  var K=final?"mathF":"math";
+  var P=final?4:5; /* 期末總複習每題 4 分，小挑戰每題 5 分 */
   var sections=[];
   function clockStr(h,m){return m===0?h+"時整":h+"時"+m+"分";}
   /* 一、數一數、看圖回答問題（4×5＝20 分）：像考卷第一大題，先看圖再回答 */
@@ -1508,12 +1535,12 @@ function buildMathExam(){
         explain:"甲 "+a+" 公升，乙 "+b+" 公升，"+a+"＋"+b+"＝"+(a+b)+" 公升。答："+(a+b)+" 公升。"};
     }
   ];
-  var qs1=pickN(gen1,4).map(function(g){return g();});
-  var items1=qs1.map(function(q,i){return {id:"m1-"+i,type:"mc",pts:5,options:q.options,answer:q.answer,
+  var qs1=pickN(gen1,final?5:4).map(function(g){return g();});
+  var items1=qs1.map(function(q,i){return {id:"m1-"+i,type:"mc",pts:P,options:q.options,answer:q.answer,
     answerText:q.answer,label:"數一數第 "+(i+1)+" 題",explain:q.explain};});
-  sections.push({title:"🔢 一、數一數、看圖回答問題",short:"🔢 數一數、看圖回答",pts:20,
-    note:"每題 5 分，共 20 分。先看圖，再回答。乘法表 7、8、9 要背熟。",
-    html:qs1.map(function(q,i){return qWrap("math",items1[i],i+1,'<div class="qtext">'+(q.pic||"")+fmt(q.q)+"</div>"+mcHtml("math",items1[i])+writeBtn("🖐️ 手寫板（打草稿）"));}).join(""),
+  sections.push({title:"🔢 一、數一數、看圖回答問題",short:"🔢 數一數、看圖回答",pts:items1.length*P,
+    note:"每題 "+P+" 分，共 "+(items1.length*P)+" 分。先看圖，再回答。乘法表 7、8、9 要背熟。",
+    html:qs1.map(function(q,i){return qWrap(K,items1[i],i+1,'<div class="qtext">'+(q.pic||"")+fmt(q.q)+"</div>"+mcHtml(K,items1[i])+writeBtn("🖐️ 手寫板（打草稿）"));}).join(""),
     items:items1});
   /* 二、畫一畫（2×5＝10 分）：像考卷第二大題，看時鐘選出正確的 */
   var gen2=[
@@ -1532,17 +1559,20 @@ function buildMathExam(){
         explain:clockStr(h,m)+" 的短針指著 "+h+"，長針指著 "+(m/5)+"，就是 "+m+" 分，所以是 "+r.ansLab+"。"};
     }
   ];
-  var qs2=pickN(gen2,2).map(function(g){return g();});
-  var items2=qs2.map(function(q,i){return {id:"m2-"+i,type:"mc",pts:5,options:q.options,answer:q.answer,
+  /* 期末總複習出 3 題：兩個出題器輪流抽，題目文字不同才算數，避免重複 */
+  var qs2=[],seen2={};
+  while(qs2.length<(final?3:2)){var g2=gen2[rnd(0,gen2.length-1)]();if(!seen2[g2.q]){seen2[g2.q]=1;qs2.push(g2);}}
+  var items2=qs2.map(function(q,i){return {id:"m2-"+i,type:"mc",pts:P,options:q.options,answer:q.answer,
     answerText:q.answer,label:"畫一畫第 "+(i+1)+" 題",explain:q.explain};});
-  sections.push({title:"🖌️ 二、畫一畫",short:"🖌️ 畫一畫",pts:10,
-    note:"每題 5 分，共 10 分。看清楚短針和長針再選，有的時鐘只差 5 分鐘。",
-    html:qs2.map(function(q,i){return qWrap("math",items2[i],i+1,'<div class="qtext">'+(q.pic||"")+fmt(q.q)+"</div>"+mcHtml("math",items2[i])+writeBtn());}).join(""),
+  sections.push({title:"🖌️ 二、畫一畫",short:"🖌️ 畫一畫",pts:items2.length*P,
+    note:"每題 "+P+" 分，共 "+(items2.length*P)+" 分。看清楚短針和長針再選，有的時鐘只差 5 分鐘。",
+    html:qs2.map(function(q,i){return qWrap(K,items2[i],i+1,'<div class="qtext">'+(q.pic||"")+fmt(q.q)+"</div>"+mcHtml(K,items2[i])+writeBtn());}).join(""),
     items:items2});
-  /* 三、計算題（4×5＝20 分）：像考卷第三大題，直式算一算 */
+  /* 三、計算題：小挑戰 4 題（1 題 □），期末總複習 5 題（2 題 □） */
+  var nV=final?5:4,missAt=final?[1,3]:[2];
   var vs=[],vi;
-  for(vi=0;vi<4;vi++){
-    if(vi===2){
+  for(vi=0;vi<nV;vi++){
+    if(missAt.indexOf(vi)>=0){
       /* 乘數未知：□×7＝42，□ 是多少？ */
       var f=hardA(),g=rnd(3,9);
       vs.push({a:"□",b:f,prod:f*g,ans:g,missing:true,
@@ -1552,15 +1582,15 @@ function buildMathExam(){
       vs.push({a:a,b:b,ans:a*b,explain:a+"×"+b+" 是 "+b+" 個 "+a+" 相加，答案是 "+(a*b)+"。"});
     }
   }
-  var items3=vs.map(function(v,i){return {id:"m3-"+i,type:"vertical",pts:5,answer:v.ans,
+  var items3=vs.map(function(v,i){return {id:"m3-"+i,type:"vertical",pts:P,answer:v.ans,
     answerText:String(v.ans),label:"計算題第 "+(i+1)+" 題（"+v.a+"×"+v.b+"）",explain:v.explain};});
-  sections.push({title:"✏️ 三、計算題",short:"✏️ 計算題",pts:20,
-    note:"每題 5 分，共 20 分。直式算一算，把答案寫在橫線下面。有一題是 □ 裡要填多少，想一想再寫。",
+  sections.push({title:"✏️ 三、計算題",short:"✏️ 計算題",pts:items3.length*P,
+    note:"每題 "+P+" 分，共 "+(items3.length*P)+" 分。直式算一算，把答案寫在橫線下面。有一題是 □ 裡要填多少，想一想再寫。",
     html:vs.map(function(v,i){
-      return qWrap("math",items3[i],i+1,
+      return qWrap(K,items3[i],i+1,
         '<div class="qtext">'+(v.missing?("□×"+v.b+"＝"+v.prod+"，□ 是多少？"):"算算看：")+'</div><div class="vertical"><div class="row">'+v.a+'</div>'
         +'<div class="row"><span class="op">×</span>'+v.b+'</div><div class="line"></div>'
-        +'<input class="ans-input" id="math-m3-'+i+'" inputmode="numeric" autocomplete="off" aria-label="計算題第 '+(i+1)+' 題答案"></div><br>'
+        +'<input class="ans-input" id="'+K+'-m3-'+i+'" inputmode="numeric" autocomplete="off" aria-label="計算題第 '+(i+1)+' 題答案"></div><br>'
         +writeBtn("🖐️ 手寫板（打草稿算直式）"));
     }).join(""),items:items3});
   /* 四、填填看（6×5＝30 分）：像考卷第四大題，空格裡要填什麼 */
@@ -1624,21 +1654,21 @@ function buildMathExam(){
         answer:order,explain:rev?("水裝得最少的那杯最少，"+order+" 就是由少到多的順序。"):("水裝得最高的那杯最多，"+order+" 就是由多到少的順序。")};
     }
   ];
-  var qs4=pickN(gen4,6).map(function(g){return g();});
+  var qs4=pickN(gen4,final?7:6).map(function(g){return g();});
   var items4=qs4.map(function(q,i){
-    if(q.kind==="num")return {id:"m4-"+i,type:"num",pts:5,answer:q.ans,
+    if(q.kind==="num")return {id:"m4-"+i,type:"num",pts:P,answer:q.ans,
       answerText:String(q.ans)+(q.unit?" "+q.unit:""),label:"填填看第 "+(i+1)+" 題",explain:q.explain};
-    return {id:"m4-"+i,type:"mc",pts:5,options:q.options,answer:q.answer,
+    return {id:"m4-"+i,type:"mc",pts:P,options:q.options,answer:q.answer,
       answerText:q.answer,label:"填填看第 "+(i+1)+" 題",explain:q.explain};
   });
-  sections.push({title:"📝 四、填填看",short:"📝 填填看",pts:30,
-    note:"每題 5 分，共 30 分。空格裡要填什麼？想一想再寫。",
+  sections.push({title:"📝 四、填填看",short:"📝 填填看",pts:items4.length*P,
+    note:"每題 "+P+" 分，共 "+(items4.length*P)+" 分。空格裡要填什麼？想一想再寫。",
     html:qs4.map(function(q,i){
       if(q.kind==="num"){
-        return qWrap("math",items4[i],i+1,'<div class="qtext">'+(q.pic||"")+fmt(q.q)
-          +'<input class="num-input" id="math-m4-'+i+'" inputmode="numeric" autocomplete="off" aria-label="填填看第 '+(i+1)+' 題答案">'+fmt(q.unit||"")+"</div>"+writeBtn());
+        return qWrap(K,items4[i],i+1,'<div class="qtext">'+(q.pic||"")+fmt(q.q)
+          +'<input class="num-input" id="'+K+'-m4-'+i+'" inputmode="numeric" autocomplete="off" aria-label="填填看第 '+(i+1)+' 題答案">'+fmt(q.unit||"")+"</div>"+writeBtn());
       }
-      return qWrap("math",items4[i],i+1,'<div class="qtext">'+(q.pic||"")+fmt(q.q)+"</div>"+mcHtml("math",items4[i])+writeBtn());
+      return qWrap(K,items4[i],i+1,'<div class="qtext">'+(q.pic||"")+fmt(q.q)+"</div>"+mcHtml(K,items4[i])+writeBtn());
     }).join(""),items:items4});
   /* 五、應用問題（4×5＝20 分）：像考卷第五大題，生活裡的數學 */
   var gen5=[
@@ -1682,24 +1712,25 @@ function buildMathExam(){
         answer:clockStr(endH,endM),
         explain:"提早 "+k+" 分鐘，就是從 "+clockStr(h,m)+" 往前 "+k+" 分鐘，是 "+clockStr(endH,endM)+"。答："+clockStr(endH,endM)+"。"};}
   ];
-  var qs5=pickN(gen5,4).map(function(g){return g();});
+  var qs5=pickN(gen5,final?5:4).map(function(g){return g();});
   var items5=qs5.map(function(q,i){
-    if(q.kind==="num")return {id:"m5-"+i,type:"num",pts:5,answer:q.ans,
+    if(q.kind==="num")return {id:"m5-"+i,type:"num",pts:P,answer:q.ans,
       answerText:String(q.ans)+" "+q.unit,label:"應用問題第 "+(i+1)+" 題",explain:q.explain};
-    return {id:"m5-"+i,type:"mc",pts:5,options:q.options,answer:q.answer,
+    return {id:"m5-"+i,type:"mc",pts:P,options:q.options,answer:q.answer,
       answerText:q.answer,label:"應用問題第 "+(i+1)+" 題",explain:q.explain};
   });
-  sections.push({title:"🛒 五、應用問題",short:"🛒 應用問題",pts:20,
-    note:"每題 5 分，共 20 分。先想：這題是幾乘幾？有的題目要算兩次。寫完記得寫答。",
+  sections.push({title:"🛒 五、應用問題",short:"🛒 應用問題",pts:items5.length*P,
+    note:"每題 "+P+" 分，共 "+(items5.length*P)+" 分。先想：這題是幾乘幾？有的題目要算兩次。寫完記得寫答。",
     html:qs5.map(function(q,i){
       if(q.kind==="num"){
-        return qWrap("math",items5[i],i+1,'<div class="qtext">'+fmt(q.q)
-          +'<input class="num-input" id="math-m5-'+i+'" inputmode="numeric" autocomplete="off" aria-label="應用題第 '+(i+1)+' 題答案">'+fmt(q.unit)+"</div>"
+        return qWrap(K,items5[i],i+1,'<div class="qtext">'+fmt(q.q)
+          +'<input class="num-input" id="'+K+'-m5-'+i+'" inputmode="numeric" autocomplete="off" aria-label="應用題第 '+(i+1)+' 題答案">'+fmt(q.unit)+"</div>"
           +writeBtn("🖐️ 手寫板（打草稿算應用題）"));
       }
-      return qWrap("math",items5[i],i+1,'<div class="qtext">'+fmt(q.q)+"</div>"+mcHtml("math",items5[i])+writeBtn("🖐️ 手寫板（打草稿）"));
+      return qWrap(K,items5[i],i+1,'<div class="qtext">'+fmt(q.q)+"</div>"+mcHtml(K,items5[i])+writeBtn("🖐️ 手寫板（打草稿）"));
     }).join(""),items:items5});
-  return {subject:"數學",range:"範圍：第 7–10 單元",sections:sections};
+  return {subject:"數學",range:final?"範圍：第 7–10 單元・期末總複習":"範圍：第 7–10 單元",
+    title:final?"🔢 數學期末總複習":"🔢 數學小挑戰",sections:sections};
 }
 
 /* ================= 每天練習 10 題（暖身，也打分數） ================= */
@@ -1860,16 +1891,24 @@ function renderChars(){
 function showMode(mode){
   document.getElementById("examChiWrap").classList.toggle("hidden",mode!=="chi");
   document.getElementById("examMathWrap").classList.toggle("hidden",mode!=="math");
+  document.getElementById("examChiFWrap").classList.toggle("hidden",mode!=="chiF");
+  document.getElementById("examMathFWrap").classList.toggle("hidden",mode!=="mathF");
   document.getElementById("dailyWrap").classList.toggle("hidden",mode!=="daily");
   document.getElementById("btnChiExam").setAttribute("aria-pressed",mode==="chi");
   document.getElementById("btnMathExam").setAttribute("aria-pressed",mode==="math");
+  document.getElementById("btnChiFinal").setAttribute("aria-pressed",mode==="chiF");
+  document.getElementById("btnMathFinal").setAttribute("aria-pressed",mode==="mathF");
   document.getElementById("btnDaily").setAttribute("aria-pressed",mode==="daily");
 }
 document.getElementById("btnChiExam").addEventListener("click",function(){showMode("chi");});
 document.getElementById("btnMathExam").addEventListener("click",function(){showMode("math");});
+document.getElementById("btnChiFinal").addEventListener("click",function(){showMode("chiF");});
+document.getElementById("btnMathFinal").addEventListener("click",function(){showMode("mathF");});
 document.getElementById("btnDaily").addEventListener("click",function(){showMode("daily");});
-renderExam("chi",buildChiExam());
-renderExam("math",buildMathExam());
+renderExam("chi",buildChiExam(false));
+renderExam("math",buildMathExam(false));
+renderExam("chiF",buildChiExam(true));
+renderExam("mathF",buildMathExam(true));
 renderPills();renderChars();
 startDaily();
 showMode("chi");

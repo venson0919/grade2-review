@@ -1234,6 +1234,15 @@ var MAIN_QS=[
  ["〈我愛冬天〉主要在告訴我們什麼？",["冬天很冷，不要出門","冬天雖然冷，可是有很多溫暖又好玩的事","火鍋最好吃","雪花很漂亮"],"冬天雖然冷，可是有很多溫暖又好玩的事","這一課寫冬天裡溫暖的事：吃火鍋、曬太陽、和家人團聚。"]
 
 ];
+/* 主旨題變體：每課一題，問法不同，答案和課文重點一樣 */
+var MAIN_QS_ALT=[
+ ["〈國王的新衣裳〉裡，為什麼大家都不敢說國王沒穿衣服？",["大家真的看見新衣服","大家怕被別人笑，也怕國王生氣","大家都喜歡國王","大家忙著做衣服"],"大家怕被別人笑，也怕國王生氣","大臣和大家都怕說真話會被笑、被國王罵，只有小朋友勇敢說出來。"],
+ ["〈「聰明」的小熊〉裡，小熊把石子放進瓶子裡以後，發生了什麼事？",["水滿出來了","水慢慢升上來，小熊喝到水了","瓶子破掉了","烏鴉把水喝光了"],"水慢慢升上來，小熊喝到水了","石子把水面抬高，小熊就可以喝到水了。"],
+ ["〈大象有多重？〉裡，曹沖量大象重量的順序是怎麼樣的？",["先放石頭，再讓大象上船","先讓大象上船做記號，再用石頭代替大象","先把船推上岸，再放石頭","先稱石頭，再讓大象上船"],"先讓大象上船做記號，再用石頭代替大象","曹沖先讓大象上船，在船邊做記號；再用石頭把船壓到同一個記號，稱石頭就知道大象多重。"],
+ ["〈新年快樂〉裡，過年時大家會做什麼事？",["全家人團聚，吃年夜飯、說吉祥話","大家一起去上學","冬天都待在家裡睡覺","把紅包藏起來不給別人"],"全家人團聚，吃年夜飯、說吉祥話","過年時全家人團聚，一起吃年夜飯，互相說吉祥話。"],
+ ["〈遠方來的黑皮〉裡，黑皮是從哪裡飛來的？",["從南方飛來","從北方飛來","從東方飛來","從西方飛來"],"從北方飛來","黑面琵鷺黑皮從北方飛來臺灣過冬。"],
+ ["〈我愛冬天〉裡，冬天有哪些溫暖又好玩的事？",["吃火鍋、曬太陽、和家人團聚","每天都下大雪","大家都不出門","冬天沒有好玩的事"],"吃火鍋、曬太陽、和家人團聚","冬天可以吃火鍋、曬暖暖的太陽，還可以和家人團聚。"]
+];
 /* 形近字／同音字 */
 var CONFUSE_QS=[
  ["請穿上你的新（　）。",["衣","依","醫","一"],"衣","「衣服」的「衣」；「依靠」的「依」不一樣。"],
@@ -1363,6 +1372,94 @@ var CLOZE_SEGS=[
  "著小路慢慢走，一",{t:"c",zy:"ㄓˊ",ans:"直",ex:"「直到」的「直」。"},
  "到天黑了，才回到家裡。"
 ];
+/* 一、寫出國字或注音・第二篇短文：冬天／新年（40 格，和第一篇不重複的字） */
+var CLOZE_SEGS2=[
+ "冬天到了，",{t:"c",zy:"ㄅㄟˇ",ans:"北",ex:"「北風」的「北」。"},
+ "風呼呼地吹，吹在臉上",{t:"c",zy:"ㄌㄧㄤˊ",ans:"涼",ex:"「涼涼的」的「涼」。"},
+ "涼的，很舒服。一隻",{t:"z",ch:"烏",zy:"ㄨ",ex:"「烏鴉」的「烏」，讀 ㄨ。"},
+ "鴉站在樹上看著我們。媽媽幫我穿上厚厚的大",{t:"c",zy:"ㄧ",ans:"衣",ex:"「大衣」的「衣」。"},
+ "，還戴上毛帽。奶奶用",{t:"z",ch:"針",zy:"ㄓㄣ",ex:"「針線」的「針」，讀 ㄓㄣ。"},
+ "線縫了一件新衣服給我。早上起床，我看到窗戶上結了",{t:"c",zy:"ㄅㄧㄥ",ans:"冰",ex:"「結冰」的「冰」。"},
+ "。今天的天空",{t:"c",zy:"ㄏㄨㄟ",ans:"灰",ex:"「灰色」的「灰」。"},
+ "灰的，像要下雨一樣。今年冬天會不會下",{t:"c",zy:"ㄒㄩㄝˇ",ans:"雪",ex:"「下雪」的「雪」。"},
+ "呢？大家都好期待。可是我一點也不怕冷，因為今天是除夕",{t:"c",zy:"ㄧㄝˋ",ans:"夜",ex:"「除夕夜」的「夜」。"},
+ "，全家人要一起吃年夜飯。火",{t:"c",zy:"ㄍㄨㄛ",ans:"鍋",ex:"「火鍋」的「鍋」。"},
+ "裡的食物好香，熱熱的煙一直往上",{t:"c",zy:"ㄇㄠˋ",ans:"冒",ex:"「冒出來」的「冒」。"},
+ "。爸爸說：「過新年的時候，大家",{t:"c",zy:"ㄊㄨㄢˊ",ans:"團",ex:"「團聚」的「團」。"},
+ "聚在一起，真是",{t:"c",zy:"ㄒㄧㄥˋ",ans:"幸",ex:"「幸福」的「幸」。"},
+ "福。」媽媽還準備了年",{t:"c",zy:"ㄏㄨㄛˋ",ans:"貨",ex:"「年貨」的「貨」。"},
+ "，有好吃的東西。晚上，大家一起放",{t:"c",zy:"ㄧㄢ",ans:"煙",ex:"「煙火」的「煙」。"},
+ {t:"c",zy:"ㄏㄨㄛˇ",ans:"火",ex:"「煙火」的「火」。"},
+ "，天空好漂亮，真是奇",{t:"c",zy:"ㄇㄧㄠˋ",ans:"妙",ex:"「奇妙」的「妙」。"},
+ "！寫春聯一點也不",{t:"c",zy:"ㄐㄧㄢˇ",ans:"簡",ex:"「簡單」的「簡」。"},
+ {t:"c",zy:"ㄉㄢ",ans:"單",ex:"「簡單」的「單」。"},
+ "，我練習了很久。我寫了好",{t:"c",zy:"ㄐㄧˇ",ans:"幾",ex:"「幾次」的「幾」。"},
+ "次，終於寫好了。奶奶出的謎語好",{t:"c",zy:"ㄋㄢˊ",ans:"難",ex:"「困難」的「難」。"},
+ "，我想了很久才猜到。今年過年，我",{t:"c",zy:"ㄍㄢˇ",ans:"敢",ex:"「勇敢」的「敢」。"},
+ "自己上臺表演唱歌，大家都為我拍手。過年吃太多好吃的東西，我變得",{t:"c",zy:"ㄆㄤˋ",ans:"胖",ex:"「胖胖的」的「胖」。"},
+ "胖的。吃了太多糖果，我覺得好",{t:"c",zy:"ㄎㄜˇ",ans:"渴",ex:"「口渴」的「渴」。"},
+ "，想喝水。媽媽倒了一杯熱水給我",{t:"c",zy:"ㄏㄜ",ans:"喝",ex:"「喝水」的「喝」。"},
+ "。我把水裝進水",{t:"c",zy:"ㄆㄧㄥˊ",ans:"瓶",ex:"「水瓶」的「瓶」。"},
+ "裡，慢慢喝。弟弟著",{t:"z",ch:"急",zy:"ㄐㄧˊ",ex:"「著急」的「急」，讀 ㄐㄧˊ。"},
+ "地跑過來，說紅包不見了。今年的紅包比去年",{t:"c",zy:"ㄕㄠˇ",ans:"少",ex:"「多少」的「少」。"},
+ "，可是我還是很開心。我",{t:"z",ch:"思",zy:"ㄙ",ex:"「思念」的「思」，讀 ㄙ。"},
+ "念在遠方的爺爺，希望他新年快樂。天氣很冷，",{t:"c",zy:"ㄖㄢˊ",ans:"然",ex:"「然後」的「然」。"},
+ "後大家還是開心地出門拜年。媽媽",{t:"z",ch:"牽",zy:"ㄑㄧㄢ",ex:"「牽手」的「牽」，讀 ㄑㄧㄢ。"},
+ "著我的手去拜年。姐姐穿上漂亮的",{t:"z",ch:"洋",zy:"ㄧㄤˊ",ex:"「洋裝」的「洋」，讀 ㄧㄤˊ。"},
+ "裝去拜年。今天明明是冬天，天氣",{t:"c",zy:"ㄐㄧㄥˋ",ans:"竟",ex:"「竟然」的「竟」。"},
+ "然熱得像夏天一樣。媽媽幫我們拍了好多",{t:"c",zy:"ㄒㄧㄤˋ",ans:"相",ex:"「相片」的「相」。"},
+ "片。我等",{t:"c",zy:"ㄉㄞˋ",ans:"待",ex:"「等待」的「待」。"},
+ "新年的到來，等了好久。",{t:"c",zy:"ㄊㄞˊ",ans:"臺",ex:"「臺灣」的「臺」。"},
+ "灣的冬天不會下雪，可是山上很冷。冬天是一年四",{t:"c",zy:"ㄐㄧˋ",ans:"季",ex:"「四季」的「季」。"},
+ "裡最冷的季節。天氣很冷，我",{t:"c",zy:"ㄑㄩㄝˋ",ans:"卻",ex:"「卻」表示轉折：天氣冷，可是我不怕。"},
+ "一點也不怕。太陽慢慢下",{t:"z",ch:"沉",zy:"ㄔㄣˊ",ex:"「下沉」的「沉」，讀 ㄔㄣˊ。"},
+ "，天黑了。我把年貨分給大家，一",{t:"c",zy:"ㄅㄨˋ",ans:"部",ex:"「一部分」的「部」。"},
+ "分送給鄰居。"
+];
+/* 一、寫出國字或注音・第三篇短文：運動會／郊遊（40 格） */
+var CLOZE_SEGS3=[
+ "運動會開始了，老師",{t:"c",zy:"ㄕㄡˇ",ans:"首",ex:"「首先」的「首」。"},
+ "先點名，再把大家帶到",{t:"c",zy:"ㄘㄠ",ans:"操",ex:"「操場」的「操」。"},
+ "場上。小朋友穿著整齊的服",{t:"z",ch:"裝",zy:"ㄓㄨㄤ",ex:"「服裝」的「裝」，讀 ㄓㄨㄤ。"},
+ "來參加運動會。大家一起進",{t:"c",zy:"ㄒㄧㄥˊ",ans:"行",ex:"「進行」的「行」。"},
+ "開幕式，走到跑道上。跑道是一條",{t:"c",zy:"ㄓˊ",ans:"直",ex:"「直線」的「直」。"},
+ "線，筆直地向前。今天有",{t:"z",ch:"許",zy:"ㄒㄩˇ",ex:"「許多」的「許」，讀 ㄒㄩˇ。"},
+ "多家長來為我們加油。比賽開始了，小明像",{t:"c",zy:"ㄈㄟ",ans:"飛",ex:"「飛快」的「飛」。"},
+ "一樣快地跑出去。接力賽的時候，我把接力",{t:"c",zy:"ㄅㄤˋ",ans:"棒",ex:"「接力棒」的「棒」。"},
+ "傳給下一位同學。下一位同學",{t:"c",zy:"ㄕㄣ",ans:"伸",ex:"「伸手」的「伸」。"},
+ "出手，接住棒子。我們",{t:"c",zy:"ㄊㄨㄢˊ",ans:"團",ex:"「團隊」的「團」。"},
+ "隊合作，一起努力。同學們大聲為我們加油，還有人打",{t:"c",zy:"ㄍㄨˇ",ans:"鼓",ex:"「打鼓」的「鼓」。"},
+ "為我們打氣。大家",{t:"c",zy:"ㄇㄢˇ",ans:"滿",ex:"「滿心」的「滿」。"},
+ "心期待，希望我們班可以得第一名。老師想出一個好辦",{t:"c",zy:"ㄈㄚˇ",ans:"法",ex:"「辦法」的「法」。"},
+ "，讓每個人都可以參加比賽。小華跑得最快，打破了學校的",{t:"c",zy:"ㄐㄧˋ",ans:"紀",ex:"「紀錄」的「紀」。"},
+ "錄。跑得最快的勝利",{t:"z",ch:"者",zy:"ㄓㄜˇ",ex:"「勝利者」的「者」，讀 ㄓㄜˇ。"},
+ "，可以得到一面小旗子。",{t:"z",ch:"哪",zy:"ㄋㄚˇ",ex:"「哪一位」的「哪」，讀 ㄋㄚˇ。"},
+ "一位同學跑得最快呢？是小華！大家",{t:"z",ch:"哈",zy:"ㄏㄚ",ex:"「哈哈大笑」的「哈」，讀 ㄏㄚ。"},
+ "哈大笑，開心極了。中",{t:"c",zy:"ㄨˇ",ans:"午",ex:"「中午」的「午」。"},
+ "，我們在大樹下吃午餐。吃完午餐，我們出",{t:"c",zy:"ㄈㄚ",ans:"發",ex:"「出發」的「發」。"},
+ "去郊遊。我們走進樹",{t:"c",zy:"ㄌㄧㄣˊ",ans:"林",ex:"「樹林」的「林」。"},
+ "，看到好多小鳥。",{t:"c",zy:"ㄙㄣ",ans:"森",ex:"「森林」的「森」。"},
+ "林裡的空氣好新鮮。大樹上的葉子被風吹得",{t:"c",zy:"ㄧㄠˊ",ans:"搖",ex:"「搖來搖去」的「搖」。"},
+ "來搖去。小溪旁邊有細細的",{t:"c",zy:"ㄕㄚ",ans:"沙",ex:"「沙子」的「沙」。"},
+ "子。一隻小貓",{t:"c",zy:"ㄇㄧ",ans:"咪",ex:"「貓咪」的「咪」。"},
+ "走過來，對著我們叫。大家用",{t:"c",zy:"ㄧㄢˇ",ans:"眼",ex:"「眼睛」的「眼」。"},
+ "睛看著小貓，覺得牠好可愛。我很",{t:"c",zy:"ㄒㄧㄣ",ans:"欣",ex:"「欣賞」的「欣」。"},
+ "賞這隻小貓，想和牠做朋友。今天真是",{t:"c",zy:"ㄩˊ",ans:"愉",ex:"「愉快」的「愉」。"},
+ "快的一天。大家",{t:"c",zy:"ㄨㄟˊ",ans:"圍",ex:"「圍在一起」的「圍」。"},
+ "在一起，靜靜地看著小貓。小貓",{t:"c",zy:"ㄓㄢˋ",ans:"站",ex:"「站立」的「站」。"},
+ "在石頭上，抬頭看著我們。大家玩了一整天，公園裡",{t:"c",zy:"ㄔㄨㄥ",ans:"充",ex:"「充滿」的「充」。"},
+ "滿了笑聲。遠遠的地方，有人在",{t:"c",zy:"ㄎㄢˇ",ans:"砍",ex:"「砍柴」的「砍》。"},
+ "柴。下午的天氣和早上完全相",{t:"c",zy:"ㄈㄢˇ",ans:"反",ex:"「相反」的「反」。"},
+ "，變得好熱。老師請大家穿上運動",{t:"c",zy:"ㄈㄨˊ",ans:"服",ex:"「運動服」的「服」。"},
+ "，準備回家。回家的路上，我們看到一隻蝴蝶，",{t:"c",zy:"ㄔˋ",ans:"翅",ex:"「翅膀」的「翅」。"},
+ {t:"c",zy:"ㄅㄤˇ",ans:"膀",ex:"「翅膀」的「膀」。"},
+ "上有漂亮的花紋。老師還帶了觀察的工",{t:"c",zy:"ㄐㄩˋ",ans:"具",ex:"「工具」的「具」。"},
+ "，讓我們看蝴蝶的翅膀。老師說，回家以後可以上網查資料，和同學聯",{t:"c",zy:"ㄌㄨㄛˋ",ans:"絡",ex:"「聯絡」的「絡」。"},
+ "分享。回到家裡，鄰",{t:"c",zy:"ㄐㄩ",ans:"居",ex:"「鄰居」的「居」。"},
+ "也來看我們的照片。回家以後，我想到國王的新衣裳，大",{t:"z",ch:"臣",zy:"ㄔㄣˊ",ex:"「大臣」的「臣」，讀 ㄔㄣˊ。"},
+ "都不敢說真話，我覺得說真話很重要。今天的運動會，我會一直",{t:"z",ch:"念",zy:"ㄋㄧㄢˋ",ex:"「念念不忘」的「念」，讀 ㄋㄧㄢˋ。"},
+ "念不忘。"
+];
 /* 二、找錯字：每句只有一個錯字（同音／形近），圈出來再寫正確的字 */
 var FIND_WRONG=[
  {s:"首先，要言著地上的線對齊。",wrong:"言",right:"沿",ex:"「沿著」的「沿」，不要寫成說話的言。"},
@@ -1370,14 +1467,29 @@ var FIND_WRONG=[
  {s:"黑皮站得像住子一樣直。",wrong:"住",right:"柱",ex:"「柱子」的「柱」，不要寫成住家的住。"},
  {s:"小熊把石子放進並子裡。",wrong:"並",right:"瓶",ex:"「瓶子」的「瓶」，不要寫成並排的並。"},
  {s:"大家園聚在一起吃火鍋。",wrong:"園",right:"團",ex:"「團聚」的「團」，不要寫成公園的園。"},
- {s:"國王走在大皆上。",wrong:"皆",right:"街",ex:"「大街」的「街」，不要寫成皆是的皆。"}
+ {s:"國王走在大皆上。",wrong:"皆",right:"街",ex:"「大街」的「街」，不要寫成皆是的皆。"},
+ {s:"國王穿著新依裳走在大街上。",wrong:"依",right:"衣",ex:"「衣裳」的「衣」，不要寫成依靠的依。"},
+ {s:"跑完步，我覺得好喝，想喝水。",wrong:"喝",right:"渴",ex:"「口渴」的「渴」，不要寫成喝水的喝。"},
+ {s:"大象的腿像柱子一樣粗。",wrong:"像",right:"象",ex:"「大象」的「象」，不要寫成好像的像。"},
+ {s:"大象的鼻子又長又組。",wrong:"組",right:"粗",ex:"「粗大」的「粗」，不要寫成組別的組。"},
+ {s:"冬天會下雷，大家堆雪人。",wrong:"雷",right:"雪",ex:"「下雪」的「雪」，不要寫成打雷的雷。"},
+ {s:"火窩裡的食物好香。",wrong:"窩",right:"鍋",ex:"「火鍋」的「鍋」，不要寫成鳥窩的窩。"},
+ {s:"黑皮從空中非下來。",wrong:"非",right:"飛",ex:"「飛下來」的「飛」，不要寫成是非的非。"},
+ {s:"大家瞞心期待運動會的到來。",wrong:"瞞",right:"滿",ex:"「滿心」的「滿」，不要寫成隱瞞的瞞。"}
 ];
 /* 三、圈出正確的字：parts 之間是空格，blanks 依序填入；共 7 格 */
 var CIRCLE=[
  {parts:["白開水是最","渴的飲料。"],blanks:[{ans:"解",wrong:"姐",ex:"「解渴」的「解」；「姐姐」的「姐」不一樣。"}]},
  {parts:["烏","是城市常見的鳥類。"],blanks:[{ans:"鴉",wrong:"鴨",ex:"「烏鴉」的「鴉」；「鴨子」的「鴨」不一樣。"}]},
  {parts:["我和妹妹的長","不同，但常常穿相同","的衣服。"],blanks:[{ans:"相",wrong:"像",ex:"「長相」的「相」；「好像」的「像」不一樣。"},{ans:"相",wrong:"像",ex:"「相同」的「相」；「好像」的「像」不一樣。"}]},
- {parts:["大象可以用石頭來","忙","出有多","。"],blanks:[{ans:"幫",wrong:"邦",ex:"「幫忙」的「幫」；「邦國」的「邦」不一樣。"},{ans:"秤",wrong:"稱",ex:"「秤重」的「秤」；「稱讚」的「稱」不一樣。"},{ans:"重",wrong:"種",ex:"「多重」是問有多重；「多種」是說有很多種，意思不一樣。"}]}
+ {parts:["大象可以用石頭來","忙","出有多","。"],blanks:[{ans:"幫",wrong:"邦",ex:"「幫忙」的「幫」；「邦國」的「邦」不一樣。"},{ans:"秤",wrong:"稱",ex:"「秤重」的「秤」；「稱讚」的「稱」不一樣。"},{ans:"重",wrong:"種",ex:"「多重」是問有多重；「多種」是說有很多種，意思不一樣。"}]},
+ {parts:["跑完步，我覺得好","，想喝水。"],blanks:[{ans:"渴",wrong:"喝",ex:"「口渴」的「渴」；「喝水」的「喝」不一樣。"}]},
+ {parts:["大","有多重？"],blanks:[{ans:"象",wrong:"像",ex:"「大象」的「象」；「好像」的「像」不一樣。"}]},
+ {parts:["大象的鼻子又長又","。"],blanks:[{ans:"粗",wrong:"組",ex:"「粗大」的「粗」；「組別」的「組」不一樣。"}]},
+ {parts:["冬天很冷，出門要戴","巾；下","的時候，可以堆雪人。"],blanks:[{ans:"圍",wrong:"韋",ex:"「圍巾」的「圍」；「韋」是姓氏，不一樣。"},{ans:"雪",wrong:"雷",ex:"「下雪」的「雪」；「打雷」的「雷」不一樣。"}]},
+ {parts:["黑","從空中","下來，大家都很開心。"],blanks:[{ans:"皮",wrong:"疲",ex:"「黑皮」的「皮」；「疲倦」的「疲」不一樣。"},{ans:"飛",wrong:"非",ex:"「飛下來」的「飛」；「是非」的「非」不一樣。"}]},
+ {parts:["媽媽煮了熱騰騰的","，大家","在一起吃，真是","福。"],blanks:[{ans:"鍋",wrong:"窩",ex:"「火鍋」的「鍋」；「鳥窩」的「窩」不一樣。"},{ans:"聚",wrong:"劇",ex:"「聚在一起」的「聚」；「戲劇」的「劇」不一樣。"},{ans:"幸",wrong:"辛",ex:"「幸福」的「幸」；「辛苦」的「辛」不一樣。"}]},
+ {parts:["國王穿上新","，走在大","上，大家都說他好","。"],blanks:[{ans:"衣",wrong:"依",ex:"「衣裳」的「衣」；「依靠」的「依」不一樣。"},{ans:"街",wrong:"皆",ex:"「大街」的「街」；「皆是」的「皆」不一樣。"},{ans:"胖",wrong:"伴",ex:"「胖胖的」的「胖」；「夥伴」的「伴」不一樣。"}]}
 ];
 /* 四、先寫部首，再造語詞：部首皆無爭議，語詞用白名單批改 */
 var RADICALS=[
@@ -1392,17 +1504,37 @@ var RADICALS=[
  {ch:"冰",rad:"冫",words:["冰冷","結冰","冰塊"]},
  {ch:"洋",rad:"氵",words:["海洋","大洋","洋裝"]},
  {ch:"眼",rad:"目",words:["眼睛","眼淚","雙眼"]},
- {ch:"忘",rad:"心",words:["忘記","忘掉","難忘"]}
+ {ch:"忘",rad:"心",words:["忘記","忘掉","難忘"]},
+ {ch:"衣",rad:"衣",words:["衣服","衣裳","毛衣"]},
+ {ch:"聰",rad:"耳",words:["聰明","聰慧"]},
+ {ch:"明",rad:"日",words:["明亮","明天"]},
+ {ch:"臣",rad:"臣",words:["大臣","臣子"]},
+ {ch:"敢",rad:"攵",words:["勇敢","不敢"]},
+ {ch:"喝",rad:"口",words:["喝水","喝湯"]},
+ {ch:"象",rad:"豕",words:["大象","象棋"]},
+ {ch:"雪",rad:"雨",words:["下雪","雪花"]},
+ {ch:"夜",rad:"夕",words:["夜晚","半夜"]},
+ {ch:"皮",rad:"皮",words:["黑皮","皮膚"]},
+ {ch:"飛",rad:"飛",words:["飛翔","飛快"]},
+ {ch:"寒",rad:"宀",words:["寒冷","寒假"]}
 ];
 /* 五、選答案：課文 7 題＋句子用法、刪節號、語詞使用、信封各 1 題 */
 var EXTRA_BEAR=["〈「聰明」的小熊〉裡，小熊用什麼辦法喝到水？",
  ["把瓶子打破","把小石子放進瓶子裡，讓水升上來","請烏鴉幫忙","回家喝水"],
  "把小石子放進瓶子裡，讓水升上來",
  "課文說小熊把小石子一顆一顆放進瓶子裡，水就慢慢升上來了。"];
+var EXTRA_BEAR2=["〈「聰明」的小熊〉裡，烏鴉看到小熊的辦法以後，做了什麼事？",
+ ["烏鴉飛走了","烏鴉也學小熊把石子放進瓶子裡","烏鴉把瓶子打破","烏鴉回家喝水"],
+ "烏鴉也學小熊把石子放進瓶子裡",
+ "烏鴉看見小熊用石子讓水升上來，覺得這個辦法很好，也學著做做看。"];
 var USAGE_Q=["下面哪一個句子的用法是正確的？",
  ["外面明明下雨了，爸爸怎麼去躲雨？","媽媽說了那麼多次，弟弟為了沒聽到嗎？","因為弟弟生病了，所以他不能去上學。","弟弟為了生病，所以不能去上學。"],
  "因為弟弟生病了，所以他不能去上學。",
  "「因為……，所以……」前面說原因，後面說結果。①應該說「怎麼不去躲雨」；②「為了」後面要接想做的事，不能接「沒聽到」；④生病不是想做的事，不能說「為了生病」。"];
+var USAGE_Q2=["下面哪一個句子的用法是正確的？",
+ ["鉛筆明明在書包裡，我怎麼找不到？","鉛筆明明怎麼在書包裡？","明明鉛筆在書包裡怎麼。","我明明，怎麼鉛筆。"],
+ "鉛筆明明在書包裡，我怎麼找不到？",
+ "「明明……怎麼……」前面是明明看得到的情況，後面卻和想的不一樣。其他三句把「明明」和「怎麼」的位置放錯了，句子不通順。"];
 var ELLIPSIS_Q=["下面哪一個句子的刪節號用得正確？",
  ["今天天氣真好……，我們去公園玩吧。","蛋餅……、奶茶……，我都喜歡吃。","妹妹害怕地說：「有……蜘蛛！」","小明說……：「我明天要去上學。」"],
  "妹妹害怕地說：「有……蜘蛛！」",
@@ -1411,6 +1543,10 @@ var WORDUSE_Q=["下面哪一個語詞用得正確？",
  ["客廳裡坐著爸爸和媽媽兩個人，真是「人山人海」。","畢業典禮那天，禮堂裡坐滿了人，真是「人山人海」。","我的學生證不見了，我「東躲西藏」，終於找到了。","妹妹的房間亂七八糟，真是「一乾二淨」。"],
  "畢業典禮那天，禮堂裡坐滿了人，真是「人山人海」。",
  "「人山人海」是說人非常多，兩個人不能說人山人海；「東躲西藏」是躲起來不讓人找到，找東西不能這樣說；「一乾二淨」是說很乾淨，亂七八糟不能這樣說。"];
+var WORDUSE_Q2=["下面哪一個語詞用得正確？",
+ ["弟弟把房間整理得乾乾淨淨，真是「一乾二淨」。","妹妹哭了，真是「哈哈大笑」。","今天天氣很熱，真是「寒風刺骨」。","我每天都去上學，真是「一帆風順」。"],
+ "弟弟把房間整理得乾乾淨淨，真是「一乾二淨」。",
+ "「一乾二淨」是說很乾淨，房間整理乾淨了可以用；「哈哈大笑」是開心地笑，哭的時候不能說；「寒風刺骨」是說冬天風很冷很刺骨，熱天不能說；「一帆風順」是說事情進行得很順利，不能用來說每天上學。"];
 var ENVELOPE_Q=["看上面的信封，下面哪一個說法是正確的？",
  ["寄件人姓陳","收信人地址在台中","寄件人郵遞區號是408-770","收信人住在台中市南屯區"],
  "寄件人郵遞區號是408-770",
@@ -1419,8 +1555,20 @@ var ENVELOPE_HTML='<div style="background:#fff;border:3px solid #d6336c;border-r
  +'<div style="text-align:right;font-weight:900;font-size:19px">收信人郵遞區號：<span style="display:inline-block;border:2px solid #3d2c4f;padding:2px 8px;margin-left:4px">106－409</span></div>'
  +'<div style="text-align:center;font-weight:900;font-size:22px;line-height:1.9;margin:12px 0">台北市大安區金山南路2段55號<br>陳○○小姐　啟</div>'
  +'<div style="font-weight:800;font-size:18px;line-height:1.7">寄件人：台中市南屯區向上路2段199號　林○○　緘<br>寄件人郵遞區號：408－770</div></div>';
+/* 信封第二組：收件人台北市信義區，寄件人嘉義市東區 */
+var ENVELOPE_HTML2='<div style="background:#fff;border:3px solid #d6336c;border-radius:8px;padding:14px 16px;margin:8px 0;max-width:560px">'
+ +'<div style="text-align:right;font-weight:900;font-size:19px">收信人郵遞區號：<span style="display:inline-block;border:2px solid #3d2c4f;padding:2px 8px;margin-left:4px">110－123</span></div>'
+ +'<div style="text-align:center;font-weight:900;font-size:22px;line-height:1.9;margin:12px 0">台北市信義區松山路100號<br>王○○先生　啟</div>'
+ +'<div style="font-weight:800;font-size:18px;line-height:1.7">寄件人：嘉義市東區中山路88號　張○○　緘<br>寄件人郵遞區號：600－456</div></div>';
+var ENVELOPE_Q2=["看上面的信封，下面哪一個說法是正確的？",
+ ["收信人住在嘉義市東區","寄件人姓王","收信人郵遞區號是110-123","寄件人住在台北市信義區"],
+ "收信人郵遞區號是110-123",
+ "收信人是王○○先生，住在台北市信義區，郵遞區號是110-123；寄件人是張○○，住在嘉義市東區，郵遞區號是600-456。"];
+var ENVELOPES=[{html:ENVELOPE_HTML,q:ENVELOPE_Q},{html:ENVELOPE_HTML2,q:ENVELOPE_Q2}];
 /* 六、課文道理：三課配三個道理（民權的配法：大象→動腦筋，國王→說真話，小熊→欣賞別人、靈活判斷） */
 var MORALS=["動腦思考，用智慧解決問題。","欣賞別人，靈活判斷不亂模仿。","真誠實在，不騙自己和他人。"];
+/* 課文道理的干擾選項：每次隨機挑一個加入選項，看起來合理但不是課文的道理 */
+var MORAL_DISTRACTORS=["遇到困難就放棄，不要再試了。","看到別人做得好，就直接照抄。","東西要自己一個人用，不和別人分享。"];
 var MORAL_QS=[
  ["〈大象有多重？〉要告訴我們什麼道理？","動腦思考，用智慧解決問題。","曹沖動腦筋想辦法，用船和石頭量出大象的重量。"],
  ["〈國王的新衣裳〉要告訴我們什麼道理？","真誠實在，不騙自己和他人。","小朋友勇敢說出國王沒穿衣服的真相；大家假裝看見，就是在騙人。"],
@@ -1439,7 +1587,19 @@ var WRITE_MODELS=[
  {prompt:"照樣寫一寫：「我一看到媽媽，就跑過去抱她。」用「一……就……」寫一句話。",
   example:"我一聽到音樂，就開心地跳起舞來。",
   model:"例如：我一聽到音樂，就開心地跳起舞來。一發生前面的事，馬上就做後面的事。",
-  check:function(v){var a=v.indexOf("一");return a>-1&&v.indexOf("就",a+1)>-1&&v.length>=8;}}
+  check:function(v){var a=v.indexOf("一");return a>-1&&v.indexOf("就",a+1)>-1&&v.length>=8;}},
+ {prompt:"照樣寫一寫：「我一邊聽音樂，一邊寫功課。」用「一邊……一邊……」寫一句話。",
+  example:"我一邊吃飯，一邊聽故事。",
+  model:"例如：我一邊吃飯，一邊聽故事。同時做兩件事，可以用「一邊……一邊……」。",
+  check:function(v){return v.split("一邊").length>=3&&v.length>=9;}},
+ {prompt:"照樣寫一寫：「天氣越冷，我越想吃火鍋。」用「越……越……」寫一句話。",
+  example:"我越跑越快，很快就到終點了。",
+  model:"例如：我越跑越快，很快就到終點了。前面說變化，後面說跟著變化的結果。",
+  check:function(v){return v.split("越").length>=3&&v.length>=9;}},
+ {prompt:"照樣寫一寫：「我先寫功課，再去玩。」用「先……再……」寫一句話。",
+  example:"我先洗手，再吃飯。",
+  model:"例如：我先洗手，再吃飯。先做一件事，再做另一件事。",
+  check:function(v){return v.indexOf("先")>-1&&v.indexOf("再")>v.indexOf("先")&&v.length>=8;}}
 ];
 /* 十、閱讀測驗：袋鼠和籠子的故事（民權的題材，自己重寫） */
 var FINAL_READ={text:"有一天，動物園裡的袋鼠從籠子裡跑出來了。管理員們開會討論，大家都說：「一定是籠子不夠高！」於是他們把籠子從十公尺加高到二十公尺。結果第二天，袋鼠又跑出來了！管理員們又把籠子加高到三十公尺。可是第三天，袋鼠還是跑出來了。長頸鹿好奇地問袋鼠：「籠子都這麼高了，你是怎麼跑出來的？」袋鼠笑著說：「因為他們忘記把門關起來了！」",
@@ -1448,21 +1608,65 @@ var FINAL_READ={text:"有一天，動物園裡的袋鼠從籠子裡跑出來了�
   ["管理員把籠子加高到幾公尺，袋鼠還是跑出來了？",["十公尺","二十公尺","三十公尺","四十公尺"],"三十公尺","籠子加高到三十公尺，第三天袋鼠還是跑出來了。"],
   ["這個故事告訴我們什麼道理？",["籠子要蓋得越高越好","要先找到問題真正的原因，再想辦法解決","袋鼠最會跳高","長頸鹿最聰明"],"要先找到問題真正的原因，再想辦法解決","管理員一直加高籠子，卻沒發現真正的原因是門沒關；做事情要先找到問題的原因。"]
  ]};
+/* 八、接寫句子：4 個開頭，每次隨機選一個 */
+var CONTINUE_OPENINGS=[
+ {prompt:"接寫句子：「原本一片凌亂的房間，竟然……」把句子接著寫完。",
+  example:"竟然變得乾乾淨淨，連地板都亮晶晶的！",
+  explain:"只要寫出房間後來變成什麼樣子，句子通順就可以；交卷後家長可以和孩子一起看看寫得好不好。"},
+ {prompt:"接寫句子：「今天早上一起床，我看到窗外竟然……」把句子接著寫完。",
+  example:"竟然下雪了，屋頂和樹上都變白了！",
+  explain:"只要寫出窗外看到了什麼，句子通順就可以；交卷後家長可以和孩子一起看看寫得好不好。"},
+ {prompt:"接寫句子：「運動會開始了，小明跑得飛快，竟然……」把句子接著寫完。",
+  example:"竟然第一個跑到終點，大家都為他拍手！",
+  explain:"只要寫出小明後來怎麼樣了，句子通順就可以；交卷後家長可以和孩子一起看看寫得好不好。"},
+ {prompt:"接寫句子：「弟弟打開禮物盒一看，竟然……」把句子接著寫完。",
+  example:"竟然是一隻可愛的小貓咪，弟弟開心得跳了起來！",
+  explain:"只要寫出弟弟看到了什麼，句子通順就可以；交卷後家長可以和孩子一起看看寫得好不好。"}
+];
+/* 九、指定語詞造句：4 種連接詞，每次隨機選一種（雖然是原來的，其他三種是新的） */
+var FINAL_S9=[
+ SENTENCE_QS.although,
+ {prompt:"用「因為……，所以……」造一個句子。",example:"因為弟弟生病了，所以他不能去上學。",
+  model:"例如：因為弟弟生病了，所以他不能去上學。前面說原因，後面說結果。",
+  check:function(v){return v.indexOf("因為")>-1&&v.indexOf("所以")>v.indexOf("因為")&&v.length>=9;}},
+ {prompt:"用「如果……，就……」造一個句子。",example:"如果明天下雨，我們就在家裡玩。",
+  model:"例如：如果明天下雨，我們就在家裡玩。前面說一個假設，後面說會怎麼做。",
+  check:function(v){return v.indexOf("如果")>-1&&v.indexOf("就")>v.indexOf("如果")&&v.length>=9;}},
+ {prompt:"用「不但……，而且……」造一個句子。",example:"小熊不但聰明，而且很勇敢。",
+  model:"例如：小熊不但聰明，而且很勇敢。前面說一個優點，後面再加一個優點。",
+  check:function(v){return v.indexOf("不但")>-1&&v.indexOf("而且")>v.indexOf("不但")&&v.length>=9;}}
+];
+/* 十、閱讀測驗・第二篇：受傷的小貓咪 */
+var FINAL_READ2={text:"有一天，小明在公園裡看到一隻小貓咪。小貓咪的腳受傷了，走起路來一拐一拐的。小明把小貓咪抱回家，媽媽幫小貓咪包好腳，還給牠喝牛奶。過了幾天，小貓咪的腳好了，又可以跑來跑去了。小貓咪每天都跟著小明一起玩，成為小明最好的朋友。",
+ qs:[
+  ["小明在公園裡看到小貓咪的時候，小貓咪怎麼了？",["小貓咪在睡覺","小貓咪的腳受傷了","小貓咪在吃東西","小貓咪躲起來了"],"小貓咪的腳受傷了","小貓咪的腳受傷了，走起路來一拐一拐的。"],
+  ["媽媽怎麼幫助小貓咪？",["把小貓咪趕走","幫小貓咪包好腳，還給牠喝牛奶","把小貓咪關起來","叫小貓咪自己回家"],"幫小貓咪包好腳，還給牠喝牛奶","媽媽幫小貓咪包好腳，還給牠喝牛奶。"],
+  ["這個故事告訴我們什麼道理？",["看到受傷的小動物，要愛護牠、幫助牠","小動物受傷了不用管牠","小貓咪最喜歡喝牛奶","公園裡有很多小貓咪"],"看到受傷的小動物，要愛護牠、幫助牠","小明和媽媽幫助受傷的小貓咪；看到需要幫助的人或動物，要伸出援手。"]
+ ]};
+/* 十、閱讀測驗・第三篇：小兔子和小烏龜 */
+var FINAL_READ3={text:"森林裡要舉行跑步比賽，小兔子和小烏龜都報名參加了。小兔子跑得很快，一下子就跑到前面去了。牠想：「小烏龜爬得這麼慢，我先睡一下再跑也來得及。」於是小兔子躺在大樹下睡著了。小烏龜一步一步慢慢爬，雖然很慢，可是牠一直沒有停下來。等到小兔子醒來的時候，小烏龜已經先到終點了！",
+ qs:[
+  ["小兔子跑到前面去以後，做了什麼事？",["繼續跑","躺在大樹下睡著了","回家吃東西","幫小烏龜加油"],"躺在大樹下睡著了","小兔子覺得小烏龜爬得很慢，就躺在大樹下睡著了。"],
+  ["小烏龜為什麼會先到終點？",["小烏龜跑得很快","小烏龜一直慢慢爬，沒有停下來","小兔子幫小烏龜","小烏龜坐車去終點"],"小烏龜一直慢慢爬，沒有停下來","小烏龜雖然爬得很慢，可是一直沒有停下來，最後先到終點。"],
+  ["這個故事告訴我們什麼道理？",["跑得快的人一定會贏","做事情要堅持到底，不能半途偷懶","睡覺最重要","比賽不用認真"],"做事情要堅持到底，不能半途偷懶","小兔子半途睡覺，小烏龜堅持到底；做事情要堅持到底，不能半途偷懶。"]
+ ]};
+var FINAL_READS=[FINAL_READ,FINAL_READ2,FINAL_READ3];
 
 /* ================= 民權期末總複習・國語 builder（76 題，100 分） ================= */
 /* 圈出正確的字用 select（和標點小關卡同一作法）：.opt 是整行 block，放不進句子裡 */
 function buildChiFinalMQ(){
   var K="chiF";
   var sections=[];
-  /* 一、寫出國字或注音 40 格：t:"c" 看注音寫國字（手寫共用板），t:"z" 看國字選注音 */
+  /* 一、寫出國字或注音 40 格：三篇短文隨機選一篇；t:"c" 看注音寫國字（手寫共用板），t:"z" 看國字選注音 */
   var allZy=[];
   LESSONS.forEach(function(L){L.chars.forEach(function(c){if(allZy.indexOf(c[1])<0)allZy.push(c[1]);});});
   function zyOpts(correct){
     var pool=allZy.filter(function(z){return z!==correct;});
     return shuffled([correct].concat(pickN(pool,3)));
   }
+  var segs=pickN([CLOZE_SEGS,CLOZE_SEGS2,CLOZE_SEGS3],1)[0];
   var items1=[],html1='<div class="passage no-indent">',n1=0;
-  CLOZE_SEGS.forEach(function(seg){
+  segs.forEach(function(seg){
     if(typeof seg==="string"){html1+=fmt(seg);return;}
     var idx=n1++;
     if(seg.t==="c"){
@@ -1483,7 +1687,7 @@ function buildChiFinalMQ(){
   });
   html1+="</div>"+miniPadHtml(K,"__focus__","✏️ 不會打字？先點一下上面要填的格子，再在下面寫這個字，點候選字就填進去了。");
   sections.push({title:"✏️ 一、寫出國字或注音",short:"✏️ 國字注音",pts:40,
-    note:"每格 1 分，共 40 分。看注音寫國字，看國字選注音。先點一下要填的格子，再用下面共用的手寫板寫字，點候選字就填進去了。",
+    note:"每格 1 分，共 40 分。看注音寫國字，看國字選注音。短文每次隨機更換。先點一下要填的格子，再用下面共用的手寫板寫字，點候選字就填進去了。",
     html:html1,items:items1});
   /* 二、找錯字 3 題：每題 2 格，兩個都對才得分（check 同時讀兩個格子） */
   var fw3=pickN(FIND_WRONG,3),items2=[],html2="";
@@ -1504,9 +1708,12 @@ function buildChiFinalMQ(){
   sections.push({title:"🔍 二、找錯字",short:"🔍 找錯字",pts:6,
     note:"每題 2 分，共 6 分。每句話裡有一個寫錯的字，先寫出是哪個字寫錯了，再寫出正確的字；兩個都寫對才得分。",
     html:html2,items:items2});
-  /* 三、圈出正確的字 7 格：分布 1＋1＋2＋3（四句） */
+  /* 三、圈出正確的字 7 格：分布 1＋1＋2＋3（四句），按空格數分池隨機抽 */
   var items3=[],html3="",n3=0;
-  CIRCLE.forEach(function(c,si){
+  var circSel=pickN(CIRCLE.filter(function(c){return c.blanks.length===1;}),2)
+    .concat(pickN(CIRCLE.filter(function(c){return c.blanks.length===2;}),1))
+    .concat(pickN(CIRCLE.filter(function(c){return c.blanks.length===3;}),1));
+  circSel.forEach(function(c,si){
     var line='<p style="font-size:21px;line-height:2.1;font-weight:700;margin:6px 0">（'+(si+1)+'）';
     c.parts.forEach(function(part,pi){
       line+=fmt(part);
@@ -1528,7 +1735,8 @@ function buildChiFinalMQ(){
   /* 四、先寫部首，再造語詞：部首用 select（糸／冫／氵不好打字），語詞用白名單批改 */
   var rad2=pickN(RADICALS,2),items4=[],html4="";
   rad2.forEach(function(r,i){
-    var pool=RADICALS.filter(function(x){return x.rad!==r.rad;}).map(function(x){return x.rad;});
+    var pool=[];
+    RADICALS.forEach(function(x){if(x.rad!==r.rad&&pool.indexOf(x.rad)<0)pool.push(x.rad);});
     var ropts=[""].concat(shuffled([r.rad].concat(pickN(pool,3))));
     items4.push({id:"c4-"+i,type:"punct",pts:1,answer:r.rad,answerText:"部首是「"+r.rad+"」部",
       label:"先寫部首第 "+(i+1)+" 格（「"+r.ch+"」）",explain:"「"+r.ch+"」的部首是「"+r.rad+"」部。"});
@@ -1545,13 +1753,16 @@ function buildChiFinalMQ(){
   sections.push({title:"🧩 四、先寫部首，再造語詞",short:"🧩 部首造詞",pts:4,
     note:"每格 1 分，共 4 分。先選出正確的部首，再用這個字造一個語詞。",
     html:html4,items:items4});
-  /* 五、選出正確的答案 11 題：課文 6 主旨＋小熊細節＋句子用法＋刪節號＋語詞使用＋信封 */
-  var qs5raw=[MAIN_QS[0],MAIN_QS[1],EXTRA_BEAR,MAIN_QS[2],MAIN_QS[3],MAIN_QS[4],MAIN_QS[5],USAGE_Q,ELLIPSIS_Q,WORDUSE_Q,ENVELOPE_Q];
+  /* 五、選出正確的答案 11 題：課文 6 主旨（每課原題／變體二選一）＋小熊細節＋句子用法＋刪節號＋語詞使用＋信封（兩組二選一） */
+  var mainQs=[];
+  for(var mi=0;mi<6;mi++){mainQs.push(pickN([MAIN_QS[mi],MAIN_QS_ALT[mi]],1)[0]);}
+  var env=pickN(ENVELOPES,1)[0];
+  var qs5raw=[mainQs[0],mainQs[1],pickN([EXTRA_BEAR,EXTRA_BEAR2],1)[0],mainQs[2],mainQs[3],mainQs[4],mainQs[5],pickN([USAGE_Q,USAGE_Q2],1)[0],ELLIPSIS_Q,pickN([WORDUSE_Q,WORDUSE_Q2],1)[0],env.q];
   var items5=[],html5="";
   qs5raw.forEach(function(q,i){
     var extra="";
     if(q===ELLIPSIS_Q) extra='<p class="teach-note">📖 小提醒：刪節號「……」是六個點，表示話還沒說完，或是把中間的話省略了。</p>';
-    if(q===ENVELOPE_Q) extra='<p class="teach-note">📖 小提醒：寫直式信封時，收信人的地址和名字寫在中間，寄件人寫在左下角；收信人的郵遞區號寫在右上角，寄件人的郵遞區號寫在左下角。</p>'+ENVELOPE_HTML;
+    if(q===env.q) extra='<p class="teach-note">📖 小提醒：寫直式信封時，收信人的地址和名字寫在中間，寄件人寫在左下角；收信人的郵遞區號寫在右上角，寄件人的郵遞區號寫在左下角。</p>'+env.html;
     items5.push({id:"c5-"+i,type:"mc",pts:2,options:q[1],answer:q[2],answerText:q[2],
       label:"選出正確的答案第 "+(i+1)+" 題",explain:q[3]});
     html5+=extra+qWrap(K,items5[i],i+1,'<div class="qtext">'+fmt(q[0])+"</div>"+mcHtml(K,items5[i])+writeBtn());
@@ -1559,9 +1770,9 @@ function buildChiFinalMQ(){
   sections.push({title:"🎯 五、選出正確的答案",short:"🎯 選答案",pts:22,
     note:"每題 2 分，共 22 分。前面考每一課在說什麼，後面考句子、刪節號、語詞和信封。",
     html:html5,items:items5});
-  /* 六、課文道理 3 題：三課配三個道理（民權配法） */
+  /* 六、課文道理 3 題：三課配三個道理（民權配法），選項再加一個隨機干擾道理 */
   var items6=MORAL_QS.map(function(q,i){
-    return {id:"c6-"+i,type:"mc",pts:1,options:MORALS,answer:q[1],answerText:q[1],
+    return {id:"c6-"+i,type:"mc",pts:1,options:MORALS.concat([pickN(MORAL_DISTRACTORS,1)[0]]),answer:q[1],answerText:q[1],
       label:"課文道理第 "+(i+1)+" 題",explain:q[2]};
   });
   var html6=MORAL_QS.map(function(q,i){
@@ -1570,12 +1781,13 @@ function buildChiFinalMQ(){
   sections.push({title:"💡 六、課文道理",short:"💡 課文道理",pts:3,
     note:"每題 1 分，共 3 分。每一課要告訴我們什麼道理？",
     html:html6,items:items6});
-  /* 七、照樣寫一寫 3 題：(a) 重疊動詞 (b) 把……放進……裡 (c) 一……就…… */
-  var items7=WRITE_MODELS.map(function(m,i){
+  /* 七、照樣寫一寫 3 題：6 種句型隨機選 3 種（(a) 重疊動詞 (b) 把……放進……裡 (c) 一……就…… (d) 一邊……一邊…… (e) 越……越…… (f) 先……再……） */
+  var models7=pickN(WRITE_MODELS,3);
+  var items7=models7.map(function(m,i){
     return {id:"c7-"+i,type:"sentence",pts:2,check:m.check,override:null,
       answerText:m.example,label:"照樣寫一寫第 "+(i+1)+" 題",explain:m.model};
   });
-  var html7=WRITE_MODELS.map(function(m,i){
+  var html7=models7.map(function(m,i){
     return qWrap(K,items7[i],i+1,
       '<div class="qtext">'+fmt(m.prompt)+'</div>'
       +'<input class="sentence-input" id="'+K+'-c7-'+i+'" autocomplete="off" placeholder="在這裡打字寫句子，或先用手寫板寫好再打進來" aria-label="照樣寫一寫第 '+(i+1)+' 題">'
@@ -1584,20 +1796,21 @@ function buildChiFinalMQ(){
   sections.push({title:"✍️ 七、照樣寫一寫",short:"✍️ 照樣寫",pts:6,
     note:"每題 2 分，共 6 分。照著例句的樣子寫一句話；交卷後家長可以確認給分。",
     html:html7,items:items7});
-  /* 八、接寫句子 1 題：寬鬆批改（≥5 字），家長和孩子一起看 */
+  /* 八、接寫句子 1 題：4 個開頭隨機選一個，寬鬆批改（≥5 字），家長和孩子一起看 */
+  var op8=pickN(CONTINUE_OPENINGS,1)[0];
   var it8={id:"c8-0",type:"sentence",pts:2,override:null,
     check:function(v){return v.length>=5;},
-    answerText:"例如：竟然變得乾乾淨淨，連地板都亮晶晶的！",
-    label:"接寫句子",explain:"只要寫出房間後來變成什麼樣子，句子通順就可以；交卷後家長可以和孩子一起看看寫得好不好。"};
+    answerText:"例如："+op8.example,
+    label:"接寫句子",explain:op8.explain};
   var html8=qWrap(K,it8,1,
-    '<div class="qtext">接寫句子：「原本一片凌亂的房間，竟然……」把句子接著寫完。</div>'
+    '<div class="qtext">'+fmt(op8.prompt)+'</div>'
     +'<input class="sentence-input" id="'+K+'-c8-0" autocomplete="off" placeholder="在這裡打字接寫句子" aria-label="接寫句子">'
     +writeBtn("🖐️ 手寫板（先寫句子，再打字填進來）"));
   sections.push({title:"✍️ 八、接寫句子",short:"✍️ 接寫句子",pts:2,
     note:"2 分。把句子接著寫完，寫出房間後來變成什麼樣子；交卷後家長可以和孩子一起看看。",
     html:html8,items:[it8]});
-  /* 九、指定語詞造句 1 題：沿用 SENTENCE_QS.although（雖然＋但是，≥9 字） */
-  var s9=SENTENCE_QS.although;
+  /* 九、指定語詞造句 1 題：4 種連接詞隨機選一種（雖然＋但是／因為＋所以／如果＋就／不但＋而且） */
+  var s9=pickN(FINAL_S9,1)[0];
   var it9={id:"c9-0",type:"sentence",pts:4,check:s9.check,override:null,
     answerText:s9.example,label:"指定語詞造句",explain:s9.model};
   var html9=qWrap(K,it9,1,
@@ -1605,15 +1818,16 @@ function buildChiFinalMQ(){
     +'<input class="sentence-input" id="'+K+'-c9-0" autocomplete="off" placeholder="在這裡打字造句，或先用手寫板寫好再打進來" aria-label="指定語詞造句">'
     +writeBtn("🖐️ 手寫板（先寫句子，再打字填進來）"));
   sections.push({title:"✍️ 九、指定語詞造句",short:"✍️ 指定造句",pts:4,
-    note:"4 分。用「雖然……，但是……」寫一句話；交卷後家長可以確認給分。",
+    note:"4 分。用指定的語詞寫一句話；交卷後家長可以確認給分。",
     html:html9,items:[it9]});
-  /* 十、閱讀測驗 3 題：袋鼠和籠子的故事 */
-  var items10=FINAL_READ.qs.map(function(q,i){
+  /* 十、閱讀測驗 3 題：3 篇短故事隨機選一篇（袋鼠／受傷的小貓咪／小兔子和小烏龜） */
+  var fr=pickN(FINAL_READS,1)[0];
+  var items10=fr.qs.map(function(q,i){
     return {id:"c10-"+i,type:"mc",pts:2,options:q[1],answer:q[2],answerText:q[2],
       label:"閱讀測驗第 "+(i+1)+" 題",explain:q[3]};
   });
-  var html10='<div class="passage">'+fmt(FINAL_READ.text)+"</div>"
-    +FINAL_READ.qs.map(function(q,i){
+  var html10='<div class="passage">'+fmt(fr.text)+"</div>"
+    +fr.qs.map(function(q,i){
       return qWrap(K,items10[i],i+1,'<div class="qtext">'+fmt(q[0])+"</div>"+mcHtml(K,items10[i])+writeBtn());
     }).join("");
   sections.push({title:"📖 十、閱讀測驗",short:"📖 閱讀測驗",pts:6,
@@ -1816,11 +2030,18 @@ var HARD_A=[7,8,9,7,8,9,6,3,4,5,2];
 function hardA(){return HARD_A[rnd(0,HARD_A.length-1)];}
 
 /* ================= 民權期末總複習・數學（114學年度第1學期期末評量題型，100分） ================= */
-/* 一-4 周界四選一：愛心／十字形／彎箭頭是封閉圖形，開口折線沒有周界 */
+/* 一-4 周界四選一：愛心／十字形／彎箭頭／圓形／正方形／三角形／星形是封閉圖形，開口折線／缺一邊的正方形／開口弧線沒有周界 */
+var SHAPE_NAMES={heart:"愛心",plus:"十字形",arrow:"彎箭頭",circle:"圓形",square:"正方形",triangle:"三角形",star:"星形",open:"開口折線",opensq:"缺一邊的正方形",opencurve:"開口弧線"};
 function shapeSVG(kind){
   if(kind==="heart") return '<svg width="110" height="110" viewBox="0 0 100 100" role="img" aria-label="愛心圖形"><path d="M50 84 C18 62 10 38 26 25 C37 16 48 25 50 35 C52 25 63 16 74 25 C90 38 82 62 50 84 Z" fill="#ff8fb3" stroke="#d6336c" stroke-width="3"/></svg>';
   if(kind==="plus") return '<svg width="110" height="110" viewBox="0 0 100 100" role="img" aria-label="十字形"><path d="M38 8 H62 V38 H92 V62 H62 V92 H38 V62 H8 V38 H38 Z" fill="#8ecae6" stroke="#3d2c4f" stroke-width="3"/></svg>';
   if(kind==="arrow") return '<svg width="110" height="110" viewBox="0 0 100 100" role="img" aria-label="彎箭頭"><path d="M12 12 H58 V26 L88 44 L58 62 V48 H28 V88 H12 Z" fill="#ffd166" stroke="#3d2c4f" stroke-width="3"/></svg>';
+  if(kind==="circle") return '<svg width="110" height="110" viewBox="0 0 100 100" role="img" aria-label="圓形"><circle cx="50" cy="50" r="38" fill="#c8f7c5" stroke="#2f6f2f" stroke-width="3"/></svg>';
+  if(kind==="square") return '<svg width="110" height="110" viewBox="0 0 100 100" role="img" aria-label="正方形"><rect x="14" y="14" width="72" height="72" fill="#e8f3fc" stroke="#3d2c4f" stroke-width="3"/></svg>';
+  if(kind==="triangle") return '<svg width="110" height="110" viewBox="0 0 100 100" role="img" aria-label="三角形"><polygon points="50,14 86,84 14,84" fill="#fff3cf" stroke="#3d2c4f" stroke-width="3"/></svg>';
+  if(kind==="star") return '<svg width="110" height="110" viewBox="0 0 100 100" role="img" aria-label="星形"><polygon points="50,12 58.8,37.9 86.1,38.3 64.3,54.6 72.3,80.7 50,65 27.7,80.7 35.7,54.6 13.9,38.3 41.2,37.9" fill="#ffe066" stroke="#3d2c4f" stroke-width="3" stroke-linejoin="round"/></svg>';
+  if(kind==="opensq") return '<svg width="110" height="110" viewBox="0 0 100 100" role="img" aria-label="缺一邊的正方形"><polyline points="20,80 20,20 80,20 80,80" fill="none" stroke="#3d2c4f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if(kind==="opencurve") return '<svg width="110" height="110" viewBox="0 0 100 100" role="img" aria-label="開口弧線"><path d="M20 70 A35 35 0 1 1 80 70" fill="none" stroke="#3d2c4f" stroke-width="7" stroke-linecap="round"/></svg>';
   return '<svg width="110" height="110" viewBox="0 0 100 100" role="img" aria-label="開口的折線"><polyline points="22,22 62,50 22,78" fill="none" stroke="#3d2c4f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 /* 三-5 平面圖形部位：梯形，① 頂點（左上頂點）、② 角（左下角的角）、③ 邊（底邊） */
@@ -1832,6 +2053,19 @@ function trapezoidSVG(){
   +'<path d="M95 130 A25 25 0 0 0 79 107" fill="none" stroke="#2f6fb2" stroke-width="3"/>'
   +'<line x1="82" y1="122" x2="58" y2="146" stroke="#2f6fb2" stroke-width="3"/>'
   +'<text x="44" y="162" font-size="22" font-weight="900" fill="#2f6fb2">②</text>'
+  +'<line x1="150" y1="130" x2="150" y2="156" stroke="#12805c" stroke-width="3"/>'
+  +'<text x="142" y="172" font-size="22" font-weight="900" fill="#12805c">③</text>'
+  +'</svg>';
+}
+/* 三-5 平面圖形部位（變體）：三角形，① 頂點（上方頂點）、② 角（左下角的角）、③ 邊（底邊） */
+function trianglePartsSVG(){
+  return '<svg width="300" height="175" viewBox="0 0 300 175" role="img" aria-label="三角形">'
+  +'<polygon points="60,130 240,130 150,40" fill="#e8f3fc" stroke="#3d2c4f" stroke-width="3"/>'
+  +'<line x1="150" y1="40" x2="122" y2="14" stroke="#d6336c" stroke-width="3"/><circle cx="150" cy="40" r="5" fill="#d6336c"/>'
+  +'<text x="100" y="18" font-size="22" font-weight="900" fill="#d6336c">①</text>'
+  +'<path d="M85 130 A25 25 0 0 0 78 112" fill="none" stroke="#2f6fb2" stroke-width="3"/>'
+  +'<line x1="70" y1="120" x2="46" y2="144" stroke="#2f6fb2" stroke-width="3"/>'
+  +'<text x="32" y="160" font-size="22" font-weight="900" fill="#2f6fb2">②</text>'
   +'<line x1="150" y1="130" x2="150" y2="156" stroke="#12805c" stroke-width="3"/>'
   +'<text x="142" y="172" font-size="22" font-weight="900" fill="#12805c">③</text>'
   +'</svg>';
@@ -1879,6 +2113,67 @@ function formulaCheck(expr,alt,prod){
   };
 }
 
+/* ================= 數學期末總複習題庫（v11 擴充） ================= */
+/* 一-1 乘法應用情境：[人物，東西，容器，單位，問句] */
+var M1A_SCEN=[
+ ["小丸子","餅乾","盒","塊","請每個小朋友吃一塊餅乾，她可以請幾個人吃餅乾？"],
+ ["小玉","糖果","包","顆","請每個小朋友吃一顆糖果，她可以請幾個人吃糖果？"],
+ ["小華","橘子","箱","顆","請每個小朋友吃一顆橘子，她可以請幾個人吃橘子？"],
+ ["花輪","鉛筆","盒","枝","每位同學分一枝鉛筆，他可以分給幾位同學？"],
+ ["小丸子","蘋果","籃","顆","請每個小朋友吃一顆蘋果，她可以請幾個人吃蘋果？"],
+ ["小玉","草莓蛋糕","盤","個","請每個小朋友吃一個草莓蛋糕，她可以請幾個人吃？"]
+];
+/* 一-2 時鐘敘述：正確敘述 10 句／錯誤敘述 8 句（附錯的原因） */
+var M1CLOCK_RIGHT=["分針就是長針","時針就是短針","分針走 6 大格就是走了 30 分鐘","分針走一圈是走了 60 分鐘","時針走一圈是走了 12 小時","分針走 3 大格就是走了 15 分鐘","時針走 1 大格就是走了 1 小時","分針走 12 大格就是走了 60 分鐘","短針走得比長針慢","長針走一圈，短針走 1 大格"];
+var M1CLOCK_WRONG=[
+ ["時針走一圈是走了 60 分鐘","時針走一圈是 12 小時，不是 60 分鐘；分針走一圈才是 60 分鐘。"],
+ ["分針走一圈是走了 12 小時","分針走一圈是 60 分鐘；時針走一圈才是 12 小時。"],
+ ["時針就是長針","時針是短針，分針才是長針。"],
+ ["分針就是短針","分針是長針，時針才是短針。"],
+ ["分針走 6 大格就是走了 60 分鐘","分針走 6 大格是 30 分鐘；走 12 大格才是 60 分鐘。"],
+ ["時針走 1 大格就是走了 60 分鐘","時針走 1 大格是 1 小時；分針走 12 大格才是 60 分鐘。"],
+ ["長針走得比短針慢","長針（分針）走得比短針（時針）快：長針走一圈，短針才走 1 大格。"],
+ ["短針走一圈是走了 60 分鐘","短針（時針）走一圈是 12 小時；長針（分針）走一圈才是 60 分鐘。"]
+];
+/* 三-1 串物：[東西，單位] */
+var M3_STRAND=[["魚丸","顆"],["貢丸","顆"],["葡萄","顆"],["湯圓","顆"],["香腸","根"],["玉米","根"]];
+/* 三-2 糖葫蘆式：[品名，東西，單位] */
+var M3_SWEET=[["糖葫蘆","小番茄","顆"],["糖葫蘆","草莓","顆"],["串燒","魚丸","顆"],["串串","葡萄","顆"]];
+/* 三-3 活動時間：[活動，上午開始時範圍，結束時範圍] */
+var M3_ACT=[["體育表演會",7,9,12,14],["園遊會",8,9,13,15],["運動會",8,9,12,13],["才藝表演",9,10,13,15]];
+/* 三-4 玩具價錢：[名稱，價錢] */
+var M3_TOYS=[["小熊",38],["小兔",27],["娃娃",33],["小貓",29],["小狗",42],["機器人",45],["小鴨",25],["積木",36],["風車",24],["氣球",15],["拼圖",31],["小汽車",48],["溜溜球",18]];
+/* 五-1 時鐘時段：[時段，開始時，結束時]（12 小時制） */
+var M5_SLOTS=[["上午",6,8],["上午",9,11],["中午",12,12],["下午",1,2],["下午",3,4],["下午",5,6],["晚上",7,8],["晚上",9,10]];
+/* 五-2/3 經過時間情境：[人物，活動一，活動二，活動二完成說法，他/她] */
+var M5_STORY=[
+ ["小華","看書","吃晚餐","吃完晚餐後","她"],
+ ["小明","寫功課","吃點心","吃完點心後","他"],
+ ["小美","玩積木","洗澡","洗完澡後","她"],
+ ["阿哲","畫畫","吃水果","吃完水果後","他"]
+];
+/* 六-1 兩步驟情境：[標題，活動，動詞，單位，人物一，人物二，人物三] */
+var M6_JUMP=[
+ ["跳繩比賽","跳繩","跳","下","花輪","小玉","小丸子"],
+ ["拍球比賽","拍球","拍","下","小明","小華","小美"],
+ ["踢毽子比賽","踢毽子","踢","下","阿哲","小玉","花輪"],
+ ["閱讀比賽","看故事書","看","頁","小丸子","小明","小華"]
+];
+/* 六-2 每組×組數情境：[題目（%a 每組數，%b 組數），單位，解說（%t 答案）] */
+var M6_GROUP=[
+ ["體表會舉辦趣味競賽，每組有 %a 個人，有 %b 組參加，請問共有幾個人參加趣味競賽？","人","每組 %a 人，%b 組就是 %a×%b＝%t 人。答：%t 人。"],
+ ["美勞課分組做勞作，每組有 %a 個人，有 %b 組，請問全班共有幾個人？","人","每組 %a 人，%b 組就是 %a×%b＝%t 人。答：%t 人。"],
+ ["學校花圃種花，每排種 %a 棵，種了 %b 排，請問一共種了幾棵花？","棵","每排 %a 棵，%b 排就是 %a×%b＝%t 棵。答：%t 棵。"],
+ ["同學排隊做早操，每排站 %a 個人，站了 %b 排，請問一共有幾個人？","人","每排 %a 人，%b 排就是 %a×%b＝%t 人。答：%t 人。"]
+];
+/* 六-3 倍數價錢：[貴的水果，便宜的水果] */
+var M6_FRUIT=[["草莓","番茄"],["蘋果","橘子"],["芒果","香蕉"],["葡萄","蓮霧"],["西瓜","鳳梨"],["哈密瓜","木瓜"]];
+/* 六-4 扇子舞表格變體：[七班顏色順序（金/紅），紅扇子班級序號，班級人數範圍，貼紙一，貼紙二] */
+var M6_FAN=[
+ {colors:["金","紅","金","紅","金","紅","金"],red:[1,3,5],lo:25,hi:30,sA:"皮卡丘",sB:"小丸子"},
+ {colors:["紅","金","紅","金","紅","金","紅"],red:[0,2,4,6],lo:26,hi:31,sA:"恐龍",sB:"小熊"}
+];
+
 function buildMathFinalMQ(){
   var K="mathF";
   var sections=[];
@@ -1903,37 +2198,49 @@ function buildMathFinalMQ(){
   /* 一、選擇題 4 題 ×2 分 */
   var items1=[],html1="";
   (function(){
+    var sc=pickN(M1A_SCEN,1)[0];
     var a=rnd(3,9),b=rnd(3,9),t=a*b;
     items1.push({id:"m1-0",type:"mc",pts:2,
-      options:uniqOpts(t+" 人",[(t+10)+" 人",(t+5)+" 人",(t*2)+" 人"]),answer:t+" 人",answerText:t+" 人",
-      label:"選擇題第 1 題",explain:"每盒 "+b+" 塊，"+a+" 盒就是 "+a+"×"+b+"＝"+t+" 塊，可以請 "+t+" 個人。"});
-    html1+=qWrap(K,items1[0],1,'<div class="qtext">小丸子有 '+a+' 盒餅乾，每個餅乾盒裡都有 '+b+' 塊餅乾，她想要請每個小朋友吃一塊餅乾，她可以請幾個人吃餅乾？</div>'+mcHtml(K,items1[0])+writeBtn());
+      options:uniqOpts(t,[(t+10),(t+5),(t*2)]).map(function(x){return x+" 人";}),answer:t+" 人",answerText:t+" 人",
+      label:"選擇題第 1 題",explain:"每"+sc[2]+"有 "+b+" "+sc[3]+"，"+a+" "+sc[2]+"就是 "+a+"×"+b+"＝"+t+" "+sc[3]+"，可以請 "+t+" 個人。"});
+    html1+=qWrap(K,items1[0],1,'<div class="qtext">'+sc[0]+"有 "+a+" "+sc[2]+sc[1]+"，每個"+sc[1]+sc[2]+"裡都有 "+b+" "+sc[3]+sc[1]+"，"+sc[4]+"</div>"+mcHtml(K,items1[0])+writeBtn());
   })();
   (function(){
+    var w=pickN(M1CLOCK_WRONG,1)[0];
+    var rights=pickN(M1CLOCK_RIGHT,3);
     items1.push({id:"m1-1",type:"mc",pts:2,
-      options:["分針就是長針","時針就是短針","時針走一圈是走了 60 分鐘","分針走 6 大格就是走了 30 分鐘"],
-      answer:"時針走一圈是走了 60 分鐘",answerText:"時針走一圈是走了 60 分鐘",
-      label:"選擇題第 2 題",explain:"時針走一圈是 12 小時，不是 60 分鐘；分針走一圈才是 60 分鐘。分針是長針，時針是短針，分針走 6 大格是 30 分鐘，都是對的。"});
+      options:[w[0]].concat(rights),
+      answer:w[0],answerText:w[0],
+      label:"選擇題第 2 題",explain:"「"+w[0]+"」是錯的："+w[1]});
     html1+=qWrap(K,items1[1],2,'<div class="qtext">關於時鐘和時間的敘述，下面哪一個是錯誤的？</div>'+mcHtml(K,items1[1])+writeBtn());
   })();
   (function(){
-    /* 民權原題 ③ 和 ④ 同時正確（4+4+4=12 且 12 是積）；這裡把 ④ 改成「12 是乘數」 */
-    var a=rnd(2,5),b=rnd(2,5),t=a*b,add=[],i;
+    /* 民權原題 ③ 和 ④ 同時正確（4+4+4=12 且 12 是積）；這裡 ④ 一律是錯的敘述，干擾選項從錯誤敘述池抽 3 個 */
+    var a=rnd(2,6),b=rnd(2,9),t=a*b,add=[],wadd=[],i;
     for(i=0;i<a;i++){add.push(b);}
-    var addStr=add.join("+");
+    for(i=0;i<b;i++){wadd.push(a);}
+    var addStr=add.join("+"),waddStr=wadd.join("+");
+    var pool=[a+"是乘數",b+"是被乘數",t+"是乘數",t+"是被乘數",a+"是積",b+"是積"];
+    if(a!==b)pool.push("可以寫成 "+waddStr+"＝"+t); /* b 個 a 相加是 b×a，不是 a×b；a=b 時和正確答案相同，排除 */
+    var uniq=[],ds=[];
+    pool.forEach(function(s){if(uniq.indexOf(s)<0)uniq.push(s);});
+    ds=pickN(uniq,3);
     items1.push({id:"m1-2",type:"mc",pts:2,
-      options:[a+"是乘數",b+"是被乘數","可以寫成 "+addStr+"＝"+t,t+"是乘數"],
+      options:["可以寫成 "+addStr+"＝"+t].concat(ds),
       answer:"可以寫成 "+addStr+"＝"+t,answerText:"可以寫成 "+addStr+"＝"+t,
       label:"選擇題第 3 題",explain:a+"×"+b+" 裡，"+a+"是被乘數，"+b+"是乘數，"+t+"是積；"+a+"×"+b+" 就是 "+a+" 個 "+b+" 相加，可以寫成 "+addStr+"＝"+t+"。"});
     html1+=qWrap(K,items1[2],3,'<div class="qtext">關於算式 '+a+'×'+b+'＝'+t+' 的敘述，下面哪一個是正確的？</div>'+mcHtml(K,items1[2])+writeBtn());
   })();
   (function(){
-    var shapes=shuffled([{k:"heart"},{k:"plus"},{k:"arrow"},{k:"open"}]);
+    var openKind=pickN(["open","opensq","opencurve"],1)[0];
+    var closedKinds=pickN(["heart","plus","arrow","circle","square","triangle","star"],3);
+    var shapes=shuffled(closedKinds.map(function(k){return {k:k};}).concat([{k:openKind}]));
     var openIdx=0,i;
-    for(i=0;i<shapes.length;i++){if(shapes[i].k==="open")openIdx=i;}
+    for(i=0;i<shapes.length;i++){if(shapes[i].k===openKind)openIdx=i;}
     var ansLab=["甲","乙","丙","丁"][openIdx];
+    var closedNames=closedKinds.map(function(k){return SHAPE_NAMES[k];});
     items1.push({id:"m1-3",type:"mc",pts:2,options:["甲","乙","丙","丁"],answer:ansLab,answerText:ansLab,
-      label:"選擇題第 4 題",explain:"周界是圖形邊邊圍起來的線。"+ansLab+" 的線沒有接起來、圍不成一圈，所以沒有周界；愛心、十字形和彎箭頭的線都有圍起來。"});
+      label:"選擇題第 4 題",explain:"周界是圖形邊邊圍起來的線。"+ansLab+"（"+SHAPE_NAMES[openKind]+"）的線沒有接起來、圍不成一圈，所以沒有周界；"+closedNames.join("、")+"的線都有圍起來。"});
     var pic='<div style="margin:8px 0 2px">'+shapes.map(function(s,si){
       return '<span style="display:inline-block;text-align:center;margin:0 8px 6px 0;vertical-align:top">'+shapeSVG(s.k)
         +'<br><b style="font-size:22px">'+["甲","乙","丙","丁"][si]+"</b></span>";
@@ -1947,16 +2254,20 @@ function buildMathFinalMQ(){
   /* 二、回答乘法問題 22 格 ×1 分 */
   var items2=[],html2="";
   (function(){
-    /* (1) 乘法表：欄 4 個、列 6／7／8／9，給定格沿用民權位置 (0,1)(0,3)(1,0)(2,1)(2,2)(3,3)，其餘 10 格填空 */
-    var cols=pickDistinct([3,4,5,6,7,7,8,8,9,9],4),rows=[6,7,8,9];
-    var GIVEN=[[0,1],[0,3],[1,0],[2,1],[2,2],[3,3]],nT=0;
+    /* (1) 乘法表：欄從 3–9 抽 4 個、列從 5–9 抽 4 個，給定格從 16 格隨機抽 6 格，其餘 10 格填空 */
+    var cols=pickDistinct([3,4,5,6,7,8,9],4),rows=pickDistinct([5,6,7,8,9],4);
+    var allCells=[],gi,gj;
+    for(gi=0;gi<4;gi++){for(gj=0;gj<4;gj++){allCells.push([gi,gj]);}}
+    var givenCells=pickN(allCells,6),nT=0;
+    var GIVEN={};
+    givenCells.forEach(function(g){GIVEN[g[0]+"-"+g[1]]=1;});
     var h='<div class="qtext">（1）完成下面乘法表（一共有十格）。</div>'
       +'<table style="border-collapse:collapse;margin:10px 0;font-size:24px;font-weight:900;text-align:center"><tr><th style="border:2px solid #3d2c4f;padding:6px 10px;background:#ffe3ec">×</th>'
       +cols.map(function(c){return '<th style="border:2px solid #3d2c4f;padding:6px 10px;background:#ffe3ec">'+c+"</th>";}).join("")+"</tr>";
     rows.forEach(function(r,ri){
       h+='<tr><th style="border:2px solid #3d2c4f;padding:6px 10px;background:#ffe3ec">'+r+"</th>";
       cols.forEach(function(c,ci){
-        var given=GIVEN.some(function(g){return g[0]===ri&&g[1]===ci;});
+        var given=!!GIVEN[ri+"-"+ci];
         if(given){h+='<td style="border:2px solid #3d2c4f;padding:6px 4px">'+(r*c)+"</td>";}
         else{
           nT++;
@@ -1970,13 +2281,20 @@ function buildMathFinalMQ(){
     html2+=h+"</table>";
   })();
   (function(){
-    /* (2) 多了：a×b 比 a×c 多了 d 個 a，就是多了 d×a */
+    /* (2) 多了：a×b 比 a×c 多了 d 個 a，就是多了 d×a；兩種問法 */
     var a=hardA(),b=rnd(5,9),c=rnd(2,b-1),d=b-c;
     var ex="「"+a+"×"+b+"」是 "+b+" 個 "+a+"，「"+a+"×"+c+"」是 "+c+" 個 "+a+"，多了 "+d+" 個 "+a+"，就是多了 "+(d*a)+"。";
-    html2+='<div class="qtext">（2）「'+a+'×'+b+'」比「'+a+'×'+c+'」是多了（ '
-      +inNum(items2,"m2a-0",d,1,"多了幾個",ex)
-      +' ）個（ '+inNum(items2,"m2a-1",a,1,"多了幾個幾",ex)
-      +' ），就是多了（ '+inNum(items2,"m2a-2",d*a,1,"就是多了多少",ex)+' ）。</div>';
+    if(rnd(0,1)===0){
+      html2+='<div class="qtext">（2）「'+a+'×'+b+'」比「'+a+'×'+c+'」是多了（ '
+        +inNum(items2,"m2a-0",d,1,"多了幾個",ex)
+        +' ）個（ '+inNum(items2,"m2a-1",a,1,"多了幾個幾",ex)
+        +' ），就是多了（ '+inNum(items2,"m2a-2",d*a,1,"就是多了多少",ex)+' ）。</div>';
+    }else{
+      html2+='<div class="qtext">（2）「'+a+'×'+b+'」比「'+a+'×'+c+'」多（ '
+        +inNum(items2,"m2a-0",d,1,"多了幾個",ex)
+        +' ）個（ '+inNum(items2,"m2a-1",a,1,"多了幾個幾",ex)
+        +' ），多出來的部分一共是（ '+inNum(items2,"m2a-2",d*a,1,"就是多了多少",ex)+' ）。</div>';
+    }
   })();
   (function(){
     /* (3) 少了：a×b 比 a×c 少了 d 個 a，就是少了 d×a */
@@ -1988,18 +2306,33 @@ function buildMathFinalMQ(){
       +' ），就是少了（ '+inNum(items2,"m2b-2",d*a,1,"就是少了多少",ex)+' ）。</div>';
   })();
   (function(){
-    /* (4) 倍數相加：a 的 b 倍＋a 的 c 倍，是 a 的 (b+c) 倍 */
-    var a=hardA(),b=rnd(2,5),c=rnd(2,5);
-    var ex=a+" 的 "+b+" 倍是 "+(a*b)+"，"+a+" 的 "+c+" 倍是 "+(a*c)+"，加起來是 "+(a*(b+c))+"，就是 "+a+" 的 "+(b+c)+" 倍。";
-    html2+='<div class="qtext">（4）'+a+' 的 '+b+' 倍加上 '+a+' 的 '+c+' 倍，是 '+a+' 的（ '
-      +inNum(items2,"m2c-0",b+c,1,"是幾倍",ex)
-      +' ）倍，也就是（ '+inNum(items2,"m2c-1",a*(b+c),1,"也就是多少",ex)+' ）。</div>';
+    /* (4) 倍數相加／相減：a 的 b 倍＋a 的 c 倍，是 a 的 (b+c) 倍；a 的 b 倍－a 的 c 倍，是 a 的 (b-c) 倍 */
+    var a=hardA(),b,c,ex;
+    if(rnd(0,1)===0){
+      b=rnd(2,5);c=rnd(2,5);
+      ex=a+" 的 "+b+" 倍是 "+(a*b)+"，"+a+" 的 "+c+" 倍是 "+(a*c)+"，加起來是 "+(a*(b+c))+"，就是 "+a+" 的 "+(b+c)+" 倍。";
+      html2+='<div class="qtext">（4）'+a+' 的 '+b+' 倍加上 '+a+' 的 '+c+' 倍，是 '+a+' 的（ '
+        +inNum(items2,"m2c-0",b+c,1,"是幾倍",ex)
+        +' ）倍，也就是（ '+inNum(items2,"m2c-1",a*(b+c),1,"也就是多少",ex)+' ）。</div>';
+    }else{
+      b=rnd(3,6);c=rnd(2,b-1);
+      ex=a+" 的 "+b+" 倍是 "+(a*b)+"，"+a+" 的 "+c+" 倍是 "+(a*c)+"，減掉之後是 "+(a*(b-c))+"，就是 "+a+" 的 "+(b-c)+" 倍。";
+      html2+='<div class="qtext">（4）'+a+' 的 '+b+' 倍減去 '+a+' 的 '+c+' 倍，是 '+a+' 的（ '
+        +inNum(items2,"m2c-0",b-c,1,"是幾倍",ex)
+        +' ）倍，也就是（ '+inNum(items2,"m2c-1",a*(b-c),1,"也就是多少",ex)+' ）。</div>';
+    }
   })();
   (function(){
-    /* (5) a×b 是 a 的 b 倍，有 b 個 a */
-    var a=hardA(),b=rnd(2,9);
-    var ex=a+"×"+b+" 就是 "+b+" 個 "+a+" 相加，是 "+a+" 的 "+b+" 倍，也就是 "+(a*b)+"。";
-    html2+='<div class="qtext">（5）'+a+'×'+b+' 是 '+a+' 的（ '
+    /* (5) a×b 是 a 的 b 倍，有 b 個 a；變體寫成 b×a，意思一樣 */
+    var a=hardA(),b=rnd(2,9),expr,ex;
+    if(rnd(0,1)===0){
+      expr=a+"×"+b;
+      ex=a+"×"+b+" 就是 "+b+" 個 "+a+" 相加，是 "+a+" 的 "+b+" 倍，也就是 "+(a*b)+"。";
+    }else{
+      expr=b+"×"+a;
+      ex=b+"×"+a+" 就是 "+b+" 個 "+a+" 相加，是 "+a+" 的 "+b+" 倍，也就是 "+(a*b)+"。";
+    }
+    html2+='<div class="qtext">（5）'+expr+' 是 '+a+' 的（ '
       +inNum(items2,"m2d-0",b,1,"是幾倍",ex)
       +' ）倍，是有（ '+inNum(items2,"m2d-1",b,1,"有幾個",ex)
       +' ）個（ '+inNum(items2,"m2d-2",a,1,"幾個幾",ex)
@@ -2011,40 +2344,43 @@ function buildMathFinalMQ(){
   /* 三、填填看 12 格 ×2 分 */
   var items3=[],html3="";
   (function(){
-    /* (1) 串：加法算式＋乘法算式 */
+    /* (1) 串：加法算式＋乘法算式，品項從題庫抽 */
+    var st=pickN(M3_STRAND,1)[0];
     var a=hardA(),b=rnd(3,6),add=[],i,prod=a*b;
     for(i=0;i<b;i++){add.push(a);}
     var addStr=add.join("+");
-    html3+='<div class="qtext">（1）1 串有 '+a+' 根，'+b+' 串共有幾根？<br>加法算式：'
-      +inFormula(items3,"m3a-0",formulaCheck(addStr,addStr,prod),2,"加法算式："+addStr+"＝"+prod,"加法算式","1 串 "+a+" 根，"+b+" 串就是 "+b+" 個 "+a+" 相加："+addStr+"＝"+prod+"。",addStr)
+    html3+='<div class="qtext">（1）1 串有 '+a+' '+st[1]+st[0]+'，'+b+' 串共有幾'+st[1]+'？<br>加法算式：'
+      +inFormula(items3,"m3a-0",formulaCheck(addStr,addStr,prod),2,"加法算式："+addStr+"＝"+prod,"加法算式","1 串 "+a+" "+st[1]+"，"+b+" 串就是 "+b+" 個 "+a+" 相加："+addStr+"＝"+prod+"。",addStr)
       +'<br>乘法算式：'
-      +inFormula(items3,"m3a-1",formulaCheck(a+"*"+b,b+"*"+a,prod),2,"乘法算式："+a+"×"+b+"＝"+prod,"乘法算式",a+"×"+b+"＝"+prod+"，"+b+" 串一共有 "+prod+" 根。",a+"×"+b)
+      +inFormula(items3,"m3a-1",formulaCheck(a+"*"+b,b+"*"+a,prod),2,"乘法算式："+a+"×"+b+"＝"+prod,"乘法算式",a+"×"+b+"＝"+prod+"，"+b+" 串一共有 "+prod+" "+st[1]+"。",a+"×"+b)
       +'</div>';
   })();
   (function(){
-    /* (2) 糖葫蘆：加法算式＋乘法算式 */
+    /* (2) 糖葫蘆式：加法算式＋乘法算式，品項從題庫抽 */
+    var sw=pickN(M3_SWEET,1)[0];
     var a=rnd(3,8),b=rnd(2,5),add=[],i,prod=a*b;
     for(i=0;i<b;i++){add.push(a);}
     var addStr=add.join("+");
-    html3+='<div class="qtext">（2）1 串糖葫蘆有 '+a+' 顆小番茄，'+b+' 串有幾顆？<br>加法算式：'
-      +inFormula(items3,"m3b-0",formulaCheck(addStr,addStr,prod),2,"加法算式："+addStr+"＝"+prod,"加法算式","1 串 "+a+" 顆，"+b+" 串就是 "+b+" 個 "+a+" 相加："+addStr+"＝"+prod+"。",addStr)
+    html3+='<div class="qtext">（2）1 串'+sw[0]+'有 '+a+' '+sw[2]+sw[1]+'，'+b+' 串有幾'+sw[2]+'？<br>加法算式：'
+      +inFormula(items3,"m3b-0",formulaCheck(addStr,addStr,prod),2,"加法算式："+addStr+"＝"+prod,"加法算式","1 串 "+a+" "+sw[2]+"，"+b+" 串就是 "+b+" 個 "+a+" 相加："+addStr+"＝"+prod+"。",addStr)
       +'<br>乘法算式：'
-      +inFormula(items3,"m3b-1",formulaCheck(a+"*"+b,b+"*"+a,prod),2,"乘法算式："+a+"×"+b+"＝"+prod,"乘法算式",a+"×"+b+"＝"+prod+"，"+b+" 串一共有 "+prod+" 顆。",a+"×"+b)
+      +inFormula(items3,"m3b-1",formulaCheck(a+"*"+b,b+"*"+a,prod),2,"乘法算式："+a+"×"+b+"＝"+prod,"乘法算式",a+"×"+b+"＝"+prod+"，"+b+" 串一共有 "+prod+" "+sw[2]+"。",a+"×"+b)
       +'</div>';
   })();
   (function(){
-    /* (3) 活動時間：分針走 h 圈，時針走 5h 大格，共 h 小時 */
-    var sh=rnd(7,9),eh=rnd(12,14),h=eh-sh;
+    /* (3) 活動時間：分針走 h 圈，時針走 5h 大格，共 h 小時；活動從題庫抽 */
+    var act=pickN(M3_ACT,1)[0];
+    var sh=rnd(act[1],act[2]),eh=rnd(act[3],act[4]),h=eh-sh;
     var endLab=eh===12?"中午 12 時":"下午 "+(eh-12)+" 時";
     var ex="從上午 "+sh+" 時到 "+endLab+"，共 "+h+" 小時；分針 1 小時走 1 圈，走了 "+h+" 圈；時針 1 小時走 5 大格，走了 "+(h*5)+" 大格。";
-    html3+='<div class="qtext">（3）民權國小體育表演會，從上午 '+sh+' 時開始，'+endLab+'結束，這段時間分針走了（ '
+    html3+='<div class="qtext">（3）民權國小'+act[0]+'，從上午 '+sh+' 時開始，'+endLab+'結束，這段時間分針走了（ '
       +inNum(items3,"m3c-0",h,2,"分針走了幾圈",ex)
       +' ）圈，時針走了（ '+inNum(items3,"m3c-1",h*5,2,"時針走了幾大格",ex)
       +' ）大格，也就是共花了（ '+inNum(items3,"m3c-2",h,2,"共花了幾小時",ex)+' ）小時。</div>';
   })();
   (function(){
-    /* (4) 玩具價錢表：3 種玩具，① 買 A 和 B，② 再加 C */
-    var toys=pickN([{n:"小熊",p:38},{n:"小兔",p:27},{n:"娃娃",p:33},{n:"小貓",p:29},{n:"小狗",p:42},{n:"機器人",p:45}],3);
+    /* (4) 玩具價錢表：3 種玩具，① 買 A 和 B，② 再加 C（13 種玩具抽 3 種） */
+    var toys=pickN(M3_TOYS.map(function(t){return {n:t[0],p:t[1]};}),3);
     var ex1="買一個"+toys[0].n+"（"+toys[0].p+" 元）和一個"+toys[1].n+"（"+toys[1].p+" 元），"+toys[0].p+"＋"+toys[1].p+"＝"+(toys[0].p+toys[1].p)+" 元。";
     var ex2="再加一個"+toys[2].n+"（"+toys[2].p+" 元），"+(toys[0].p+toys[1].p)+"＋"+toys[2].p+"＝"+(toys[0].p+toys[1].p+toys[2].p)+" 元。";
     html3+='<div class="qtext">（4）下表是玩具的價錢：</div>'
@@ -2072,7 +2408,7 @@ function buildMathFinalMQ(){
     });
     html3+='<p class="teach-note">📖 小提醒：頂點是兩條邊相交、尖尖的地方；角是兩條邊張開的地方；邊就是圖形周圍的線。</p>'
       +'<div class="qtext">（5）填填看，寫出平面圖形各部位的名稱。（請填代號）</div>'
-      +'<div style="margin:6px 0">'+trapezoidSVG()+'</div>'
+      +'<div style="margin:6px 0">'+(rnd(0,1)===0?trapezoidSVG():trianglePartsSVG())+'</div>'
       +'<div class="qtext">① 是（ '+sels[0]+' ）　② 是（ '+sels[1]+' ）　③ 是（ '+sels[2]+' ）</div>';
   })();
   sections.push({title:"📝 三、填填看",short:"📝 填填看",pts:24,
@@ -2081,36 +2417,53 @@ function buildMathFinalMQ(){
   /* 四、周長 2 題 ×4 分 */
   var items4=[],html4='<p class="teach-note">📖 小提醒：周長就是把圖形每條邊的長度加起來。正方形四條邊一樣長，周長＝邊長×4；長方形對邊一樣長，周長＝（長＋寬）×2。</p>';
   (function(){
-    var a=rnd(8,16),b=rnd(8,16),c=rnd(10,22);
-    if(a+b<=c)c=a+b-2;
-    var per=a+b+c;
-    var it={id:"m4-0",type:"num",pts:4,answer:per,answerText:String(per)+" 公分",
-      label:"周長第 1 題（三角形）",explain:"三角形周長就是三條邊加起來："+a+"＋"+b+"＋"+c+"＝"+per+" 公分。"};
-    items4.push(it);
-    html4+=qWrap(K,it,1,'<div class="qtext">（1）這個三角形的三條邊分別是 '+a+' 公分、'+b+' 公分、'+c+' 公分，周長是多少公分？</div>'
-      +'<div style="margin:6px 0">'+triangleSVG(a,b,c)+'</div>'
-      +'<div class="qtext">周長是 <input class="num-input" id="'+K+'-m4-0" inputmode="numeric" autocomplete="off" aria-label="三角形周長"> 公分</div>'
-      +writeBtn("🖐️ 手寫板（打草稿）"));
+    /* (1) 三角形：求周長，或已知周長和兩邊求第三邊；邊長要能圍成三角形 */
+    var a=rnd(6,18),b=rnd(6,18),c=rnd(8,20),guard=0;
+    while(!(a<b+c&&b<a+c&&c<a+b)&&guard++<50){c=rnd(8,20);}
+    var per=a+b+c,it;
+    if(rnd(0,1)===0){
+      it={id:"m4-0",type:"num",pts:4,answer:per,answerText:String(per)+" 公分",
+        label:"周長第 1 題（三角形周長）",explain:"三角形周長就是三條邊加起來："+a+"＋"+b+"＋"+c+"＝"+per+" 公分。"};
+      items4.push(it);
+      html4+=qWrap(K,it,1,'<div class="qtext">（1）這個三角形的三條邊分別是 '+a+' 公分、'+b+' 公分、'+c+' 公分，周長是多少公分？</div>'
+        +'<div style="margin:6px 0">'+triangleSVG(a,b,c)+'</div>'
+        +'<div class="qtext">周長是 <input class="num-input" id="'+K+'-m4-0" inputmode="numeric" autocomplete="off" aria-label="三角形周長"> 公分</div>'
+        +writeBtn("🖐️ 手寫板（打草稿）"));
+    }else{
+      it={id:"m4-0",type:"num",pts:4,answer:c,answerText:String(c)+" 公分",
+        label:"周長第 1 題（三角形第三邊）",explain:"周長就是三條邊加起來："+per+"－"+a+"－"+b+"＝"+c+" 公分，所以第三條邊是 "+c+" 公分。"};
+      items4.push(it);
+      html4+=qWrap(K,it,1,'<div class="qtext">（1）這個三角形的周長是 '+per+' 公分，其中兩條邊分別是 '+a+' 公分、'+b+' 公分，第三條邊是幾公分？</div>'
+        +'<div style="margin:6px 0">'+triangleSVG(a,b,"？")+'</div>'
+        +'<div class="qtext">第三條邊是 <input class="num-input" id="'+K+'-m4-0" inputmode="numeric" autocomplete="off" aria-label="三角形第三邊"> 公分</div>'
+        +writeBtn("🖐️ 手寫板（打草稿）"));
+    }
   })();
   (function(){
-    var it,per,q,pic;
-    if(rnd(0,1)===0){
-      var s=rnd(6,12);per=4*s;
+    var it,per,q,pic,mode=rnd(0,2);
+    if(mode===0){
+      var s=rnd(5,15);per=4*s;
       q="（2）這是一個邊長 "+s+" 公分的正方形，請問周長是多少公分？";
       pic=squareSVG(s);
       it={id:"m4-1",type:"num",pts:4,answer:per,answerText:String(per)+" 公分",
         label:"周長第 2 題（正方形）",explain:"正方形四條邊一樣長，周長＝邊長×4："+s+"×4＝"+per+" 公分。"};
-    }else{
-      var l=rnd(8,15),w=rnd(4,9);per=2*(l+w);
+    }else if(mode===1){
+      var l=rnd(8,18),w=rnd(3,12);per=2*(l+w);
       q="（2）這是一個長 "+l+" 公分、寬 "+w+" 公分的長方形，請問周長是多少公分？";
       pic=rectSVG(l,w);
       it={id:"m4-1",type:"num",pts:4,answer:per,answerText:String(per)+" 公分",
-        label:"周長第 2 題（長方形）",explain:"長方形對邊一樣長，周長＝（長＋寬）×2：（"+l+"＋"+w+"）×2＝"+per+" 公分。"};
+        label:"周長第 2 題（長方形周長）",explain:"長方形對邊一樣長，周長＝（長＋寬）×2：（"+l+"＋"+w+"）×2＝"+per+" 公分。"};
+    }else{
+      var l2=rnd(8,18),w2=rnd(3,12),per2=2*(l2+w2);
+      q="（2）這個長方形的周長是 "+per2+" 公分，長是 "+l2+" 公分，寬是幾公分？";
+      pic=rectSVG(l2,"？");
+      it={id:"m4-1",type:"num",pts:4,answer:w2,answerText:String(w2)+" 公分",
+        label:"周長第 2 題（長方形求寬）",explain:"周長＝（長＋寬）×2，所以長＋寬＝"+per2+"÷2＝"+(l2+w2)+"，寬＝"+(l2+w2)+"－"+l2+"＝"+w2+" 公分。"};
     }
     items4.push(it);
     html4+=qWrap(K,it,2,'<div class="qtext">'+q+'</div>'
       +'<div style="margin:6px 0">'+pic+'</div>'
-      +'<div class="qtext">周長是 <input class="num-input" id="'+K+'-m4-1" inputmode="numeric" autocomplete="off" aria-label="周長第 2 題"> 公分</div>'
+      +'<div class="qtext">'+(mode===2?"寬是":"周長是")+' <input class="num-input" id="'+K+'-m4-1" inputmode="numeric" autocomplete="off" aria-label="周長第 2 題"> 公分</div>'
       +writeBtn("🖐️ 手寫板（打草稿）"));
   })();
   sections.push({title:"📐 四、周長",short:"📐 周長",pts:8,
@@ -2119,8 +2472,9 @@ function buildMathFinalMQ(){
   /* 五、時間 14 格 ×1 分 */
   var items5=[],html5="";
   (function(){
-    /* (1) 5 個時鐘：上午、中午、下午、下午、晚上，各 2 格（時＋分） */
-    var slots=[{pre:"上午",lo:6,hi:8},{pre:"中午",lo:12,hi:12},{pre:"下午",lo:3,hi:4},{pre:"下午",lo:5,hi:6},{pre:"晚上",lo:7,hi:8}];
+    /* (1) 5 個時鐘：從 8 個時段抽 5 個，依時間先後排列，各 2 格（時＋分） */
+    var allSlots=M5_SLOTS.map(function(s,i){return {pre:s[0],lo:s[1],hi:s[2],idx:i};});
+    var slots=pickN(allSlots,5).sort(function(a,b){return a.idx-b.idx;});
     var times=slots.map(function(s){
       return {pre:s.pre,h:rnd(s.lo,s.hi),m:[0,5,10,15,20,25,30,35,40,45,50,55][rnd(0,11)]};
     });
@@ -2137,19 +2491,21 @@ function buildMathFinalMQ(){
     });
   })();
   (function(){
-    /* (2) 看書到吃晚餐經過幾時幾分；(3) 再過 2 小時，幾時幾分睡覺 */
-    var sh24=rnd(18,19),sm=[0,10,20,30,40,50][rnd(0,5)];
+    /* (2) 活動到活動二經過幾時幾分；(3) 再過 2 小時，幾時幾分睡覺；情境從題庫抽 */
+    var st=pickN(M5_STORY,1)[0];
+    function pre24(h){if(h<12)return "上午";if(h===12)return "中午";if(h<18)return "下午";return "晚上";}
+    var sh24=rnd(17,19),sm=[0,10,20,30,40,50][rnd(0,5)];
     var dh=(sh24===19)?1:rnd(1,2),dm=[0,10,20,30,40,50][rnd(0,5)]; /* 19 時開始只加 1 小時，睡覺時間才不會跨到半夜 */
     var eh24=sh24+dh,em=sm+dm;
     if(em>=60){em-=60;eh24+=1;}
-    var startStr="晚上 "+clockStr12(sh24-12,sm),endStr="晚上 "+clockStr12(eh24-12,em);
+    var startStr=pre24(sh24)+" "+clockStr12(sh24-12,sm),endStr="晚上 "+clockStr12(eh24-12,em);
     var sleepH=eh24+2-12,sleepM=em;
-    var ex2="從"+startStr+"看到"+endStr+"，經過 "+dh+" 時 "+dm+" 分。";
-    html5+='<div class="qtext">（6）小華 '+startStr+'開始看書，看到 '+endStr+'吃晚餐，中間經過（ '
+    var ex2="從"+startStr+st[1]+"到"+endStr+st[2]+"，經過 "+dh+" 時 "+dm+" 分。";
+    html5+='<div class="qtext">（6）'+st[0]+' '+startStr+'開始'+st[1]+'，到 '+endStr+st[2]+'，中間經過（ '
       +inNum(items5,"m5a-0",dh,1,"經過幾時",ex2)
       +' ）時（ '+inNum(items5,"m5a-1",dm,1,"經過幾分",ex2)+' ）分。</div>';
-    var ex3="吃完晚餐是"+endStr+"，再過 2 小時，就是晚上 "+sleepH+" 時 "+sleepM+" 分睡覺。";
-    html5+='<div class="qtext">（7）小華吃完晚餐後，又經過 2 個小時才上床睡覺，請問她（ '
+    var ex3=st[3]+"是"+endStr+"，再過 2 小時，就是晚上 "+sleepH+" 時 "+sleepM+" 分睡覺。";
+    html5+='<div class="qtext">（7）'+st[0]+st[3]+'，又經過 2 個小時才上床睡覺，請問'+st[4]+'（ '
       +inNum(items5,"m5b-0",sleepH,1,"幾時睡覺",ex3)
       +' ）時（ '+inNum(items5,"m5b-1",sleepM,1,"幾分睡覺",ex3)+' ）分睡覺。</div>';
   })();
@@ -2166,26 +2522,38 @@ function buildMathFinalMQ(){
       +writeBtn("🖐️ 手寫板（打草稿）"));
   }
   (function(){
+    var sc=pickN(M6_JUMP,1)[0];
     var a=rnd(30,60),b=rnd(5,20),c=rnd(2,10);
-    html6+=numQ(items6,"m6-0",4,"跳繩比賽，花輪跳了 "+a+" 下，小玉比花輪多跳了 "+b+" 下，小丸子比小玉少跳 "+c+" 下，請問小丸子跳了幾下？",
-      a+b-c,"下","算算看第 1 題","小玉跳了 "+a+"＋"+b+"＝"+(a+b)+" 下，小丸子比小玉少 "+c+" 下："+(a+b)+"－"+c+"＝"+(a+b-c)+" 下。答："+(a+b-c)+" 下。");
+    html6+=numQ(items6,"m6-0",4,sc[0]+"，"+sc[4]+sc[2]+"了 "+a+" "+sc[3]+"，"+sc[5]+"比"+sc[4]+"多"+sc[2]+"了 "+b+" "+sc[3]+"，"+sc[6]+"比"+sc[5]+"少"+sc[2]+"了 "+c+" "+sc[3]+"，請問"+sc[6]+sc[2]+"了幾"+sc[3]+"？",
+      a+b-c,sc[3],"算算看第 1 題",sc[5]+sc[2]+"了 "+a+"＋"+b+"＝"+(a+b)+" "+sc[3]+"，"+sc[6]+"比"+sc[5]+"少 "+c+" "+sc[3]+"："+(a+b)+"－"+c+"＝"+(a+b-c)+" "+sc[3]+"。答："+(a+b-c)+" "+sc[3]+"。");
   })();
   (function(){
+    var g=pickN(M6_GROUP,1)[0];
     var a=rnd(4,9),b=rnd(4,9);
-    html6+=numQ(items6,"m6-1",4,"體表會舉辦趣味競賽，每組有 "+a+" 個人，有 "+b+" 組參加，請問共有幾個人參加趣味競賽？",
-      a*b,"人","算算看第 2 題","每組 "+a+" 人，"+b+" 組就是 "+a+"×"+b+"＝"+(a*b)+" 人。答："+(a*b)+" 人。");
+    function rep(t){return t.split("%a").join(a).split("%b").join(b).split("%t").join(a*b);}
+    html6+=numQ(items6,"m6-1",4,rep(g[0]),
+      a*b,g[1],"算算看第 2 題",rep(g[2]));
   })();
   (function(){
-    var pair=pickN([["草莓","番茄"],["蘋果","橘子"],["芒果","香蕉"]],1)[0];
+    var pair=pickN(M6_FRUIT,1)[0];
     var a=rnd(2,9),b=rnd(2,9);
     html6+=numQ(items6,"m6-2",4,"一顆"+pair[0]+"的價錢剛好是一顆"+pair[1]+"的 "+b+" 倍，一顆"+pair[1]+"賣 "+a+" 元，一顆"+pair[0]+"賣幾元？",
       a*b,"元","算算看第 3 題",pair[0]+"是"+pair[1]+"的 "+b+" 倍，"+pair[1]+"賣 "+a+" 元，"+pair[0]+"就是 "+a+"×"+b+"＝"+(a*b)+" 元。答："+(a*b)+" 元。");
   })();
   (function(){
-    /* 扇子舞表格題：七班人數 25–30，金扇子一三五七班，紅扇子二四六班 */
-    var counts=[0,1,2,3,4,5,6].map(function(){return rnd(25,30);});
-    var red=counts[1]+counts[3]+counts[5];
-    var bk=rnd(5,12),by=rnd(10,18),goldNow=counts[6]-bk+by;
+    /* 扇子舞表格題：七班人數、金扇子／紅扇子配置、貼紙品項都有兩種變體 */
+    var fv=pickN(M6_FAN,1)[0];
+    var CN7=["一","二","三","四","五","六","七"];
+    var goldIdx=[],ri;
+    for(ri=0;ri<7;ri++){if(fv.colors[ri]==="金")goldIdx.push(ri);}
+    var goldNames=goldIdx.map(function(i){return CN7[i];}).join("、");
+    var redNames=fv.red.map(function(i){return CN7[i];}).join("、");
+    var redWords=["","一","二","三","四"];
+    var counts=[0,1,2,3,4,5,6].map(function(){return rnd(fv.lo,fv.hi);});
+    var red=0;
+    fv.red.forEach(function(i){red+=counts[i];});
+    var bk=rnd(5,12),by=rnd(10,18),sevenNow=counts[6]-bk+by;
+    var sevenColor=fv.colors[6];
     var p1=rnd(30,60),p2=rnd(20,50);
     if(p1+p2>=100)p2=100-p1-rnd(5,15);
     var tab='<table style="border-collapse:collapse;margin:10px 0;font-size:20px;font-weight:900;text-align:center"><tr><th style="border:2px solid #3d2c4f;padding:6px 10px;background:#ffe3ec">班級</th>'
@@ -2193,13 +2561,13 @@ function buildMathFinalMQ(){
       +'<tr><td style="border:2px solid #3d2c4f;padding:6px 10px">人數</td>'
       +counts.map(function(n){return '<td style="border:2px solid #3d2c4f;padding:6px 8px">'+n+"</td>";}).join("")+"</tr>"
       +'<tr><td style="border:2px solid #3d2c4f;padding:6px 10px">扇子</td>'
-      +["金","紅","金","紅","金","紅","金"].map(function(f){return '<td style="border:2px solid #3d2c4f;padding:6px 8px">'+f+"</td>";}).join("")+"</tr></table>";
-    html6+='<div class="qtext">民權國小體表會到了，二年級表演扇子舞，二年一、三、五、七班用金色扇子，二年二、四、六班用紅色扇子。下面是各班的人數：</div>'+tab;
-    html6+=numQ(items6,"m6-3",4,"（1）使用紅色扇子的班級，每人一把紅扇子，三個班級共需要幾把紅扇子？",
-      red,"把","算算看第 4 題（1）","紅色扇子是二、四、六班："+counts[1]+"＋"+counts[3]+"＋"+counts[5]+"＝"+red+" 把。答："+red+" 把。");
-    html6+=numQ(items6,"m6-4",4,"（2）二年七班有 "+counts[6]+" 把金扇子，有 "+bk+" 把金扇子壞掉不能用了，老師又買了 "+by+" 把金扇子，請問二年七班現在可以使用的金扇子有幾把？",
-      goldNow,"把","算算看第 4 題（2）","七班本來有 "+counts[6]+" 把，壞掉 "+bk+" 把，剩下 "+(counts[6]-bk)+" 把，又買 "+by+" 把："+(counts[6]-bk)+"＋"+by+"＝"+goldNow+" 把。答："+goldNow+" 把。");
-    html6+=numQ(items6,"m6-5",4,"（3）校長準備一百元買貼紙，皮卡丘樣式的貼紙花了 "+p1+" 元，小丸子樣式的貼紙花了 "+p2+" 元，請問還剩下多少元？",
+      +fv.colors.map(function(f){return '<td style="border:2px solid #3d2c4f;padding:6px 8px">'+f+"</td>";}).join("")+"</tr></table>";
+    html6+='<div class="qtext">民權國小體表會到了，二年級表演扇子舞，二年'+goldNames+'班用金色扇子，二年'+redNames+'班用紅色扇子。下面是各班的人數：</div>'+tab;
+    html6+=numQ(items6,"m6-3",4,"（1）使用紅色扇子的班級，每人一把紅扇子，"+redWords[fv.red.length]+"個班級共需要幾把紅扇子？",
+      red,"把","算算看第 4 題（1）","紅色扇子是"+redNames+"班："+fv.red.map(function(i){return counts[i];}).join("＋")+"＝"+red+" 把。答："+red+" 把。");
+    html6+=numQ(items6,"m6-4",4,"（2）二年七班有 "+counts[6]+" 把"+sevenColor+"扇子，有 "+bk+" 把"+sevenColor+"扇子壞掉不能用了，老師又買了 "+by+" 把"+sevenColor+"扇子，請問二年七班現在可以使用的"+sevenColor+"扇子有幾把？",
+      sevenNow,"把","算算看第 4 題（2）","七班本來有 "+counts[6]+" 把，壞掉 "+bk+" 把，剩下 "+(counts[6]-bk)+" 把，又買 "+by+" 把："+(counts[6]-bk)+"＋"+by+"＝"+sevenNow+" 把。答："+sevenNow+" 把。");
+    html6+=numQ(items6,"m6-5",4,"（3）校長準備一百元買貼紙，"+fv.sA+"樣式的貼紙花了 "+p1+" 元，"+fv.sB+"樣式的貼紙花了 "+p2+" 元，請問還剩下多少元？",
       100-p1-p2,"元","算算看第 4 題（3）","兩樣貼紙一共 "+p1+"＋"+p2+"＝"+(p1+p2)+" 元，100－"+(p1+p2)+"＝"+(100-p1-p2)+" 元。答："+(100-p1-p2)+" 元。");
   })();
   sections.push({title:"🧮 六、算算看",short:"🧮 算算看",pts:24,

@@ -109,6 +109,16 @@ section>.sub{color:#8a6d9b;margin:0 0 14px;font-size:17px}
 .passage{background:#fff8d9;border:2px solid #ffe08a;border-radius:16px;
   padding:16px 18px;font-size:20px;line-height:1.85;margin-bottom:14px;text-indent:2em}
 .passage.no-indent{text-indent:0}
+.read-story{background:#fff8d9;border:2px solid #ffe08a;border-radius:16px;
+  padding:16px 18px;margin-bottom:14px}
+.read-story h3{font-size:26px;font-weight:900;color:#d6336c;text-align:center;margin:2px 0 4px}
+.read-story .read-date{text-align:center;font-size:16px;font-weight:700;color:#8a6d9b;margin-bottom:10px}
+.read-illu{text-align:center;margin:6px 0 10px}
+.read-illu svg{max-width:100%;height:auto}
+.read-story p{font-size:21px;line-height:1.9;text-indent:2em;margin:8px 0;color:#3d2c4f}
+.read-listen{display:block;width:100%;margin:12px 0 2px;padding:12px 10px;font-size:21px;font-weight:900;
+  color:#fff;background:#2f6fb2;border:none;border-radius:14px;cursor:pointer}
+.read-listen.stop{background:#e63946}
 .char-input{width:76px;height:64px;font-size:34px;font-weight:900;text-align:center;
   border:3px solid #9b7ede;border-radius:12px;background:#fff;color:#3d2c4f;
   vertical-align:middle;margin:0 6px}
@@ -302,6 +312,7 @@ footer b{color:#3d2c4f}
     <button class="big-btn btn-math" id="btnMathExam" aria-pressed="false">🔢 數學小挑戰<small>乘法・時鐘・容量重量・滿分 100 分・20 題</small></button>
     <button class="big-btn btn-chi" id="btnChiFinal" aria-pressed="false">📚 國語期末總複習<small>第 7–12 課總複習・滿分 100 分・照民權期末評量</small></button>
     <button class="big-btn btn-math" id="btnMathFinal" aria-pressed="false">🔢 數學期末總複習<small>第 7–10 單元＋周長・滿分 100 分・照民權期末評量</small></button>
+    <button class="big-btn btn-chi" id="btnReadStory" aria-pressed="false">📖 每天一篇小故事<small>照課文改寫・每天一篇・讀完答 30 題</small></button>
   </div>
   <button class="write-open-btn" id="btnWriteTop" type="button">✍️ 去手寫樂園寫字<small>不用跳出新視窗，直接在下面的格子寫</small></button>
 
@@ -360,6 +371,10 @@ footer b{color:#3d2c4f}
 
   <section id="examMathFWrap" class="hidden">
     <div class="sheet" id="paperMathF"></div>
+  </section>
+
+  <section id="examReadWrap" class="hidden">
+    <div class="sheet" id="paperRead"></div>
   </section>
 
   <section id="dailyWrap" class="hidden">
@@ -857,9 +872,9 @@ function writeBtn(title){
 /* ================= 練習引擎（寫完才批改、打分數） ================= */
 var exams={};
 /* 四種測驗的紙張、區塊和出題器：chi 國語小挑戰、math 數學小挑戰、chiF 國語期末總複習、mathF 數學期末總複習 */
-var EXAM_PAPERS={chi:"paperChi",math:"paperMath",chiF:"paperChiF",mathF:"paperMathF"};
-var EXAM_WRAPS={chi:"examChiWrap",math:"examMathWrap",chiF:"examChiFWrap",mathF:"examMathFWrap"};
-var EXAM_BUILDERS={chi:function(){return buildChiExam(false);},math:function(){return buildMathExam(false);},chiF:function(){return buildChiExam(true);},mathF:function(){return buildMathExam(true);}};
+var EXAM_PAPERS={chi:"paperChi",math:"paperMath",chiF:"paperChiF",mathF:"paperMathF",read:"paperRead"};
+var EXAM_WRAPS={chi:"examChiWrap",math:"examMathWrap",chiF:"examChiFWrap",mathF:"examMathFWrap",read:"examReadWrap"};
+var EXAM_BUILDERS={chi:function(){return buildChiExam(false);},math:function(){return buildMathExam(false);},chiF:function(){return buildChiExam(true);},mathF:function(){return buildMathExam(true);},read:function(){return buildDailyReading();}};
 function qWrap(kind,item,no,inner){
   return '<div class="q" id="q-'+kind+'-'+item.id+'"><span class="qno">'+no+'.</span>'
     +'<span class="mark" aria-hidden="true"></span>'+inner
@@ -882,6 +897,7 @@ function renderExam(kind,built){
   var h='<div class="sheet-head"><div class="sheet-title">'+(built.title||(kind==="chi"?"📖 國語小挑戰":"🔢 數學小挑戰"))+'</div>'
     +'<div class="sheet-range">'+fmt(built.range)+'　・　滿分 100 分 ⭐　・　全部寫完再按最下面的「交卷看分數」</div></div>'
     +'<div class="score-box" id="score-'+kind+'" role="status"></div>';
+  if(built.intro) h+=built.intro;
   built.sections.forEach(function(sec,si){
     h+='<div class="exam-sec"><h3>'+fmt(sec.title)+'<span class="pts">（共 '+sec.pts+' 分）</span></h3>';
     if(sec.note) h+='<p class="sec-note">'+fmt(sec.note)+'</p>';
@@ -889,11 +905,16 @@ function renderExam(kind,built){
   });
   h+='<div class="submit-zone"><div class="score-box" id="scoreb-'+kind+'" role="status" style="text-align:left;margin-bottom:16px"></div><div class="warn" id="warn-'+kind+'"></div>'
     +'<button type="button" class="submit-btn" id="submit-'+kind+'">🎉 交卷看分數</button>'
-    +'<button type="button" class="again-btn" id="again-'+kind+'">🔁 再玩一次（換一組題目）</button>'
+    +'<button type="button" class="again-btn" id="again-'+kind+'">'+(built.againLabel||"🔁 再玩一次（換一組題目）")+'</button>'
     +'<p class="progress-note" id="prog-'+kind+'"></p></div>';
   paper.innerHTML=h;
   bindMatch(kind,paper);
   bindMiniPads(kind);
+  var lb=document.getElementById("read-listen");
+  if(lb){
+    if(!("speechSynthesis" in window)){lb.style.display="none";}
+    else lb.addEventListener("click",function(){toggleReadAloud();});
+  }
   document.getElementById("submit-"+kind).addEventListener("click",function(){ submitExam(kind); });
   document.getElementById("again-"+kind).addEventListener("click",function(){
     renderExam(kind,EXAM_BUILDERS[kind]());
@@ -996,6 +1017,7 @@ function submitExam(kind){
 function paintGrades(kind){
   var ex=exams[kind];
   var paper=document.getElementById(EXAM_PAPERS[kind]);
+  var isRead=!!(ex.built&&ex.built.convert100);
   var secGot=ex.built.sections.map(function(){return 0;});
   var total=0, wrong=[];
   ex.items.forEach(function(it){
@@ -1009,7 +1031,7 @@ function paintGrades(kind){
       wrap.classList.toggle("graded-bad",!ok);
       wrap.querySelector(".mark").textContent=ok?"✓":"✕";
       var exEl=wrap.querySelector(".explain");
-      exEl.innerHTML=(ok?"✓ 答對了！（+"+it.pts+" 分）":"✕ 答錯了。正確答案：<span class='ans'>"+fmt(it.answerText)+"</span>。")
+      exEl.innerHTML=(ok?(isRead?"✓ 答對了！":"✓ 答對了！（+"+it.pts+" 分）"):"✕ 答錯了。正確答案：<span class='ans'>"+fmt(it.answerText)+"</span>。")
         +" "+fmt(it.explain)
         +(it.type==="sentence"
           ? '<span class="self-row"><button type="button" data-self="1" data-item="'+it.id+'" aria-pressed="'+(it.override===true)+'">👨‍👩‍👧 家長確認：寫得好，給分</button>'
@@ -1042,11 +1064,13 @@ function paintGrades(kind){
     });
   });
   var box=document.getElementById("score-"+kind);
-  var h='<div class="total">🌟 總分 '+total+' <small>/ 100 分</small></div>'
-    +'<div style="font-weight:800;font-size:18px">'+(total>=90?"太厲害了，幾乎全對！⭐⭐⭐":total>=80?"做得很好，把錯的看一次就更棒了！":total>=60?"不錯喔，錯題訂正完再玩一次試試看。":"沒關係，先看下面錯題的正確答案，訂正後再玩一次。")+"</div>"
+  var dispTotal=isRead?Math.round(total/ex.items.length*100):total;
+  var h='<div class="total">🌟 總分 '+dispTotal+' <small>/ 100 分</small></div>'
+    +(isRead?'<div style="font-weight:800;font-size:20px">答對 '+total+' / '+ex.items.length+' 題</div>':"")
+    +'<div style="font-weight:800;font-size:18px">'+(dispTotal>=90?"太厲害了，幾乎全對！⭐⭐⭐":dispTotal>=80?"做得很好，把錯的看一次就更棒了！":dispTotal>=60?"不錯喔，錯題訂正完再玩一次試試看。":"沒關係，先看下面錯題的正確答案，訂正後再玩一次。")+"</div>"
     +'<div class="score-grid">';
   ex.built.sections.forEach(function(sec,si){
-    h+="<div>"+fmt(sec.short)+"：<b>"+secGot[si]+"</b> / "+sec.pts+" 分</div>";
+    h+="<div>"+fmt(sec.short)+"：<b>"+secGot[si]+"</b> / "+sec.pts+(isRead?" 題":" 分")+"</div>";
   });
   h+="</div>";
   if(wrong.length){
@@ -1063,7 +1087,7 @@ function paintGrades(kind){
   var boxB=document.getElementById("scoreb-"+kind);
   if(boxB){boxB.innerHTML=h;boxB.classList.add("show");}
   var prog=document.getElementById("prog-"+kind);
-  if(prog) prog.textContent="已經交卷批改完了。綠色 ✓ 是答對，紅色 ✕ 是答錯，訂正完可以按「再玩一次」換一組題目。";
+  if(prog) prog.textContent=isRead?"已經交卷批改完了。綠色 ✓ 是答對，紅色 ✕ 是答錯，訂正完可以按「再玩一次」重新作答，題目順序會換一換。":"已經交卷批改完了。綠色 ✓ 是答對，紅色 ✕ 是答錯，訂正完可以按「再玩一次」換一組題目。";
 }
 
 /* ================= 國語題庫（老師會考的重點：生字形近／同音／多音、句型、主旨、標點） ================= */
@@ -2978,28 +3002,532 @@ function renderChars(){
   document.getElementById("mathMap").innerHTML=h;
 })();
 
+/* ================= 每天一篇小故事（照課文改寫，每日輪換） ================= */
+var READ_EPOCH=new Date(2026,11,24);
+var readCurrentStoryText="";
+var readText=[];
+var readSpeaking=false;
+function readDayIndex(d){
+  var day=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  var diff=Math.floor((day-READ_EPOCH)/86400000);
+  return ((diff%7)+7)%7;
+}
+function readTodayStory(){
+  var idx=readDayIndex(new Date());
+  var ai=idx;
+  if(!DAILY_STORIES[ai]) ai=idx%4; /* 第 1 步只有 4 篇，先用前 4 篇輪替；第 2 步補滿 7 篇後不再需要 */
+  return {story:DAILY_STORIES[ai],idx:idx,shown:ai};
+}
+function readPickVoice(){
+  if(!("speechSynthesis" in window)) return null;
+  var vs=window.speechSynthesis.getVoices(),i,v=null;
+  for(i=0;i<vs.length;i++){if(vs[i].lang==="zh-TW"){v=vs[i];break;}}
+  if(!v){for(i=0;i<vs.length;i++){if(vs[i].lang&&vs[i].lang.indexOf("zh")===0){v=vs[i];break;}}}
+  return v;
+}
+function readSplitSentences(t){
+  var out=[],cur="",i,ch;
+  for(i=0;i<t.length;i++){ch=t.charAt(i);cur+=ch;if(ch==="。"||ch==="！"||ch==="？"||ch==="；"){out.push(cur);cur="";}}
+  if(cur!=="")out.push(cur);
+  return out;
+}
+function readStopUI(){
+  readSpeaking=false;
+  var b=document.getElementById("read-listen");
+  if(b){b.textContent="🔊 聽故事";b.classList.remove("stop");}
+}
+function readSpeakNext(){
+  if(!readSpeaking||readText.length===0){readStopUI();return;}
+  var s=readText.shift();
+  var u=new SpeechSynthesisUtterance(s);
+  var v=readPickVoice();if(v)u.voice=v;
+  u.lang="zh-TW";u.rate=0.85;
+  u.onend=function(){if(readSpeaking)readSpeakNext();};
+  u.onerror=function(){readStopUI();};
+  window.speechSynthesis.speak(u);
+}
+function toggleReadAloud(){
+  if(!("speechSynthesis" in window))return;
+  if(readSpeaking){window.speechSynthesis.cancel();readStopUI();return;}
+  if(!readCurrentStoryText)return;
+  readText=readSplitSentences(readCurrentStoryText);
+  if(readText.length===0)return;
+  readSpeaking=true;
+  var b=document.getElementById("read-listen");
+  if(b){b.textContent="⏹ 停止朗讀";b.classList.add("stop");}
+  readSpeakNext();
+}
+function buildDailyReading(){
+  var K="read";
+  var pick=readTodayStory();
+  var st=pick.story;
+  readCurrentStoryText=st.paras.join("");
+  var today=new Date();
+  var dateStr=today.getFullYear()+" 年 "+(today.getMonth()+1)+" 月 "+today.getDate()+" 日";
+  var intro='<div class="read-story"><h3>'+esc(st.title)+'</h3>'
+    +'<div class="read-date">📅 '+dateStr+'・今天的故事是第 '+(pick.shown+1)+' 篇（改寫自'+esc(st.lesson)+'）</div>'
+    +'<div class="read-illu">'+st.illu()+'</div>'
+    +st.paras.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")
+    +'<button type="button" class="read-listen" id="read-listen">🔊 聽故事</button></div>';
+  var qs=shuffled(st.qs.slice());
+  var items=[],html="";
+  qs.forEach(function(q,i){
+    var it={id:"r-"+i,type:"mc",pts:1,options:q[1],answer:q[2],answerText:q[2],
+      label:"閱讀測驗第 "+(i+1)+" 題",explain:q[3]};
+    items.push(it);
+    html+=qWrap(K,it,i+1,'<div class="qtext">'+fmt(q[0])+"</div>"+mcHtml(K,it));
+  });
+  return {title:"📖 每天一篇小故事",range:"今天的故事：〈"+st.title+"〉",
+    intro:intro,convert100:true,againLabel:"🔁 再玩一次（重新作答）",
+    sections:[{title:"📝 讀完故事，回答問題",short:"📝 答對題數",pts:30,
+      note:"每題答對得 1 題，共 30 題；交卷後換算成 100 分。先讀完上面的故事，再回答問題喔。",
+      html:html,items:items}]};
+}
+
+/* 每天一篇小故事：插畫（內嵌 SVG，可愛風） */
+function readIlluKing(){
+  return '<svg width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="皇宮和國王">'
+  +'<rect x="0" y="0" width="320" height="200" fill="#bfe8ff"/>'
+  +'<circle cx="282" cy="28" r="17" fill="#ffd166"/><line x1="282" y1="4" x2="282" y2="12" stroke="#f0a500" stroke-width="3"/><line x1="282" y1="44" x2="282" y2="52" stroke="#f0a500" stroke-width="3"/><line x1="258" y1="28" x2="266" y2="28" stroke="#f0a500" stroke-width="3"/><line x1="298" y1="28" x2="306" y2="28" stroke="#f0a500" stroke-width="3"/>'
+  +'<ellipse cx="70" cy="34" rx="26" ry="11" fill="#ffffff"/><ellipse cx="150" cy="22" rx="22" ry="9" fill="#ffffff"/>'
+  +'<rect x="28" y="96" width="118" height="76" fill="#ffd6e5" stroke="#d6336c" stroke-width="3"/>'
+  +'<polygon points="18,98 87,52 156,98" fill="#d6336c"/>'
+  +'<line x1="87" y1="52" x2="87" y2="34" stroke="#3d2c4f" stroke-width="3"/><polygon points="87,34 108,40 87,47" fill="#ffd166"/>'
+  +'<rect x="72" y="130" width="30" height="42" fill="#8a5a2b" stroke="#3d2c4f" stroke-width="3"/>'
+  +'<rect x="42" y="108" width="18" height="18" fill="#bfe8ff" stroke="#3d2c4f" stroke-width="2"/><rect x="112" y="108" width="18" height="18" fill="#bfe8ff" stroke="#3d2c4f" stroke-width="2"/>'
+  +'<rect x="0" y="172" width="320" height="28" fill="#8fd694"/>'
+  +'<circle cx="212" cy="118" r="24" fill="#ffe0b3" stroke="#3d2c4f" stroke-width="3"/>'
+  +'<polygon points="192,104 200,84 212,98 224,84 232,104" fill="#ffd166" stroke="#f0a500" stroke-width="2"/>'
+  +'<circle cx="204" cy="116" r="3" fill="#3d2c4f"/><circle cx="220" cy="116" r="3" fill="#3d2c4f"/>'
+  +'<path d="M204 128 Q212 134 220 128" fill="none" stroke="#3d2c4f" stroke-width="2"/>'
+  +'<polygon points="188,142 236,142 246,172 178,172" fill="#e63946" stroke="#3d2c4f" stroke-width="3"/>'
+  +'<circle cx="268" cy="160" r="7" fill="#ff8fb3"/><circle cx="292" cy="166" r="7" fill="#ffffff"/><circle cx="52" cy="184" r="7" fill="#ff8fb3"/><circle cx="160" cy="186" r="7" fill="#ffffff"/>'
+  +'</svg>';
+}
+function readIlluBear(){
+  return '<svg width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="森林裡的小熊和蜂蜜罐">'
+  +'<rect x="0" y="0" width="320" height="200" fill="#bfe8ff"/>'
+  +'<circle cx="40" cy="30" r="17" fill="#ffd166"/>'
+  +'<ellipse cx="90" cy="36" rx="26" ry="10" fill="#ffffff"/><ellipse cx="230" cy="26" rx="24" ry="9" fill="#ffffff"/>'
+  +'<ellipse cx="0" cy="200" rx="140" ry="46" fill="#8fd694"/><ellipse cx="320" cy="200" rx="150" ry="50" fill="#7cc982"/>'
+  +'<rect x="252" y="70" width="14" height="60" fill="#8a5a2b"/><circle cx="259" cy="62" r="30" fill="#2f9e44"/><circle cx="238" cy="78" r="18" fill="#37b24d"/><circle cx="280" cy="80" r="18" fill="#37b24d"/>'
+  +'<path d="M268 130 L320 130 L320 200 L268 200 Z" fill="#6c4a2f"/>'
+  +'<ellipse cx="294" cy="148" rx="20" ry="24" fill="#3d2c4f"/>'
+  +'<rect x="52" y="84" width="12" height="52" fill="#8a5a2b"/><circle cx="58" cy="76" r="26" fill="#2f9e44"/><circle cx="40" cy="90" r="15" fill="#37b24d"/><circle cx="76" cy="90" r="15" fill="#37b24d"/>'
+  +'<ellipse cx="150" cy="150" rx="36" ry="30" fill="#8a5a2b" stroke="#5c3a1e" stroke-width="3"/>'
+  +'<circle cx="132" cy="128" r="8" fill="#8a5a2b" stroke="#5c3a1e" stroke-width="2"/><circle cx="168" cy="128" r="8" fill="#8a5a2b" stroke="#5c3a1e" stroke-width="2"/>'
+  +'<circle cx="150" cy="106" r="24" fill="#8a5a2b" stroke="#5c3a1e" stroke-width="3"/>'
+  +'<circle cx="134" cy="92" r="8" fill="#8a5a2b" stroke="#5c3a1e" stroke-width="2"/><circle cx="166" cy="92" r="8" fill="#8a5a2b" stroke="#5c3a1e" stroke-width="2"/>'
+  +'<ellipse cx="150" cy="114" rx="10" ry="7" fill="#ffe0b3"/>'
+  +'<circle cx="142" cy="102" r="3" fill="#3d2c4f"/><circle cx="158" cy="102" r="3" fill="#3d2c4f"/>'
+  +'<ellipse cx="196" cy="162" rx="16" ry="12" fill="#ffd166" stroke="#f0a500" stroke-width="3"/>'
+  +'<rect x="184" y="146" width="24" height="8" fill="#f0a500"/>'
+  +'<circle cx="104" cy="186" r="6" fill="#ff8fb3"/><circle cx="240" cy="188" r="6" fill="#ffffff"/>'
+  +'</svg>';
+}
+function readIlluElephant(){
+  return '<svg width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="大象和蹺蹺板">'
+  +'<rect x="0" y="0" width="320" height="200" fill="#bfe8ff"/>'
+  +'<circle cx="282" cy="28" r="17" fill="#ffd166"/>'
+  +'<ellipse cx="70" cy="32" rx="26" ry="10" fill="#ffffff"/>'
+  +'<rect x="0" y="160" width="320" height="40" fill="#8fd694"/>'
+  +'<ellipse cx="118" cy="128" rx="56" ry="38" fill="#adb5bd" stroke="#6c757d" stroke-width="3"/>'
+  +'<circle cx="172" cy="96" r="28" fill="#adb5bd" stroke="#6c757d" stroke-width="3"/>'
+  +'<ellipse cx="156" cy="92" rx="14" ry="18" fill="#ced4da" stroke="#6c757d" stroke-width="2"/>'
+  +'<path d="M196 96 Q214 104 206 128 Q202 138 194 134" fill="none" stroke="#adb5bd" stroke-width="12" stroke-linecap="round"/>'
+  +'<circle cx="180" cy="90" r="3" fill="#3d2c4f"/>'
+  +'<rect x="76" y="152" width="12" height="26" fill="#adb5bd" stroke="#6c757d" stroke-width="2"/><rect x="104" y="154" width="12" height="24" fill="#adb5bd" stroke="#6c757d" stroke-width="2"/><rect x="140" y="152" width="12" height="26" fill="#adb5bd" stroke="#6c757d" stroke-width="2"/>'
+  +'<path d="M66 122 Q56 140 64 150" fill="none" stroke="#adb5bd" stroke-width="7" stroke-linecap="round"/>'
+  +'<polygon points="252,160 266,132 280,160" fill="#8a5a2b"/>'
+  +'<polygon points="196,128 308,116 308,126 196,138" fill="#f0a500" stroke="#8a5a2b" stroke-width="2"/>'
+  +'<circle cx="292" cy="106" r="10" fill="#868e96" stroke="#495057" stroke-width="2"/><circle cx="304" cy="98" r="8" fill="#868e96" stroke="#495057" stroke-width="2"/>'
+  +'<circle cx="232" cy="188" r="6" fill="#ff8fb3"/><circle cx="40" cy="186" r="6" fill="#ffffff"/>'
+  +'</svg>';
+}
+function readIlluNewYear(){
+  return '<svg width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="除夕夜的房子、燈籠和煙火">'
+  +'<rect x="0" y="0" width="320" height="200" fill="#2b3a67"/>'
+  +'<circle cx="280" cy="30" r="16" fill="#fff3bf"/>'
+  +'<line x1="60" y1="20" x2="80" y2="44" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/><line x1="80" y1="20" x2="60" y2="44" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/><line x1="70" y1="14" x2="70" y2="50" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/><line x1="52" y1="32" x2="88" y2="32" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>'
+  +'<line x1="150" y1="14" x2="168" y2="36" stroke="#ff8fb3" stroke-width="3" stroke-linecap="round"/><line x1="168" y1="14" x2="150" y2="36" stroke="#ff8fb3" stroke-width="3" stroke-linecap="round"/><line x1="159" y1="8" x2="159" y2="42" stroke="#ff8fb3" stroke-width="3" stroke-linecap="round"/><line x1="142" y1="25" x2="176" y2="25" stroke="#ff8fb3" stroke-width="3" stroke-linecap="round"/>'
+  +'<rect x="86" y="96" width="148" height="78" fill="#ffd6e5" stroke="#d6336c" stroke-width="3"/>'
+  +'<polygon points="76,98 160,56 244,98" fill="#d6336c"/>'
+  +'<rect x="144" y="128" width="32" height="46" fill="#e63946" stroke="#8a1f2d" stroke-width="3"/>'
+  +'<text x="152" y="158" font-size="24" font-weight="900" fill="#ffd166">春</text>'
+  +'<rect x="100" y="110" width="20" height="20" fill="#ffd166" stroke="#3d2c4f" stroke-width="2"/><rect x="200" y="110" width="20" height="20" fill="#ffd166" stroke="#3d2c4f" stroke-width="2"/>'
+  +'<line x1="60" y1="96" x2="60" y2="112" stroke="#ffd166" stroke-width="2"/><ellipse cx="60" cy="122" rx="12" ry="15" fill="#e63946" stroke="#ffd166" stroke-width="2"/>'
+  +'<line x1="260" y1="96" x2="260" y2="112" stroke="#ffd166" stroke-width="2"/><ellipse cx="260" cy="122" rx="12" ry="15" fill="#e63946" stroke="#ffd166" stroke-width="2"/>'
+  +'<rect x="0" y="174" width="320" height="26" fill="#2f6b3a"/>'
+  +'<circle cx="30" cy="188" r="5" fill="#ff8fb3"/><circle cx="300" cy="188" r="5" fill="#ffd166"/>'
+  +'</svg>';
+}
+
+/* 每天一篇小故事資料：每篇 [題目, [4 個選項], 正確答案, 講解] × 30 題 */
+function readIlluPenguin(){
+  return '<svg width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="企鵝黑皮站在冰上">'
+  +'<rect x="0" y="0" width="320" height="200" fill="#bfe8ff"/>'
+  +'<circle cx="282" cy="28" r="17" fill="#ffd166"/>'
+  +'<ellipse cx="70" cy="32" rx="26" ry="10" fill="#ffffff"/><ellipse cx="180" cy="22" rx="22" ry="9" fill="#ffffff"/>'
+  +'<rect x="0" y="120" width="320" height="80" fill="#7ec8e3"/>'
+  +'<ellipse cx="160" cy="168" rx="120" ry="26" fill="#ffffff" stroke="#bfe8ff" stroke-width="3"/>'
+  +'<ellipse cx="150" cy="118" rx="42" ry="52" fill="#3d2c4f" stroke="#2b1f38" stroke-width="3"/>'
+  +'<ellipse cx="150" cy="132" rx="26" ry="34" fill="#ffffff"/>'
+  +'<circle cx="150" cy="66" r="20" fill="#3d2c4f" stroke="#2b1f38" stroke-width="3"/>'
+  +'<polygon points="150,70 168,76 150,82" fill="#f08c00"/>'
+  +'<circle cx="142" cy="62" r="3" fill="#ffffff"/><circle cx="158" cy="62" r="3" fill="#ffffff"/>'
+  +'<ellipse cx="118" cy="112" rx="10" ry="20" fill="#3d2c4f" transform="rotate(20 118 112)"/>'
+  +'<ellipse cx="182" cy="112" rx="10" ry="20" fill="#3d2c4f" transform="rotate(-20 182 112)"/>'
+  +'<ellipse cx="132" cy="170" rx="12" ry="6" fill="#f08c00"/><ellipse cx="168" cy="170" rx="12" ry="6" fill="#f08c00"/>'
+  +'<rect x="212" y="128" width="34" height="28" rx="4" fill="#8a5a2b" stroke="#5c3a1e" stroke-width="3"/>'
+  +'<rect x="226" y="120" width="6" height="10" fill="#5c3a1e"/>'
+  +'<circle cx="60" cy="60" r="4" fill="#ffffff"/><circle cx="240" cy="50" r="4" fill="#ffffff"/><circle cx="100" cy="90" r="3" fill="#ffffff"/><circle cx="270" cy="90" r="3" fill="#ffffff"/>'
+  +'</svg>';
+}
+function readIlluHotpot(){
+  return '<svg width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="一家人圍著火鍋">'
+  +'<rect x="0" y="0" width="320" height="200" fill="#ffe8c2"/>'
+  +'<circle cx="282" cy="28" r="15" fill="#ffd166"/>'
+  +'<ellipse cx="70" cy="30" rx="24" ry="9" fill="#ffffff"/>'
+  +'<rect x="0" y="140" width="320" height="60" fill="#c98a4b"/>'
+  +'<ellipse cx="160" cy="150" rx="130" ry="24" fill="#a86a32"/>'
+  +'<ellipse cx="160" cy="118" rx="86" ry="30" fill="#6c757d" stroke="#495057" stroke-width="3"/>'
+  +'<ellipse cx="160" cy="114" rx="72" ry="22" fill="#e63946"/>'
+  +'<circle cx="130" cy="110" r="6" fill="#ffd166"/><circle cx="160" cy="118" r="6" fill="#ff8fb3"/><circle cx="190" cy="110" r="6" fill="#8fd694"/>'
+  +'<path d="M130 78 Q136 66 130 54" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>'
+  +'<path d="M160 74 Q166 62 160 50" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>'
+  +'<path d="M190 78 Q196 66 190 54" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>'
+  +'<ellipse cx="60" cy="152" rx="26" ry="12" fill="#ffffff" stroke="#d6336c" stroke-width="2"/>'
+  +'<ellipse cx="262" cy="152" rx="26" ry="12" fill="#ffffff" stroke="#2f6fb2" stroke-width="2"/>'
+  +'<rect x="96" y="140" width="30" height="10" rx="4" fill="#2f9e44" transform="rotate(-18 111 145)"/>'
+  +'<rect x="196" y="140" width="30" height="10" rx="4" fill="#f08c00" transform="rotate(18 211 145)"/>'
+  +'<line x1="40" y1="170" x2="80" y2="158" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>'
+  +'<line x1="44" y1="178" x2="84" y2="166" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>'
+  +'<line x1="240" y1="158" x2="280" y2="170" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>'
+  +'<line x1="236" y1="166" x2="276" y2="178" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>'
+  +'</svg>';
+}
+function readIlluSnowman(){
+  return '<svg width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="院子裡的雪人">'
+  +'<rect x="0" y="0" width="320" height="200" fill="#cfe8ff"/>'
+  +'<circle cx="40" cy="30" r="16" fill="#fff3bf"/>'
+  +'<ellipse cx="90" cy="30" rx="24" ry="9" fill="#ffffff"/><ellipse cx="220" cy="24" rx="22" ry="8" fill="#ffffff"/>'
+  +'<rect x="0" y="150" width="320" height="50" fill="#ffffff"/>'
+  +'<polygon points="268,150 292,84 316,150" fill="#2f9e44"/>'
+  +'<rect x="286" y="140" width="12" height="12" fill="#8a5a2b"/>'
+  +'<ellipse cx="150" cy="152" rx="52" ry="34" fill="#ffffff" stroke="#bfe8ff" stroke-width="3"/>'
+  +'<circle cx="150" cy="98" r="28" fill="#ffffff" stroke="#bfe8ff" stroke-width="3"/>'
+  +'<polygon points="150,96 178,102 150,110" fill="#f08c00"/>'
+  +'<circle cx="140" cy="92" r="4" fill="#3d2c4f"/><circle cx="160" cy="92" r="4" fill="#3d2c4f"/>'
+  +'<path d="M142 108 Q150 114 158 108" fill="none" stroke="#3d2c4f" stroke-width="2"/>'
+  +'<rect x="126" y="120" width="48" height="12" rx="6" fill="#e63946"/>'
+  +'<rect x="168" y="122" width="10" height="30" rx="4" fill="#e63946" transform="rotate(12 173 137)"/>'
+  +'<circle cx="150" cy="142" r="4" fill="#3d2c4f"/><circle cx="150" cy="158" r="4" fill="#3d2c4f"/>'
+  +'<line x1="104" y1="140" x2="82" y2="122" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>'
+  +'<line x1="196" y1="140" x2="218" y2="124" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>'
+  +'<ellipse cx="232" cy="158" rx="22" ry="14" fill="#c98a4b" stroke="#8a5a2b" stroke-width="3"/>'
+  +'<ellipse cx="232" cy="148" rx="22" ry="6" fill="#ffe8c2" stroke="#8a5a2b" stroke-width="2"/>'
+  +'<circle cx="60" cy="70" r="4" fill="#ffffff"/><circle cx="110" cy="46" r="3" fill="#ffffff"/><circle cx="250" cy="60" r="4" fill="#ffffff"/><circle cx="290" cy="40" r="3" fill="#ffffff"/><circle cx="200" cy="80" r="3" fill="#ffffff"/>'
+  +'</svg>';
+}
+var DAILY_STORIES=[
+ {title:"國王的誠實節",lesson:"第 7 課・國王的新衣裳",illu:readIlluKing,
+  paras:["從前，有一位很愛漂亮的國王，他每天都要換三套新衣裳，早上穿紅色的，中午穿藍色的，晚上還要穿金色的。有一天，國王聽說城裡要辦「誠實節」，誰最誠實，誰就能得到一頂金光閃閃的皇冠。國王心想：「我最喜歡新衣裳了，如果我穿上全世界最誠實的衣裳，一定最漂亮！」",
+  "消息傳開以後，城裡來了兩位裁縫。第一位裁縫拍拍胸口，大聲說：「國王，我做的衣裳最美麗，只有聰明又誠實的人才看得見，笨蛋是看不見的！」第二位裁縫是個年輕的小姑娘，她紅著臉，小聲說：「國王，我只會做普通的衣裳，雖然不漂亮，可是每一針、每一線，都是我認真縫的。」",
+  "國王穿上第一位裁縫的「衣裳」，在鏡子前面轉來轉去，可是他什麼也沒看見，只看見自己的肚子。國王心裡很害怕，他想：「難道我不聰明嗎？難道我不誠實嗎？」他不敢說出來，只好假裝很滿意，大聲說：「這件衣裳真是太美了！」大臣們也跟著點頭，你一言、我一語，都說這件衣裳美極了，可是每個人心裡都怕得很，怕別人發現自己其實什麼也沒看見。",
+  "誠實節到了，國王穿著「新衣裳」走上大街，兩邊的人都睜大眼睛，你看我、我看你，誰也不敢說話。忽然，一個小男孩拉著媽媽的手，大聲喊：「國王沒有穿衣服！」大家先是一愣，接著都笑了起來。國王的臉一下子紅了，他低下頭，小聲說：「小朋友說得對，我真的沒有穿衣服。是我不誠實，我只想聽好聽的話。」",
+  "從那天起，國王再也不愛聽假話了。他請小姑娘裁縫幫他做了一件真正的新衣裳，雖然普通，可是穿起來很舒服。國王還把金皇冠送給了小男孩，謝謝他勇敢說出真相。從此以後，城裡的人都說：「誠實的話雖然有時候不好聽，可是誠實的人最漂亮！」"],
+  qs:[
+  ["國王每天換幾套新衣裳？",["三套","兩套","一套","四套"],"三套","故事說國王每天都要換三套新衣裳。"],
+  ["誠實節最誠實的人可以得到什麼？",["金光閃閃的皇冠","一件新衣裳","一匹馬","一袋金子"],"金光閃閃的皇冠","故事說誰最誠實，誰就能得到一頂金光閃閃的皇冠。"],
+  ["第一位裁縫說他的衣裳只有誰才看得見？",["聰明又誠實的人","國王的朋友","小朋友","大臣"],"聰明又誠實的人","第一位裁縫說只有聰明又誠實的人才看得見他的衣裳。"],
+  ["第二位裁縫是誰？",["年輕的小姑娘","老奶奶","大鬍子叔叔","小男孩"],"年輕的小姑娘","第二位裁縫是個年輕的小姑娘。"],
+  ["小姑娘說她的衣裳怎麼樣？",["普通，可是每一針、每一線都很認真","最美麗，笨蛋看不見","金光閃閃","會發光"],"普通，可是每一針、每一線都很認真","小姑娘說她只會做普通的衣裳，可是每一針、每一線都是認真縫的。"],
+  ["國王穿上第一位裁縫的「衣裳」後，看見了什麼？",["什麼也沒看見，只看見自己的肚子","一件金色的衣裳","一件紅色的衣裳","一面鏡子"],"什麼也沒看見，只看見自己的肚子","第一位裁縫根本沒有做衣服，國王什麼也沒看見。"],
+  ["國王心裡為什麼害怕？",["怕別人覺得他不聰明、不誠實","怕衣服太貴","怕鏡子破掉","怕下雨"],"怕別人覺得他不聰明、不誠實","國王想：「難道我不聰明嗎？難道我不誠實嗎？」"],
+  ["國王為什麼假裝很滿意？",["不敢說出真相，怕被別人笑","真的覺得衣服很美","想快點去參加誠實節","想把皇冠送給裁縫"],"不敢說出真相，怕被別人笑","國王什麼也沒看見，卻不敢說出來，只好假裝很滿意。"],
+  ["誠實節那天，國王走上大街，兩邊的人怎麼樣？",["睜大眼睛，誰也不敢說話","一起拍手叫好","一起大聲唱歌","都回家去了"],"睜大眼睛，誰也不敢說話","兩邊的人都睜大眼睛，你看我、我看你，誰也不敢說話。"],
+  ["是誰第一個說出真相？",["一個小男孩","小姑娘裁縫","一位大臣","國王的媽媽"],"一個小男孩","一個小男孩拉著媽媽的手，大聲喊了出來。"],
+  ["小男孩說了什麼？",["國王沒有穿衣服！","國王的衣服好漂亮！","國王的皇冠好亮！","國王走得真慢！"],"國王沒有穿衣服！","小男孩大聲喊：「國王沒有穿衣服！」"],
+  ["大家聽到小男孩的話以後怎麼樣？",["先是一愣，接著都笑了起來","都生氣了","都跑回家了","都哭了"],"先是一愣，接著都笑了起來","大家先是一愣，接著都笑了起來。"],
+  ["國王聽到真相以後怎麼了？",["臉紅了，承認自己不誠實","生氣地罵小男孩","假裝沒聽見","叫大臣把小男孩抓起來"],"臉紅了，承認自己不誠實","國王的臉紅了，低下頭說：「是我不誠實，我只想聽好聽的話。」"],
+  ["國王後來請誰幫他做真正的新衣裳？",["小姑娘裁縫","第一位裁縫","小男孩的媽媽","大臣"],"小姑娘裁縫","國王請小姑娘裁縫幫他做了一件真正的新衣裳。"],
+  ["國王把金皇冠送給誰？",["小男孩","小姑娘裁縫","第一位裁縫","大臣"],"小男孩","國王把金皇冠送給了小男孩。"],
+  ["國王為什麼把皇冠送給小男孩？",["謝謝他勇敢說出真相","小男孩最喜歡皇冠","小男孩幫他做衣服","小男孩是國王的朋友"],"謝謝他勇敢說出真相","國王謝謝小男孩勇敢說出真相。"],
+  ["故事發生的順序，哪一個是對的？",["國王聽說誠實節→兩位裁縫來了→國王穿上「新衣裳」→小男孩說出真相","小男孩說出真相→兩位裁縫來了→國王穿上「新衣裳」→誠實節到了","國王穿上「新衣裳」→國王聽說誠實節→兩位裁縫來了→小男孩說出真相","兩位裁縫來了→小男孩說出真相→國王聽說誠實節→誠實節到了"],"國王聽說誠實節→兩位裁縫來了→國王穿上「新衣裳」→小男孩說出真相","先聽說誠實節，再來兩位裁縫，國王穿上「新衣裳」，最後小男孩在誠實節說出真相。"],
+  ["「假裝」是什麼意思？",["裝出不是真的樣子","很開心","很生氣","認真去做"],"裝出不是真的樣子","國王什麼也沒看見，卻裝出很滿意的樣子，這就是假裝。"],
+  ["「一愣」是什麼意思？",["忽然停住，一下子不知道該怎麼辦","哈哈大笑","生氣罵人","快步跑開"],"忽然停住，一下子不知道該怎麼辦","大家聽到小男孩的話，先是一愣，就是忽然停住，不知道該怎麼辦。"],
+  ["第一位裁縫和第二位裁縫有什麼不同？",["一個說大話，一個誠實說自己只會做普通的衣裳","一個會做金色的衣裳，一個會做紅色的衣裳","一個住在皇宮裡，一個住在城外","一個喜歡唱歌，一個喜歡跳舞"],"一個說大話，一個誠實說自己只會做普通的衣裳","第一位裁縫說大話，第二位小姑娘誠實地說自己只會做普通的衣裳。"],
+  ["國王早上穿什麼顏色的衣裳？",["紅色","金色","綠色","白色"],"紅色","故事說國王早上穿紅色的衣裳。"],
+  ["國王中午穿什麼顏色的衣裳？",["藍色","紅色","金色","黑色"],"藍色","故事說國王中午穿藍色的衣裳。"],
+  ["國王晚上穿什麼顏色的衣裳？",["金色","藍色","紅色","紫色"],"金色","故事說國王晚上穿金色的衣裳。"],
+  ["小姑娘裁縫說話的聲音怎麼樣？",["小聲","大聲","很快","很兇"],"小聲","小姑娘紅著臉，小聲說話。"],
+  ["第一位裁縫說話的時候做了什麼動作？",["拍拍胸口","搖搖頭","揮揮手","跺跺腳"],"拍拍胸口","第一位裁縫拍拍胸口，大聲說話。"],
+  ["國王在鏡子前面做什麼？",["轉來轉去","跳舞","唱歌","睡覺"],"轉來轉去","國王在鏡子前面轉來轉去，想看看新衣裳。"],
+  ["為什麼大家一開始都不敢說話？",["看見國王沒穿衣服，不敢說出來","大家都睡著了","大家不喜歡誠實節","大家在等皇冠"],"看見國王沒穿衣服，不敢說出來","大家都看見國王其實沒穿衣服，可是誰也不敢先說出來。"],
+  ["這個故事告訴我們什麼道理？",["要誠實，勇敢說出真相","衣服越貴越好","要多換新衣裳","皇冠最重要"],"要誠實，勇敢說出真相","只有小男孩勇敢說出真相；國王也承認自己不誠實。"],
+  ["「金光閃閃」是說什麼？",["皇冠閃閃發光，很亮","皇冠很重","皇冠很大","皇冠很舊"],"皇冠閃閃發光，很亮","金光閃閃是說皇冠閃閃發光，看起來很亮。"],
+  ["從此以後，城裡的人都說什麼？",["誠實的話雖然有時候不好聽，可是誠實的人最漂亮！","國王的衣服最漂亮！","誠實節最好玩！","小男孩最聰明！"],"誠實的話雖然有時候不好聽，可是誠實的人最漂亮！","故事最後說，城裡的人都說誠實的人最漂亮。"]
+  ]},
+ {title:"小熊的蜂蜜罐",lesson:"第 8 課・「聰明」的小熊",illu:readIlluBear,
+  paras:["秋天到了，森林裡的果子都熟了，又大又甜。小熊提著籃子，高高興興去採蜂蜜。牠爬上大樹，把一個圓圓的蜂蜜罐抱在懷裡，正要爬下來，腳一滑，「哎呀！」蜂蜜罐從樹上掉了下來，骨碌碌滾進了一個又深又窄的山洞裡。",
+  "小熊趴在洞口往裡看，洞裡黑黑的，蜂蜜罐就躺在洞底。牠把手伸進洞裡，摸呀摸呀，就是摸不到。牠又找來一根樹枝，伸進去勾呀勾呀，可是樹枝太短了，還是勾不到。小熊急得滿頭大汗，坐在洞口直跺腳。牠又想了一個辦法：把樹枝綁在長長的藤蔓上，伸進洞裡，想要把蜂蜜罐勾出來。可是藤蔓軟軟的，一碰到罐子就滑開了，還是勾不到。小熊嘆了一口氣，坐在大樹下休息，心裡想：『到底要怎麼做，才能把蜂蜜罐拿出來呢？』",
+  "這時候，小兔子蹦蹦跳跳跑來了，問：「小熊，你怎麼了？」小熊把事情說了一遍。小兔子想了想，說：「我有一個好辦法！我們把樹枝塗上黏黏的樹脂，再伸進去，蜂蜜罐就會被黏住啦！」小熊拍拍頭，笑著說：「對呀！我怎麼沒想到呢？」",
+  "小熊和小兔子一起去找樹脂，把樹枝的一頭塗得黏黏的，再慢慢伸進山洞裡。樹枝碰到了蜂蜜罐，「黏住了！黏住了！」小熊小心翼翼把樹枝拉出來，蜂蜜罐真的跟著樹枝一起出來了！",
+  "小熊開心極了，把蜂蜜分給小兔子一半，說：「謝謝你幫我想辦法！」小兔子舔舔嘴巴，笑著說：「遇到困難不要急，動腦筋想一想，一定會有辦法的！」小熊點點頭，說：「你說得對，一個人想不到辦法，兩個人一起想，就會有好辦法！」從那天起，森林裡的動物都知道：小熊和好朋友一起動腦筋，沒有解決不了的問題。"],
+  qs:[
+  ["小熊在什麼季節去採蜂蜜？",["秋天","夏天","冬天","春天"],"秋天","故事說秋天到了，森林裡的果子都熟了，小熊去採蜂蜜。"],
+  ["小熊提著什麼去採蜂蜜？",["籃子","瓶子","書包","水桶"],"籃子","小熊提著籃子去採蜂蜜。"],
+  ["蜂蜜罐是怎麼掉進山洞的？",["小熊腳一滑，罐子掉了下來","小兔子推下去的","風吹下去的","大樹倒了"],"小熊腳一滑，罐子掉了下來","小熊正要爬下來，腳一滑，蜂蜜罐掉了下來，滾進山洞裡。"],
+  ["山洞是什麼樣子？",["又深又窄","又大又亮","又淺又寬","又高又大"],"又深又窄","故事說蜂蜜罐滾進了一個又深又窄的山洞裡。"],
+  ["小熊先用什麼辦法拿蜂蜜罐？",["把手伸進洞裡摸","用繩子綁","請小兔子幫忙","把山洞挖開"],"把手伸進洞裡摸","小熊先把手伸進洞裡，摸呀摸呀。"],
+  ["小熊的手為什麼摸不到蜂蜜罐？",["洞太深了，手不夠長","蜂蜜罐太小","洞裡太黑","小熊的手太小"],"洞太深了，手不夠長","山洞又深又窄，蜂蜜罐躺在洞底，小熊的手伸不到。"],
+  ["小熊又找來什麼東西？",["一根樹枝","一條繩子","一把鏟子","一根竹竿"],"一根樹枝","小熊找來一根樹枝，伸進去勾。"],
+  ["樹枝為什麼勾不到蜂蜜罐？",["樹枝太短了","樹枝太粗","樹枝斷掉了","樹枝太輕"],"樹枝太短了","樹枝太短了，還是勾不到蜂蜜罐。"],
+  ["小熊急得怎麼樣？",["滿頭大汗，坐在洞口直跺腳","哈哈大笑","回家睡覺","哭著跑回家"],"滿頭大汗，坐在洞口直跺腳","小熊急得滿頭大汗，坐在洞口直跺腳。"],
+  ["是誰跑來幫小熊？",["小兔子","小猴子","烏鴉","大象"],"小兔子","小兔子蹦蹦跳跳跑來了。"],
+  ["小兔子是怎麼來的？",["蹦蹦跳跳跑來","慢慢走來","飛過來","游泳過來"],"蹦蹦跳跳跑來","故事說小兔子蹦蹦跳跳跑來了。"],
+  ["小兔子想出什麼好辦法？",["把樹枝塗上黏黏的樹脂，再伸進去黏住罐子","把山洞挖大","請大象幫忙","用水把罐子沖出來"],"把樹枝塗上黏黏的樹脂，再伸進去黏住罐子","小兔子說把樹枝塗上黏黏的樹脂，再伸進去，蜂蜜罐就會被黏住。"],
+  ["什麼是「樹脂」？",["樹木流出來的、黏黏的東西","一種好吃的果子","一種硬硬的石頭","一種香香的花"],"樹木流出來的、黏黏的東西","樹脂是樹木流出來的、黏黏的東西，可以把東西黏住。"],
+  ["小熊聽到辦法以後說了什麼？",["「對呀！我怎麼沒想到呢？」","「這個辦法不好。」","「我不要你的幫忙。」","「我要回家了。」"],"「對呀！我怎麼沒想到呢？」","小熊拍拍頭，笑著說：「對呀！我怎麼沒想到呢？」"],
+  ["小熊和小兔子先去做什麼？",["一起去找樹脂","一起去買樹枝","一起去找大象","一起回家吃飯"],"一起去找樹脂","小熊和小兔子一起去找樹脂。"],
+  ["他們把樹脂塗在哪裡？",["樹枝的一頭","小熊的手上","山洞的洞口","蜂蜜罐上"],"樹枝的一頭","他們把樹枝的一頭塗得黏黏的。"],
+  ["小熊把樹枝拉出來的時候怎麼樣？",["小心翼翼","用力一拉","很快很快","一邊唱歌"],"小心翼翼","小熊小心翼翼把樹枝拉出來。"],
+  ["「小心翼翼」是什麼意思？",["很小心，怕出錯","很大力","很快","很開心"],"很小心，怕出錯","小心翼翼是說做事很小心，怕一不注意就出錯。"],
+  ["蜂蜜罐是怎麼出來的？",["被塗了樹脂的樹枝黏住，拉出來","自己滾出來","小兔子跳進去拿出來","風吹出來"],"被塗了樹脂的樹枝黏住，拉出來","樹枝碰到蜂蜜罐就黏住了，小熊把樹枝拉出來，罐子也跟著出來了。"],
+  ["小熊把蜂蜜怎麼處理？",["分給小兔子一半","全部自己吃掉","送給大象","藏起來"],"分給小兔子一半","小熊把蜂蜜分給小兔子一半。"],
+  ["小熊為什麼要分蜂蜜給小兔子？",["謝謝小兔子幫牠想辦法","蜂蜜太多了","小兔子很餓","小熊不喜歡蜂蜜"],"謝謝小兔子幫牠想辦法","小熊說：「謝謝你幫我想辦法！」"],
+  ["小兔子最後說了什麼？",["遇到困難不要急，動腦筋想一想，一定會有辦法的！","蜂蜜真好吃！","我要回家了！","明天再來玩！"],"遇到困難不要急，動腦筋想一想，一定會有辦法的！","小兔子笑著說：「遇到困難不要急，動腦筋想一想，一定會有辦法的！」"],
+  ["故事發生的順序，哪一個是對的？",["小熊採蜂蜜→罐子掉進山洞→小熊用手摸→小兔子想辦法→罐子被黏出來","小兔子想辦法→罐子掉進山洞→小熊採蜂蜜→罐子被黏出來","罐子掉進山洞→小熊採蜂蜜→小兔子想辦法→小熊用手摸","小熊用手摸→罐子掉進山洞→小兔子想辦法→罐子被黏出來"],"小熊採蜂蜜→罐子掉進山洞→小熊用手摸→小兔子想辦法→罐子被黏出來","先是小熊採蜂蜜，罐子掉進山洞，小熊用手摸不到，小兔子想辦法，最後罐子被黏出來。"],
+  ["小熊一開始的心情怎麼樣？",["又急又難過，滿頭大汗","很開心","一點也不在乎","很生氣"],"又急又難過，滿頭大汗","小熊急得滿頭大汗，坐在洞口直跺腳。"],
+  ["小兔子看到小熊，問了什麼？",["「小熊，你怎麼了？」","「你要去哪裡？」","「蜂蜜好吃嗎？」","「你想玩什麼？」"],"「小熊，你怎麼了？」","小兔子問：「小熊，你怎麼了？」"],
+  ["洞裡是什麼樣子？",["黑黑的","亮亮的","有很多花","有水流出來"],"黑黑的","小熊往洞裡看，洞裡黑黑的。"],
+  ["「骨碌碌」是形容什麼聲音？",["東西滾動的聲音","唱歌的聲音","哭的聲音","風的聲音"],"東西滾動的聲音","蜂蜜罐從樹上掉下來，骨碌碌滾進山洞，是東西滾動的聲音。"],
+  ["這個故事告訴我們什麼道理？",["遇到困難不要急，動腦筋想辦法，也要請朋友一起幫忙","蜂蜜很好吃","山洞很危險，不要靠近","樹枝很好用"],"遇到困難不要急，動腦筋想辦法，也要請朋友一起幫忙","小熊自己想不到辦法，小兔子幫忙想辦法，兩個人一起解決問題。"],
+  ["小熊和誰一起解決問題？",["小兔子","烏鴉","大象","長頸鹿"],"小兔子","小熊和小兔子一起把蜂蜜罐拿出來。"],
+  ["從那天起，森林裡的動物都知道什麼？",["小熊和好朋友一起動腦筋，沒有解決不了的問題","小熊最愛吃蜂蜜","山洞裡有寶藏","小兔子跑得最快"],"小熊和好朋友一起動腦筋，沒有解決不了的問題","故事最後說，森林裡的動物都知道小熊和好朋友一起動腦筋，沒有解決不了的問題。"]
+  ]},
+ {title:"大象和蹺蹺板",lesson:"第 9 課・大象有多重？",illu:readIlluElephant,
+  paras:["森林運動會快到了，動物們都要量體重，才能分成兩隊。長頸鹿站在大磅秤上，「嘀」一聲，體重出來了。河馬走上去，磅秤搖了三搖，也量出來了。輪到大象了，大象一腳踩上磅秤，磅秤「喀」一聲，竟然壞掉了！",
+  "大家你看我、我看你，都不知道怎麼辦。大象不好意思地說：「我太重了，磅秤都受不了我。」河馬摸摸頭，說：「不然我們用大石頭來量吧！可是要怎麼知道石頭和大象一樣重呢？」大家想了半天，誰也想不出辦法。小鳥飛過來說：「不然把大象抬到磅秤上？」大家搖搖頭，大象這麼重，誰也抬不動。長頸鹿想了想，說：「不然我們先量大象的腳，再算一算？」大家還是搖搖頭，腳的重量怎麼算得出來呢？",
+  "這時候，聰明的小猴子爬上樹，笑著說：「我有辦法！森林裡有一座大蹺蹺板，一邊站大象，一邊放石頭。石頭放得剛剛好，蹺蹺板平平的，就表示石頭和大象一樣重！」大家聽了，都拍手叫好。",
+  "大家一起動手，把大象請到蹺蹺板的一邊，再一顆一顆把石頭搬到另一邊。小猴子爬上蹺蹺板的中間，大聲數著：一、二、三……每放一顆石頭，蹺蹺板就動一下，大象那一邊慢慢往下沉，石頭那一邊慢慢往上升。放了一顆、兩顆、三顆……蹺蹺板還是斜斜的，大象那一邊重重的，動也不動。大家又搬來好多石頭，數一數，一共搬了二十顆大石頭，蹺蹺板終於平平的了！",
+  "長頸鹿裁判大聲宣布：「大象和二十顆大石頭一樣重！」大象開心地叫了一聲，長鼻子捲起一顆石頭，謝謝大家幫忙。大家一起把石頭搬回家，約好明年運動會還要一起來玩。從那天起，動物們都知道：遇到困難不要急，動腦筋想一想，就會有辦法！"],
+  qs:[
+  ["森林運動會之前，動物們要先做什麼？",["量體重，才能分成兩隊","練習跑步","選衣服","搭帳篷"],"量體重，才能分成兩隊","運動會之前，動物們都要量體重，才能分成兩隊。"],
+  ["誰先量體重？",["長頸鹿","河馬","大象","小猴子"],"長頸鹿","長頸鹿先站在大磅秤上量體重。"],
+  ["長頸鹿站在磅秤上，發出什麼聲音？",["「嘀」一聲","「喀」一聲","「碰」一聲","「嘩」一聲"],"「嘀」一聲","長頸鹿站在磅秤上，「嘀」一聲，體重出來了。"],
+  ["河馬走上磅秤，磅秤怎麼了？",["搖了三搖","壞掉了","沒有動","飛起來了"],"搖了三搖","河馬走上去，磅秤搖了三搖，也量出來了。"],
+  ["輪到大象，發生了什麼事？",["磅秤「喀」一聲壞掉了","大象量出體重了","磅秤變重了","大象跑走了"],"磅秤「喀」一聲壞掉了","大象一腳踩上磅秤，磅秤「喀」一聲，竟然壞掉了！"],
+  ["大象為什麼不好意思？",["牠太重了，磅秤都受不了牠","牠量不出體重","牠最矮","牠來晚了"],"牠太重了，磅秤都受不了牠","大象說：「我太重了，磅秤都受不了我。」"],
+  ["河馬想出什麼辦法？",["用大石頭來量","用水來量","用繩子量","叫大象減肥"],"用大石頭來量","河馬說：「不然我們用大石頭來量吧！」"],
+  ["河馬的辦法有什麼問題？",["不知道怎麼知道石頭和大象一樣重","石頭太少","大象不喜歡石頭","沒有大石頭"],"不知道怎麼知道石頭和大象一樣重","河馬問：「可是要怎麼知道石頭和大象一樣重呢？」"],
+  ["是誰想出用蹺蹺板的辦法？",["聰明的小猴子","長頸鹿","河馬","大象"],"聰明的小猴子","聰明的小猴子想出用蹺蹺板的辦法。"],
+  ["小猴子在哪裡說出辦法？",["爬上樹","站在磅秤上","坐在地上","躲在樹洞裡"],"爬上樹","小猴子爬上樹，笑著說出辦法。"],
+  ["蹺蹺板一邊站什麼？",["大象","河馬","長頸鹿","小猴子"],"大象","蹺蹺板一邊站大象。"],
+  ["蹺蹺板另一邊放什麼？",["石頭","果子","木頭","水桶"],"石頭","蹺蹺板另一邊放石頭。"],
+  ["蹺蹺板什麼時候表示石頭和大象一樣重？",["蹺蹺板平平的時候","蹺蹺板斜斜的時候","蹺蹺板搖晃的時候","蹺蹺板倒下的時候"],"蹺蹺板平平的時候","石頭放得剛剛好，蹺蹺板平平的，就表示石頭和大象一樣重。"],
+  ["大家把石頭怎麼搬到蹺蹺板上？",["一顆一顆搬","一次全部搬","用繩子拉","叫大象搬"],"一顆一顆搬","大家一顆一顆把石頭搬到蹺蹺板上。"],
+  ["放了三顆石頭以後，蹺蹺板怎麼樣？",["還是斜斜的，大象那一邊重重的，動也不動","已經平平的了","倒下來了","飛起來了"],"還是斜斜的，大象那一邊重重的，動也不動","放了三顆石頭，蹺蹺板還是斜斜的，大象那一邊重重的，動也不動。"],
+  ["大家一共搬了幾顆大石頭？",["二十顆","三顆","十顆","五十顆"],"二十顆","大家一共搬了二十顆大石頭。"],
+  ["蹺蹺板終於怎麼了？",["平平的了","斷掉了","斜斜的","倒下來了"],"平平的了","搬了二十顆大石頭，蹺蹺板終於平平的了！"],
+  ["誰宣布大象的體重？",["長頸鹿裁判","小猴子","河馬","大象"],"長頸鹿裁判","長頸鹿裁判大聲宣布大象的體重。"],
+  ["大象和什麼一樣重？",["二十顆大石頭","十顆大石頭","三顆大石頭","一座大山"],"二十顆大石頭","長頸鹿宣布：「大象和二十顆大石頭一樣重！」"],
+  ["大象開心地做什麼？",["叫了一聲，長鼻子捲起一顆石頭","跳起舞來","跑回家去","大聲唱歌"],"叫了一聲，長鼻子捲起一顆石頭","大象開心地叫了一聲，長鼻子捲起一顆石頭。"],
+  ["大象用什麼謝謝大家？",["長鼻子捲起一顆石頭","說謝謝","請大家吃飯","送大家花"],"長鼻子捲起一顆石頭","大象用長鼻子捲起一顆石頭，謝謝大家幫忙。"],
+  ["故事發生的順序，哪一個是對的？",["量體重→磅秤壞掉→小猴子想辦法→搬石頭→蹺蹺板平平的","磅秤壞掉→量體重→搬石頭→小猴子想辦法→蹺蹺板平平的","小猴子想辦法→量體重→磅秤壞掉→搬石頭→蹺蹺板平平的","搬石頭→量體重→磅秤壞掉→小猴子想辦法→蹺蹺板平平的"],"量體重→磅秤壞掉→小猴子想辦法→搬石頭→蹺蹺板平平的","先量體重，磅秤被大象踩壞了，小猴子想出辦法，大家搬石頭，最後蹺蹺板平平的。"],
+  ["「受不了」是什麼意思？",["承受不住，沒辦法忍受","很喜歡","很開心","聽不見"],"承受不住，沒辦法忍受","大象說磅秤都受不了我，是說磅秤承受不住牠的重量。"],
+  ["「一顆一顆」是說什麼？",["一次搬一顆，慢慢搬","一次搬很多顆","很快搬完","不搬了"],"一次搬一顆，慢慢搬","一顆一顆是說一次搬一顆，慢慢搬。"],
+  ["大象的體重是怎麼知道的？",["用蹺蹺板比一比，數石頭有幾顆","用磅秤量出來的","用猜的","問大象媽媽"],"用蹺蹺板比一比，數石頭有幾顆","大象站一邊，石頭放另一邊，蹺蹺板平了就數石頭有幾顆。"],
+  ["大家想了半天，誰也想不出辦法，表示什麼？",["這個問題很難，大家都沒想到","大家不想幫忙","大家都很笨","大家都睡著了"],"這個問題很難，大家都沒想到","大家想了半天都想不出辦法，表示這個問題很難。"],
+  ["大家聽到小猴子的辦法以後怎麼樣？",["都拍手叫好","都搖搖頭","都跑回家","都哭了"],"都拍手叫好","大家聽了小猴子的辦法，都拍手叫好。"],
+  ["這個故事告訴我們什麼道理？",["遇到困難不要急，動腦筋想一想，就會有辦法","大象最重","蹺蹺板很好玩","石頭很多"],"遇到困難不要急，動腦筋想一想，就會有辦法","小猴子動腦筋，用蹺蹺板解決了量體重的問題。"],
+  ["長頸鹿在故事裡是什麼身分？",["裁判","運動員","裁縫","老師"],"裁判","長頸鹿是裁判，負責宣布大象的體重。"],
+  ["大家為什麼要幫大象量體重？",["運動會要分成兩隊","大象想知道自己多重","小猴子想玩蹺蹺板","長頸鹿想當裁判"],"運動會要分成兩隊","運動會快到了，動物們量體重，才能分成兩隊。"]
+  ]},
+ {title:"小華的紅包",lesson:"第 10 課・新年快樂",illu:readIlluNewYear,
+  paras:["除夕夜到了，小華家裡熱鬧極了。媽媽在廚房忙著煮年夜飯，香味從廚房飄出來，飄到客廳，飄到門口，整條街都聞得到。爸爸在門上貼春聯，小華站在小椅子上，幫爸爸拿著紅紅的春聯，上面寫著一個大大的「春」字。小華的妹妹小美也來幫忙，她拿著紅紙，幫媽媽剪窗花，剪出一朵朵漂亮的梅花，貼在窗戶上。阿嬤坐在搖椅上，笑瞇瞇看著大家，說：「我們家今年最熱鬧了！」",
+  "吃年夜飯的時候，桌上擺滿了好吃的東西，有香噴噴的雞腿、圓圓的湯圓，還有小華最愛吃的魚。阿嬤夾了一塊魚肉給小華，笑著說：「年年有魚，年年有餘！」小華也學著阿嬤的樣子，對大家說：「祝大家新年快樂！」",
+  "吃完年夜飯，阿嬤拿出一個紅包，遞給小華，說：「小華，這是給你的壓歲錢，希望你平平安安長大。」小華接過紅包，心裡好高興。可是，他心裡有一個小煩惱：紅包裡的錢，要拿來買故事書，還是買鞭炮呢？小華把紅包放在口袋裡，摸了又摸，心裡想：故事書可以看好多好聽的故事，鞭炮可以放出好漂亮的煙火，兩個都好想要，真難選啊！",
+  "小華想了想，跑去問爸爸：「爸爸，我可以把紅包的錢分一半買故事書，一半買鞭炮嗎？」爸爸笑著說：「當然可以！買故事書可以學到好多東西，買鞭炮可以和大家一起熱鬧，你的辦法真好！」",
+  "半夜十二點，「劈哩啪啦」的鞭炮聲響起來了，天空出現五顏六色的煙火，像一朵朵花開在天上。小華拉著爸爸的手，開心地跳了起來。小美也拉著媽媽的手，開心得不得了。阿嬤笑著說：「新的一年，大家都要平平安安、快快樂樂！」小華在心裡說：「新年真快樂！我長大了一歲，要更懂事、更勇敢！」"],
+  qs:[
+  ["故事發生在什麼時候？",["除夕夜","中秋節","端午節","聖誕節"],"除夕夜","故事說除夕夜到了，小華家裡熱鬧極了。"],
+  ["媽媽在做什麼？",["在廚房忙著煮年夜飯","在客廳看電視","在門口貼春聯","在房間睡覺"],"在廚房忙著煮年夜飯","媽媽在廚房忙著煮年夜飯。"],
+  ["年夜飯的香味飄到哪裡？",["飄到客廳，飄到門口，整條街都聞得到","只留在廚房裡","飄到學校","飄到森林裡"],"飄到客廳，飄到門口，整條街都聞得到","香味從廚房飄出來，飄到客廳，飄到門口，整條街都聞得到。"],
+  ["爸爸在做什麼？",["在門上貼春聯","在煮年夜飯","在放鞭炮","在寫紅包"],"在門上貼春聯","爸爸在門上貼春聯。"],
+  ["小華幫爸爸做什麼？",["站在小椅子上，幫爸爸拿著紅紅的春聯","幫爸爸拿梯子","幫爸爸寫春聯","幫爸爸拿鞭炮"],"站在小椅子上，幫爸爸拿著紅紅的春聯","小華站在小椅子上，幫爸爸拿著紅紅的春聯。"],
+  ["春聯上面寫著什麼字？",["「春」字","「福」字","「新」字","「年」字"],"「春」字","春聯上面寫著一個大大的「春」字。"],
+  ["年夜飯桌上有什麼好吃的？",["香噴噴的雞腿、圓圓的湯圓、魚","只有白飯","只有青菜","蛋糕和糖果"],"香噴噴的雞腿、圓圓的湯圓、魚","桌上擺滿了好吃的東西，有香噴噴的雞腿、圓圓的湯圓，還有小華最愛吃的魚。"],
+  ["小華最愛吃什麼？",["魚","雞腿","湯圓","青菜"],"魚","故事說桌上有小華最愛吃的魚。"],
+  ["阿嬤夾了什麼給小華？",["一塊魚肉","一隻雞腿","一顆湯圓","一塊蛋糕"],"一塊魚肉","阿嬤夾了一塊魚肉給小華。"],
+  ["「年年有魚，年年有餘」是什麼意思？",["希望每一年都有剩下的好東西，生活越來越好","魚很好吃","每年都要吃魚","魚會越來越多"],"希望每一年都有剩下的好東西，生活越來越好","「餘」就是剩下的意思，希望每一年都有剩下的好東西。"],
+  ["小華學阿嬤的樣子，對大家說了什麼？",["「祝大家新年快樂！」","「年年有魚！」","「謝謝阿嬤！」","「我要吃魚！」"],"「祝大家新年快樂！」","小華對大家說：「祝大家新年快樂！」"],
+  ["阿嬤給小華什麼？",["一個紅包","一本故事書","一串鞭炮","一件新衣裳"],"一個紅包","阿嬤拿出一個紅包，遞給小華。"],
+  ["紅包裡裝的是什麼？",["壓歲錢","糖果","故事書","鞭炮"],"壓歲錢","阿嬤說這是給小華的壓歲錢。"],
+  ["阿嬤希望小華怎麼樣？",["平平安安長大","快點長高","考試一百分","早點睡覺"],"平平安安長大","阿嬤說希望小華平平安安長大。"],
+  ["小華心裡有什麼小煩惱？",["紅包的錢要買故事書，還是買鞭炮","不知道要吃什麼","不知道要穿什麼","不知道要去哪裡玩"],"紅包的錢要買故事書，還是買鞭炮","小華煩惱紅包裡的錢要拿來買故事書，還是買鞭炮。"],
+  ["小華跑去問誰？",["爸爸","媽媽","阿嬤","老師"],"爸爸","小華跑去問爸爸。"],
+  ["小華想出什麼好辦法？",["把紅包的錢分一半買故事書，一半買鞭炮","全部買故事書","全部買鞭炮","把錢存起來"],"把紅包的錢分一半買故事書，一半買鞭炮","小華問爸爸可不可以把錢分一半買故事書，一半買鞭炮。"],
+  ["爸爸為什麼說小華的辦法真好？",["買故事書可以學到東西，買鞭炮可以和大家一起熱鬧","因為小華很乖","因為小華長大了","因為爸爸也想買鞭炮"],"買故事書可以學到東西，買鞭炮可以和大家一起熱鬧","爸爸說買故事書可以學到好多東西，買鞭炮可以和大家一起熱鬧。"],
+  ["半夜十二點，響起了什麼聲音？",["「劈哩啪啦」的鞭炮聲","打雷聲","唱歌聲","敲門聲"],"「劈哩啪啦」的鞭炮聲","半夜十二點，「劈哩啪啦」的鞭炮聲響起來了。"],
+  ["天空的煙火像什麼？",["像一朵朵花開在天上","像一顆顆星星","像一條條魚","像一隻隻小鳥"],"像一朵朵花開在天上","天空出現五顏六色的煙火，像一朵朵花開在天上。"],
+  ["煙火是什麼顏色的？",["五顏六色","只有紅色","只有白色","黑黑的"],"五顏六色","天空出現五顏六色的煙火。"],
+  ["小華拉著誰的手跳了起來？",["爸爸","媽媽","阿嬤","小朋友"],"爸爸","小華拉著爸爸的手，開心地跳了起來。"],
+  ["小華在心裡說了什麼？",["「新年真快樂！我長大了一歲，要更懂事、更勇敢！」","「明天還要放鞭炮！」","「紅包真好！」","「我要睡覺了！」"],"「新年真快樂！我長大了一歲，要更懂事、更勇敢！」","小華在心裡說新年真快樂，他長大了一歲，要更懂事、更勇敢。"],
+  ["故事發生的順序，哪一個是對的？",["煮年夜飯→吃年夜飯→阿嬤給紅包→小華問爸爸→半夜放鞭炮","阿嬤給紅包→煮年夜飯→吃年夜飯→半夜放鞭炮→小華問爸爸","半夜放鞭炮→煮年夜飯→吃年夜飯→阿嬤給紅包→小華問爸爸","煮年夜飯→阿嬤給紅包→小華問爸爸→吃年夜飯→半夜放鞭炮"],"煮年夜飯→吃年夜飯→阿嬤給紅包→小華問爸爸→半夜放鞭炮","先煮年夜飯，再吃年夜飯，阿嬤給紅包，小華問爸爸，最後半夜放鞭炮。"],
+  ["「熱鬧」是什麼意思？",["人很多、很開心、很歡樂","很安靜","很冷清","很可怕"],"人很多、很開心、很歡樂","除夕夜小華家裡熱鬧極了，是說人很多、很開心、很歡樂。"],
+  ["「壓歲錢」是什麼？",["過年時大人給小孩的紅包錢，希望小孩平平安安","買東西的錢","存起來的錢","借來的錢"],"過年時大人給小孩的紅包錢，希望小孩平平安安","阿嬤給小華壓歲錢，希望他平平安安長大。"],
+  ["小華為什麼站在小椅子上？",["因為他個子不夠高，要幫爸爸拿春聯","因為他想看煙火","因為他想睡覺","因為椅子很好玩"],"因為他個子不夠高，要幫爸爸拿春聯","小華站在小椅子上，幫爸爸拿著紅紅的春聯。"],
+  ["小華長大了一歲，他希望自己怎麼樣？",["更懂事、更勇敢","長得更高","跑得更快","吃得更多"],"更懂事、更勇敢","小華在心裡說他要更懂事、更勇敢。"],
+  ["這個故事告訴我們什麼？",["過年是一家人團聚、開心的日子，遇到問題動腦筋想辦法","紅包越多越好","鞭炮越多越好","故事書最重要"],"過年是一家人團聚、開心的日子，遇到問題動腦筋想辦法","小華和家人一起過新年，遇到煩惱也動腦筋想出好辦法。"],
+  ["除夕夜，小華家裡怎麼樣？",["熱鬧極了","安安靜靜","冷冷清清","黑黑的"],"熱鬧極了","故事說除夕夜到了，小華家裡熱鬧極了。"]
+  ]},
+{title:"黑皮來了",lesson:"第 11 課・遠方來的黑皮",illu:readIlluPenguin,
+  paras:["冬天的一個早上，小朋友們在學校門口，看到一隻黑黑白白的小企鵝。牠拖著一個小行李箱，站在校門口東張西望。牠說牠叫黑皮，是從很遠很遠的南方坐船來的，走了好多天，才來到這裡。大家圍了過來，你一言、我一語，都好奇黑皮是從哪裡來的。",
+  "黑皮說，牠的家在南極，那裡一年到頭都是冰和雪，冷得不得了。企鵝爸爸和企鵝媽媽會把蛋放在腳上，再用肚子上的皮把蛋包住，站著不動，慢慢孵出小企鵝。黑皮還說，南極的企鵝都住在一起，幾百隻、幾千隻排成一列，像一支大軍隊，走起路來搖搖擺擺，好可愛。黑皮最喜歡吃的東西是小魚，一口可以吞下好幾條，肚子吃得飽飽的。",
+  "黑皮很怕熱，太陽一曬，牠就直冒汗。老師趕快拿出冰塊，幫牠做了一個冰冰的小床。黑皮躺在冰塊上，舒服得瞇起眼睛，說：「這樣才涼快！」小朋友們一下子怕黑皮太冷，一下子怕牠太熱，又是拿圍巾，又是拿扇子，忙得團團轉。",
+  "下午，老師帶大家到操場玩遊戲。黑皮走路搖搖擺擺，像在跳舞，大家笑得肚子都痛了。黑皮還教大家學企鵝走路，把手貼在身體兩邊，一搖一擺，排成一列，像一列小火車，在操場上走來走去。大家玩得好開心，連黑皮都忘了自己是從遠方來的客人。",
+  "到了傍晚，黑皮要搭船回家了。牠依依不捨地揮揮翅膀，說：「謝謝你們陪我玩，我回去以後，一定寫信給你們，告訴你們南極的故事！」大家也揮揮手，大聲說：「黑皮再見！明年冬天再來玩！」從那天起，小朋友們都知道：不管住得多遠，只要心裡想著對方，就是好朋友。"],
+  qs:[
+  ["黑皮是什麼動物？",["企鵝","北極熊","海豚","小鳥"],"企鵝","故事說黑皮是一隻黑黑白白的小企鵝。"],
+  ["黑皮的身體是什麼顏色？",["黑黑白白","全黑","全白","紅紅的"],"黑黑白白","黑皮是一隻黑黑白白的小企鵝。"],
+  ["黑皮從哪裡來？",["很遠很遠的南方","北方","學校旁邊","森林裡"],"很遠很遠的南方","黑皮說牠是從很遠很遠的南方來的。"],
+  ["黑皮是怎麼來到這裡的？",["坐船來","坐飛機來","走路來","游泳來"],"坐船來","黑皮是從南方坐船來的，走了好多天。"],
+  ["黑皮拖著什麼站在校門口？",["一個小行李箱","一個大書包","一籃水果","一把雨傘"],"一個小行李箱","黑皮拖著一個小行李箱，站在校門口。"],
+  ["黑皮站在校門口做什麼？",["東張西望","睡覺","吃小魚","寫信"],"東張西望","黑皮站在校門口東張西望。"],
+  ["黑皮的家在哪裡？",["南極","北極","學校","市場"],"南極","黑皮說牠的家在南極。"],
+  ["黑皮的家一年到頭都是什麼？",["冰和雪","花和草","沙子和石頭","雨水"],"冰和雪","黑皮的家在南極，那裡一年到頭都是冰和雪。"],
+  ["企鵝爸爸媽媽怎麼孵蛋？",["把蛋放在腳上，用肚子上的皮包住，站著不動","把蛋藏在雪裡","把蛋放在水裡","把蛋放在樹上"],"把蛋放在腳上，用肚子上的皮包住，站著不動","企鵝爸爸媽媽把蛋放在腳上，用肚子上的皮包住，站著不動，孵出小企鵝。"],
+  ["黑皮最喜歡吃什麼？",["小魚","青菜","水果","麵包"],"小魚","黑皮最喜歡吃的東西是小魚。"],
+  ["黑皮一口可以吞下幾條小魚？",["好幾條","一條","半條","一百條"],"好幾條","黑皮一口可以吞下好幾條小魚。"],
+  ["黑皮為什麼直冒汗？",["太陽一曬，牠怕熱","牠跑得太快","牠生病了","牠穿太多衣服"],"太陽一曬，牠怕熱","黑皮很怕熱，太陽一曬，牠就直冒汗。"],
+  ["老師拿出什麼幫黑皮？",["冰塊","棉被","暖暖包","電風扇"],"冰塊","老師拿出冰塊，幫黑皮做了一個冰冰的小床。"],
+  ["黑皮躺在冰塊上覺得怎麼樣？",["舒服得瞇起眼睛","冷得發抖","熱得冒汗","害怕得哭了"],"舒服得瞇起眼睛","黑皮躺在冰塊上，舒服得瞇起眼睛。"],
+  ["小朋友們為什麼忙得團團轉？",["一下子怕黑皮太冷，一下子怕牠太熱","在找黑皮的行李箱","在打掃教室","在準備午餐"],"一下子怕黑皮太冷，一下子怕牠太熱","小朋友們一下子怕黑皮太冷，一下子怕牠太熱，又是拿圍巾，又是拿扇子。"],
+  ["下午老師帶大家去哪裡玩遊戲？",["操場","教室","市場","海邊"],"操場","下午，老師帶大家到操場玩遊戲。"],
+  ["黑皮走路的樣子像什麼？",["像在跳舞","像在跑步","像在游泳","像在爬山"],"像在跳舞","黑皮走路搖搖擺擺，像在跳舞。"],
+  ["大家看到黑皮走路怎麼樣？",["笑得肚子都痛了","都哭了","都跑開了","都睡著了"],"笑得肚子都痛了","大家看到黑皮走路，笑得肚子都痛了。"],
+  ["黑皮教大家學什麼？",["學企鵝走路","學游泳","學唱歌","學畫畫"],"學企鵝走路","黑皮教大家學企鵝走路。"],
+  ["大家學企鵝走路排成什麼？",["一列，像一列小火車","一個圓圈","一座小山","一條直線"],"一列，像一列小火車","大家一搖一擺，排成一列，像一列小火車。"],
+  ["到了傍晚，黑皮要做什麼？",["搭船回家","去市場買東西","回教室上課","去游泳"],"搭船回家","到了傍晚，黑皮要搭船回家了。"],
+  ["黑皮離開的時候做了什麼？",["依依不捨地揮揮翅膀","哭著跑開","躲起來","大聲唱歌"],"依依不捨地揮揮翅膀","黑皮依依不捨地揮揮翅膀，和大家說再見。"],
+  ["黑皮答應回去以後要做什麼？",["寫信給大家，告訴大家南極的故事","寄魚給大家","再帶朋友來","搬來和大家住"],"寫信給大家，告訴大家南極的故事","黑皮說回去以後，一定寫信給大家，告訴大家南極的故事。"],
+  ["大家對黑皮說了什麼？",["「黑皮再見！明年冬天再來玩！」","「黑皮不要走！」","「黑皮快回家！」","「黑皮謝謝你！」"],"「黑皮再見！明年冬天再來玩！」","大家大聲說：「黑皮再見！明年冬天再來玩！」"],
+  ["「東張西望」是什麼意思？",["東看西看，到處看","一直低著頭","閉著眼睛","很快跑開"],"東看西看，到處看","黑皮站在校門口東張西望，就是東看西看，到處看。"],
+  ["「依依不捨」是什麼意思？",["捨不得離開","很開心","很生氣","一點也不在乎"],"捨不得離開","黑皮依依不捨地揮手，是說牠捨不得離開大家。"],
+  ["「搖搖擺擺」是形容什麼？",["走路一搖一擺的樣子","跑得很快","跳得很高","站得直直的"],"走路一搖一擺的樣子","黑皮走路搖搖擺擺，就是走路一搖一擺的樣子。"],
+  ["小朋友們一開始看到黑皮，心裡覺得怎麼樣？",["很好奇，都想知道黑皮是從哪裡來的","很害怕，都躲起來","很生氣","一點也不在乎"],"很好奇，都想知道黑皮是從哪裡來的","大家圍過來，你一言、我一語，都好奇黑皮是從哪裡來的。"],
+  ["故事發生的順序，哪一個是對的？",["黑皮來到校門口→黑皮說南極的事→下午玩遊戲→傍晚黑皮搭船回家","黑皮搭船回家→黑皮來到校門口→下午玩遊戲→黑皮說南極的事","下午玩遊戲→黑皮來到校門口→黑皮說南極的事→傍晚黑皮搭船回家","黑皮說南極的事→傍晚黑皮搭船回家→黑皮來到校門口→下午玩遊戲"],"黑皮來到校門口→黑皮說南極的事→下午玩遊戲→傍晚黑皮搭船回家","先是黑皮來到校門口，再說南極的事，下午大家玩遊戲，傍晚黑皮搭船回家。"],
+  ["這個故事告訴我們什麼？",["不管住得多遠，只要心裡想著對方，就是好朋友","企鵝最怕熱","南極很冷","船可以坐很遠"],"不管住得多遠，只要心裡想著對方，就是好朋友","故事最後說，不管住得多遠，只要心裡想著對方，就是好朋友。"]
+  ]},
+
+ {title:"冬天的火鍋",lesson:"第 12 課・我愛冬天",illu:readIlluHotpot,
+  paras:["冬天到了，天氣變得好冷。早上起床，小安呼出來的氣都變成白白的煙，飄在空中。媽媽一邊幫小安穿上厚外套，一邊說：「今天好冷，我們晚上吃火鍋，全家人圍在一起，最暖和了！」小安開心得跳起來，說：「我也要幫忙！」小安的妹妹小美也跑過來，拉著媽媽的衣角說：「我也要吃火鍋！」",
+  "下午，小安跟著媽媽去市場買菜，買了青菜、豆腐、丸子，還有香噴噴的肉片。媽媽還買了一把青菜和幾顆香菇，說放在火鍋裡最好吃。市場裡人好多，大家都買著過冬天的東西，有人買圍巾，有人買厚厚的棉被。小安拉著媽媽的手，說：「冬天雖然冷，可是市場好熱鬧！」",
+  "回到家，爸爸把大鍋子放在桌子中間，倒進高湯，開了火。湯滾起來的時候，冒出一個一個小泡泡，香味跑了出來，整間屋子都香香的。小安看著鍋子裡冒泡泡，覺得好像在看一座小火山，興奮地叫了起來。阿嬤把青菜放進鍋裡，小安把丸子一顆一顆放進去，一邊數著：「一顆、兩顆、三顆……」鍋子裡的東西越煮越多，像一座小山。",
+  "全家人圍著鍋子坐下來，一起吃火鍋。媽媽幫小安夾了一顆丸子，媽媽也幫阿嬤夾了一片肉，說：「媽媽，您辛苦了，多吃一點！」阿嬤幫大家盛湯，爸爸笑著說：「冬天的火鍋最棒了，吃了全身都暖呼呼的！」小安吃得滿頭大汗，脫下厚外套，說：「我現在一點也不冷了！」",
+  "吃完火鍋，大家一起收拾碗筷，把碗盤洗得乾乾淨淨。阿嬤笑著說：「我們家的小安，越來越懂事了！」小安躺在被窩裡，心裡想：冬天雖然冷，可是一家人圍在一起吃火鍋，又暖和又快樂。我最喜歡冬天了！"],
+  qs:[
+  ["冬天到了，早上起床小安呼出來的氣變成什麼？",["白白的煙","黑黑的煙","水","雪花"],"白白的煙","小安呼出來的氣都變成白白的煙，飄在空中。"],
+  ["媽媽說晚上要吃什麼？",["火鍋","餃子","湯圓","麵條"],"火鍋","媽媽說晚上吃火鍋，全家人圍在一起，最暖和了。"],
+  ["媽媽為什麼說吃火鍋最暖和？",["全家人圍在一起","火鍋很貴","火鍋很大","火鍋很漂亮"],"全家人圍在一起","媽媽說全家人圍在一起吃火鍋，最暖和了。"],
+  ["小安聽到要吃火鍋，心裡怎麼樣？",["開心得跳起來","很難過","很害怕","想睡覺"],"開心得跳起來","小安聽到要吃火鍋，開心得跳起來。"],
+  ["下午小安跟著媽媽去哪裡買菜？",["市場","學校","公園","海邊"],"市場","下午，小安跟著媽媽去市場買菜。"],
+  ["他們買了什麼？",["青菜、豆腐、丸子、肉片","只有青菜","只有肉片","糖果和餅乾"],"青菜、豆腐、丸子、肉片","他們買了青菜、豆腐、丸子，還有香噴噴的肉片。"],
+  ["市場裡還有人買什麼過冬天的東西？",["圍巾、厚厚的棉被","游泳圈","扇子","冰棒"],"圍巾、厚厚的棉被","市場裡有人買圍巾，有人買厚厚的棉被。"],
+  ["小安覺得市場怎麼樣？",["好熱鬧","很安靜","很可怕","冷冷清清"],"好熱鬧","小安說冬天雖然冷，可是市場好熱鬧。"],
+  ["小安買菜的時候拉著誰的手？",["媽媽","爸爸","阿嬤","弟弟"],"媽媽","小安拉著媽媽的手，說市場好熱鬧。"],
+  ["回到家，爸爸把什麼放在桌子中間？",["大鍋子","大盤子","大碗","大杯子"],"大鍋子","爸爸把大鍋子放在桌子中間。"],
+  ["爸爸在鍋子裡倒了什麼？",["高湯","開水","牛奶","果汁"],"高湯","爸爸在鍋子裡倒進高湯，開了火。"],
+  ["湯滾起來的時候冒出什麼？",["一個一個小泡泡","一朵朵花","一顆顆星星","一條條魚"],"一個一個小泡泡","湯滾起來的時候，冒出一個一個小泡泡。"],
+  ["湯滾起來的時候，整間屋子怎麼樣？",["都香香的","變得很冷","變得很黑","沒有味道"],"都香香的","香味跑了出來，整間屋子都香香的。"],
+  ["阿嬤把什麼放進鍋裡？",["青菜","肉片","丸子","豆腐"],"青菜","阿嬤把青菜放進鍋裡。"],
+  ["小安把丸子怎麼放進鍋裡？",["一顆一顆放進去，還一邊數","一次全部倒進去","請爸爸放","用丟的"],"一顆一顆放進去，還一邊數","小安把丸子一顆一顆放進去，一邊數著。"],
+  ["小安數丸子的時候是怎麼數的？",["「一顆、兩顆、三顆……」","「一顆、兩顆」","「一顆、兩顆、三顆、四顆、五顆、六顆」","「十顆、二十顆、三十顆」"],"「一顆、兩顆、三顆……」","小安一邊放丸子，一邊數著：「一顆、兩顆、三顆……」"],
+  ["鍋子裡的東西越煮越多，像什麼？",["像一座小山","像一朵花","像一條魚","像一顆星星"],"像一座小山","鍋子裡的東西越煮越多，像一座小山。"],
+  ["全家人怎麼坐著吃火鍋？",["圍著鍋子坐下來","各自回房間吃","站著吃","排隊吃"],"圍著鍋子坐下來","全家人圍著鍋子坐下來，一起吃火鍋。"],
+  ["媽媽幫小安夾了什麼？",["一顆丸子","一塊魚肉","一片青菜","一塊豆腐"],"一顆丸子","媽媽幫小安夾了一顆丸子。"],
+  ["阿嬤幫大家做什麼？",["盛湯","夾丸子","洗碗","買菜"],"盛湯","阿嬤幫大家盛湯。"],
+  ["爸爸說冬天的火鍋怎麼樣？",["最棒了，吃了全身都暖呼呼的","最貴了","最難吃了","最小了"],"最棒了，吃了全身都暖呼呼的","爸爸說冬天的火鍋最棒了，吃了全身都暖呼呼的。"],
+  ["小安吃得怎麼樣？",["滿頭大汗","冷得發抖","一點也不餓","睡著了"],"滿頭大汗","小安吃得滿頭大汗。"],
+  ["小安為什麼脫下厚外套？",["吃火鍋吃得全身暖呼呼，一點也不冷了","外套太小了","外套弄髒了","外套不好看"],"吃火鍋吃得全身暖呼呼，一點也不冷了","小安吃火鍋吃得全身暖呼呼，說他現在一點也不冷了。"],
+  ["吃完火鍋，大家一起做什麼？",["收拾碗筷，把碗盤洗得乾乾淨淨","去散步","去睡覺","去看電視"],"收拾碗筷，把碗盤洗得乾乾淨淨","吃完火鍋，大家一起收拾碗筷，把碗盤洗得乾乾淨淨。"],
+  ["小安躺在被窩裡，心裡想什麼？",["冬天雖然冷，可是一家人圍在一起吃火鍋，又暖和又快樂","明天還要吃火鍋","火鍋太貴了","冬天太長了"],"冬天雖然冷，可是一家人圍在一起吃火鍋，又暖和又快樂","小安想：冬天雖然冷，可是一家人圍在一起吃火鍋，又暖和又快樂。"],
+  ["「暖呼呼」是什麼意思？",["暖暖的，很溫暖","冷冷的","熱得受不了","涼涼的"],"暖暖的，很溫暖","暖呼呼是說暖暖的，很溫暖。"],
+  ["「滿頭大汗」是說什麼？",["頭上流了很多汗","頭很大","頭很痛","頭上有很多水"],"頭上流了很多汗","小安吃得滿頭大汗，是說他頭上流了很多汗。"],
+  ["故事發生的順序，哪一個是對的？",["媽媽說晚上吃火鍋→去市場買菜→爸爸煮火鍋→全家人吃火鍋→收拾碗筷","去市場買菜→媽媽說晚上吃火鍋→爸爸煮火鍋→收拾碗筷→全家人吃火鍋","爸爸煮火鍋→媽媽說晚上吃火鍋→去市場買菜→全家人吃火鍋→收拾碗筷","媽媽說晚上吃火鍋→爸爸煮火鍋→收拾碗筷→去市場買菜→全家人吃火鍋"],"媽媽說晚上吃火鍋→去市場買菜→爸爸煮火鍋→全家人吃火鍋→收拾碗筷","先是媽媽說晚上吃火鍋，再去市場買菜，爸爸煮火鍋，全家人吃火鍋，最後收拾碗筷。"],
+  ["小安最喜歡什麼季節？",["冬天","夏天","春天","秋天"],"冬天","小安在心裡說：「我最喜歡冬天了！」"],
+  ["這個故事告訴我們什麼？",["一家人圍在一起，又暖和又快樂","火鍋最好吃","冬天最冷","市場最熱鬧"],"一家人圍在一起，又暖和又快樂","小安一家圍在一起吃火鍋，又暖和又快樂。"]
+  ]},
+
+ {title:"小雪人笑了",lesson:"第 12 課・我愛冬天",illu:readIlluSnowman,
+  paras:["寒流來了，一夜之間，外面下了一場大雪。屋頂白了，樹也白了，整個世界變成白色的了。小安一起床就跑到窗邊，興奮地大叫：「下雪了！下雪了！」媽媽幫他穿上厚外套、戴上手套和圍巾，說：「快去堆雪人吧！」小安的爸爸也從屋裡探出頭來，笑著說：「雪下得好大，今天可以堆一個大雪人！」",
+  "小安和弟弟到院子裡堆雪人。他們先滾了一個大大的雪球，做雪人的身體，又滾了一個小一點的雪球，做雪人的頭。小安拿出一根紅蘿蔔，當作雪人的鼻子，又拿出兩顆黑黑的鈕扣，當作雪人的眼睛。弟弟把自己的圍巾圍在雪人脖子上，說：「雪人也不冷了！」",
+  "雪人做好了，小安看著它，說：「雪人啊雪人，你一個人在院子裡，會不會很寂寞？」弟弟跑回屋裡，拿出自己最喜歡的小鼓，放在雪人手邊，說：「給你小鼓，你可以敲鼓玩！」小安還幫雪人戴上一頂舊帽子，說：「這樣你就更帥了！」雪人站在院子裡，紅紅的鼻子、黑黑的眼睛、脖子上的圍巾，看起來真的在笑。",
+  "隔天早上，太陽出來了，照得雪人亮亮的。可是到了中午，雪人的頭開始變小，圍巾慢慢鬆了，紅蘿蔔鼻子掉到地上。小安好難過，說：「雪人要融化了！」媽媽摸摸他的頭，說：「雪水會流進土裡，明年春天，花會開得更漂亮。雪人雖然不見了，可是它帶給我們好多快樂。」",
+  "小安想了想，點點頭。他把紅蘿蔔撿起來，放在花盆旁邊，說：「明年冬天，我還要再堆一個雪人！」弟弟也說：「我還要給它圍巾和小鼓！」媽媽站在門口看著他們，笑著說：「明年冬天，我們再一起堆雪人！」兄弟倆手拉手，一起看著院子裡的水窪，笑著說：「雪人，再見！明年見！」"],
+  qs:[
+  ["什麼來了？",["寒流","颱風","地震","大雨"],"寒流","故事說寒流來了。"],
+  ["一夜之間，外面下了什麼？",["一場大雪","一場大雨","冰雹","沙子"],"一場大雪","一夜之間，外面下了一場大雪。"],
+  ["下雪以後，屋頂和樹變成什麼顏色？",["白色的","綠色的","紅色的","黃色的"],"白色的","屋頂白了，樹也白了，整個世界變成白色的了。"],
+  ["小安一起床就跑到哪裡？",["窗邊","廚房","門口","院子"],"窗邊","小安一起床就跑到窗邊。"],
+  ["小安看到下雪，心情怎麼樣？",["很興奮，大叫「下雪了！」","很難過","很害怕","想睡覺"],"很興奮，大叫「下雪了！」","小安興奮地大叫：「下雪了！下雪了！」"],
+  ["媽媽幫小安穿上什麼？",["厚外套，戴上手套和圍巾","短袖和短褲","雨衣和雨鞋","睡衣"],"厚外套，戴上手套和圍巾","媽媽幫小安穿上厚外套、戴上手套和圍巾。"],
+  ["小安和誰到院子裡堆雪人？",["弟弟","爸爸","媽媽","小美"],"弟弟","小安和弟弟到院子裡堆雪人。"],
+  ["雪人的身體是用什麼做的？",["一個大大的雪球","一塊大石頭","一堆沙子","一個大箱子"],"一個大大的雪球","他們先滾了一個大大的雪球，做雪人的身體。"],
+  ["雪人的頭是用什麼做的？",["一個小一點的雪球","一個大大的雪球","一顆西瓜","一個氣球"],"一個小一點的雪球","他們又滾了一個小一點的雪球，做雪人的頭。"],
+  ["小安拿出什麼當作雪人的鼻子？",["一根紅蘿蔔","一根香蕉","一支鉛筆","一顆蘋果"],"一根紅蘿蔔","小安拿出一根紅蘿蔔，當作雪人的鼻子。"],
+  ["雪人的眼睛是用什麼做的？",["兩顆黑黑的鈕扣","兩顆葡萄","兩顆彈珠","兩顆星星"],"兩顆黑黑的鈕扣","小安拿出兩顆黑黑的鈕扣，當作雪人的眼睛。"],
+  ["弟弟把什麼圍在雪人脖子上？",["自己的圍巾","一條毛巾","一件外套","一條繩子"],"自己的圍巾","弟弟把自己的圍巾圍在雪人脖子上。"],
+  ["弟弟為什麼把圍巾給雪人？",["說雪人也不冷了","因為圍巾太舊了","因為自己太熱了","因為圍巾不好看"],"說雪人也不冷了","弟弟說：「雪人也不冷了！」"],
+  ["小安擔心雪人會怎麼樣？",["一個人在院子裡，會很寂寞","會被風吹走","會被太陽曬黑","會跑掉"],"一個人在院子裡，會很寂寞","小安問雪人一個人在院子裡，會不會很寂寞。"],
+  ["弟弟拿出什麼放在雪人手邊？",["自己最喜歡的小鼓","一本故事書","一顆球","一個水壺"],"自己最喜歡的小鼓","弟弟拿出自己最喜歡的小鼓，放在雪人手邊。"],
+  ["雪人看起來怎麼樣？",["真的在笑","在哭","在睡覺","在生氣"],"真的在笑","雪人紅紅的鼻子、黑黑的眼睛、脖子上的圍巾，看起來真的在笑。"],
+  ["隔天早上，太陽出來，雪人怎麼樣？",["照得亮亮的","融化了","變高了","跑掉了"],"照得亮亮的","太陽出來了，照得雪人亮亮的。"],
+  ["到了中午，雪人的頭怎麼了？",["開始變小","變大了","長出頭髮","變成黑色"],"開始變小","到了中午，雪人的頭開始變小。"],
+  ["雪人的什麼東西掉到地上？",["紅蘿蔔鼻子","圍巾","小鼓","鈕扣眼睛"],"紅蘿蔔鼻子","雪人的紅蘿蔔鼻子掉到地上。"],
+  ["小安看到雪人要融化，心裡怎麼樣？",["好難過","很開心","很生氣","一點也不在乎"],"好難過","小安看到雪人要融化了，好難過。"],
+  ["媽媽怎麼安慰小安？",["雪水會流進土裡，明年春天花會開得更漂亮","叫小安不要哭","再堆一個雪人","買一個新雪人"],"雪水會流進土裡，明年春天花會開得更漂亮","媽媽說雪水會流進土裡，明年春天，花會開得更漂亮。"],
+  ["媽媽說雪人雖然不見了，可是怎麼樣？",["帶給我們好多快樂","變成水不見了","什麼都沒有留下","明年還會回來"],"帶給我們好多快樂","媽媽說雪人雖然不見了，可是它帶給我們好多快樂。"],
+  ["小安把紅蘿蔔放在哪裡？",["花盆旁邊","桌子上","冰箱裡","口袋裡"],"花盆旁邊","小安把紅蘿蔔撿起來，放在花盆旁邊。"],
+  ["小安說明年冬天要再做什麼？",["再堆一個雪人","再下一場雪","再買一根紅蘿蔔","再去院子玩"],"再堆一個雪人","小安說明年冬天還要再堆一個雪人。"],
+  ["弟弟說明年還要給雪人什麼？",["圍巾和小鼓","一件外套","一頂帽子","一雙鞋子"],"圍巾和小鼓","弟弟說還要給雪人圍巾和小鼓。"],
+  ["兄弟倆最後一起看著什麼？",["院子裡的水窪","天空","花盆","雪人"],"院子裡的水窪","兄弟倆一起看著院子裡的水窪。"],
+  ["「寒流」是什麼？",["很冷的空氣來了，天氣變得好冷","很大的風","很大的雨","很熱的空氣"],"很冷的空氣來了，天氣變得好冷","寒流來了，天氣變得好冷，還下了一場大雪。"],
+  ["「融化」是什麼意思？",["雪或冰遇熱變成水","變得更大","變得更硬","飛走了"],"雪或冰遇熱變成水","雪人被太陽曬得融化了，就是雪遇熱變成水。"],
+  ["故事發生的順序，哪一個是對的？",["下雪→堆雪人→太陽出來→雪人融化→小安說明年再堆雪人","堆雪人→下雪→雪人融化→太陽出來→小安說明年再堆雪人","下雪→太陽出來→堆雪人→雪人融化→小安說明年再堆雪人","太陽出來→下雪→堆雪人→小安說明年再堆雪人→雪人融化"],"下雪→堆雪人→太陽出來→雪人融化→小安說明年再堆雪人","先下雪，再堆雪人，隔天太陽出來，雪人融化，最後小安說明年再堆雪人。"],
+  ["這個故事告訴我們什麼？",["快樂的回憶會留在心裡，即使東西不見了","雪人永遠不會融化","冬天不要出門","紅蘿蔔最好吃"],"快樂的回憶會留在心裡，即使東西不見了","雪人雖然融化了，可是它帶給大家的快樂還留在心裡。"]
+  ]}
+];
+
 /* ================= 模式切換與啟動 ================= */
 function showMode(mode){
+  try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(err){}
+  readStopUI();
   document.getElementById("examChiWrap").classList.toggle("hidden",mode!=="chi");
   document.getElementById("examMathWrap").classList.toggle("hidden",mode!=="math");
   document.getElementById("examChiFWrap").classList.toggle("hidden",mode!=="chiF");
   document.getElementById("examMathFWrap").classList.toggle("hidden",mode!=="mathF");
+  document.getElementById("examReadWrap").classList.toggle("hidden",mode!=="read");
   document.getElementById("dailyWrap").classList.toggle("hidden",mode!=="daily");
   document.getElementById("btnChiExam").setAttribute("aria-pressed",mode==="chi");
   document.getElementById("btnMathExam").setAttribute("aria-pressed",mode==="math");
   document.getElementById("btnChiFinal").setAttribute("aria-pressed",mode==="chiF");
   document.getElementById("btnMathFinal").setAttribute("aria-pressed",mode==="mathF");
+  document.getElementById("btnReadStory").setAttribute("aria-pressed",mode==="read");
   document.getElementById("btnDaily").setAttribute("aria-pressed",mode==="daily");
 }
 document.getElementById("btnChiExam").addEventListener("click",function(){showMode("chi");});
 document.getElementById("btnMathExam").addEventListener("click",function(){showMode("math");});
 document.getElementById("btnChiFinal").addEventListener("click",function(){showMode("chiF");});
 document.getElementById("btnMathFinal").addEventListener("click",function(){showMode("mathF");});
+document.getElementById("btnReadStory").addEventListener("click",function(){showMode("read");});
 document.getElementById("btnDaily").addEventListener("click",function(){showMode("daily");});
 renderExam("chi",buildChiExam(false));
 renderExam("math",buildMathExam(false));
 renderExam("chiF",buildChiExam(true));
 renderExam("mathF",buildMathExam(true));
+renderExam("read",buildDailyReading());
 renderPills();renderChars();
 startDaily();
 showMode("chi");

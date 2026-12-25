@@ -138,7 +138,7 @@ section>.sub{color:#8a6d9b;margin:0 0 14px;font-size:17px}
   background:linear-gradient(135deg,#7ddb8a,#2ea36b);color:#fff;font-size:28px;font-weight:900;
   box-shadow:0 6px 0 #1e7a4c;padding:14px}
 .start-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #1e7a4c}
-.timer-bar{position:fixed;left:0;right:0;top:0;z-index:999;background:#2f6fb2;color:#fff;
+.timer-bar{position:-webkit-sticky;position:sticky;top:0;z-index:999;background:#2f6fb2;color:#fff;
   text-align:center;padding:10px 12px;font-size:24px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .timer-bar.low{background:#e63946}
 .timer-cheer{display:block;font-size:18px;font-weight:800;margin-top:2px}
@@ -943,14 +943,13 @@ function fmtSpent(sec){
 function timerShowBar(){
   var bar=document.getElementById("timerBar");
   bar.classList.remove("hidden");
-  document.body.style.paddingTop=bar.offsetHeight+"px";
+  /* sticky 列自己佔版面，不用再墊 body padding */
 }
 function timerHideBar(){
   var bar=document.getElementById("timerBar");
   bar.classList.add("hidden");
   bar.classList.remove("low");
   document.getElementById("timerBarCheer").style.display="none";
-  document.body.style.paddingTop="";
 }
 function timerTick(){
   if(!timerState.kind) return;
@@ -960,13 +959,11 @@ function timerTick(){
   var ex=exams[timerState.kind];
   var bar=document.getElementById("timerBar");
   document.getElementById("timerBarText").textContent="⏱ "+(ex&&ex.built?ex.built.title:"")+"・還剩 "+fmtMMSS(sec);
-  var wasLow=bar.classList.contains("low");
   var low=remain<=120000;
   bar.classList.toggle("low",low);
   var cheer=document.getElementById("timerBarCheer");
   cheer.textContent=low?"只剩不到 2 分鐘了，加油！把會寫的寫完！":"";
   cheer.style.display=low?"block":"none";
-  if(low!==wasLow) document.body.style.paddingTop=bar.offsetHeight+"px";
 }
 function timerExpire(){
   var kind=timerState.kind;

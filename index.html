@@ -119,6 +119,10 @@ section>.sub{color:#8a6d9b;margin:0 0 14px;font-size:17px}
 .read-listen{display:block;width:100%;margin:12px 0 2px;padding:12px 10px;font-size:21px;font-weight:900;
   color:#fff;background:#2f6fb2;border:none;border-radius:14px;cursor:pointer}
 .read-listen.stop{background:#e63946}
+.read-next{display:block;width:100%;margin:12px 0 2px;padding:12px 10px;font-size:21px;font-weight:900;
+  color:#3d2c4f;background:#ffd166;border:none;border-radius:14px;cursor:pointer}
+.read-today{display:block;width:100%;margin:12px 0 2px;padding:10px;font-size:18px;font-weight:900;
+  color:#3d2c4f;background:#e9e4f5;border:none;border-radius:14px;cursor:pointer}
 .char-input{width:76px;height:64px;font-size:34px;font-weight:900;text-align:center;
   border:3px solid #9b7ede;border-radius:12px;background:#fff;color:#3d2c4f;
   vertical-align:middle;margin:0 6px}
@@ -915,6 +919,10 @@ function renderExam(kind,built){
     if(!("speechSynthesis" in window)){lb.style.display="none";}
     else lb.addEventListener("click",function(){toggleReadAloud();});
   }
+  var nx=document.getElementById("read-next");
+  if(nx) nx.addEventListener("click",function(){readNextStory();});
+  var td=document.getElementById("read-today");
+  if(td) td.addEventListener("click",function(){readBackToday();});
   document.getElementById("submit-"+kind).addEventListener("click",function(){ submitExam(kind); });
   document.getElementById("again-"+kind).addEventListener("click",function(){
     renderExam(kind,EXAM_BUILDERS[kind]());
@@ -3004,6 +3012,7 @@ function renderChars(){
 
 /* ================= 每天一篇小故事（照課文改寫，每日輪換） ================= */
 var READ_EPOCH=new Date(2026,11,24);
+var readManualIdx=null; /* 手動切換的故事編號（0–6）；null 表示今天的故事 */
 var readCurrentStoryText="";
 var readText=[];
 var readSpeaking=false;
@@ -3014,9 +3023,23 @@ function readDayIndex(d){
 }
 function readTodayStory(){
   var idx=readDayIndex(new Date());
-  var ai=idx;
+  var ai=(readManualIdx===null?idx:readManualIdx);
   if(!DAILY_STORIES[ai]) ai=idx%4; /* 第 1 步只有 4 篇，先用前 4 篇輪替；第 2 步補滿 7 篇後不再需要 */
   return {story:DAILY_STORIES[ai],idx:idx,shown:ai};
+}
+/* 手動切換故事：換下一篇（循環）、回今天的故事 */
+function readShowStory(n){
+  readStopUI();
+  try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(err){}
+  readManualIdx=n;
+  renderExam("read",buildDailyReading());
+  scrollToEl(document.getElementById(EXAM_WRAPS.read),{block:"start"});
+}
+function readNextStory(){
+  readShowStory((readTodayStory().shown+1)%7);
+}
+function readBackToday(){
+  readShowStory(null);
 }
 function readPickVoice(){
   if(!("speechSynthesis" in window)) return null;
@@ -3064,11 +3087,14 @@ function buildDailyReading(){
   readCurrentStoryText=st.paras.join("");
   var today=new Date();
   var dateStr=today.getFullYear()+" 年 "+(today.getMonth()+1)+" 月 "+today.getDate()+" 日";
+  var manual=(pick.shown!==pick.idx);
   var intro='<div class="read-story"><h3>'+esc(st.title)+'</h3>'
-    +'<div class="read-date">📅 '+dateStr+'・今天的故事是第 '+(pick.shown+1)+' 篇（改寫自'+esc(st.lesson)+'）</div>'
+    +'<div class="read-date">📅 '+dateStr+'・'+(manual?('現在看的是第 '+(pick.shown+1)+' 篇'):('今天的故事是第 '+(pick.shown+1)+' 篇'))+'（改寫自'+esc(st.lesson)+'）</div>'
     +'<div class="read-illu">'+st.illu()+'</div>'
     +st.paras.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")
-    +'<button type="button" class="read-listen" id="read-listen">🔊 聽故事</button></div>';
+    +'<button type="button" class="read-listen" id="read-listen">🔊 聽故事</button>'
+    +'<button type="button" class="read-next" id="read-next">⏭ 換下一篇</button>'
+    +(manual?'<button type="button" class="read-today" id="read-today">↩ 回今天的故事</button>':'')+'</div>';
   var qs=shuffled(st.qs.slice());
   var items=[],html="";
   qs.forEach(function(q,i){
@@ -3077,7 +3103,7 @@ function buildDailyReading(){
     items.push(it);
     html+=qWrap(K,it,i+1,'<div class="qtext">'+fmt(q[0])+"</div>"+mcHtml(K,it));
   });
-  return {title:"📖 每天一篇小故事",range:"今天的故事：〈"+st.title+"〉",
+  return {title:"📖 每天一篇小故事",range:(manual?("第 "+(pick.shown+1)+" 篇：〈"+st.title+"〉"):("今天的故事：〈"+st.title+"〉")),
     intro:intro,convert100:true,againLabel:"🔁 再玩一次（重新作答）",
     sections:[{title:"📝 讀完故事，回答問題",short:"📝 答對題數",pts:30,
       note:"每題答對得 1 題，共 30 題；交卷後換算成 100 分。先讀完上面的故事，再回答問題喔。",

@@ -51,6 +51,14 @@ button{cursor:pointer}
   font-size:19px;font-weight:800;text-decoration:none;display:-webkit-inline-flex;display:inline-flex;
   align-items:center;justify-content:center;padding:10px 14px;text-align:center}
 .sub-actions button[aria-pressed="true"]{background:#ff8fab;border-color:#ff8fab;color:#fff}
+.records-scroll{overflow-x:auto;margin:10px 0}
+.records-table{border-collapse:collapse;width:100%;min-width:680px;font-size:18px;background:#fff}
+.records-table th,.records-table td{border:2px solid #ffd6e5;padding:8px 10px;text-align:center;white-space:nowrap}
+.records-table th{background:#ffe0ec;color:#d6336c;font-size:18px}
+.records-table td{font-weight:700;color:#3d2c4f}
+.records-table td.suggest{text-align:left;white-space:normal;min-width:200px;font-weight:600}
+.records-empty{background:#fff8d9;border:2px solid #ffe08a;border-radius:16px;padding:18px;text-align:center;font-size:19px;font-weight:800;color:#8a6d9b;margin:10px 0}
+.records-clear{display:block;margin:14px auto 0;padding:10px 22px;font-size:18px;font-weight:900;color:#fff;background:#e63946;border:none;border-radius:14px;cursor:pointer}
 section{margin-top:30px}
 section>h2{font-size:29px;font-weight:900;margin:0 0 4px}
 section>.sub{color:#8a6d9b;margin:0 0 14px;font-size:17px}
@@ -338,9 +346,18 @@ footer b{color:#3d2c4f}
 
   <div class="sub-actions">
     <button id="btnDaily" type="button" aria-pressed="false">⭐ 每天練習 10 題（暖身）</button>
+    <button id="btnRecords" type="button" aria-pressed="false">📊 測驗紀錄</button>
     <a href="#chars">🔤 生字卡</a>
     <a href="#map">🗺️ 課次地圖</a>
   </div>
+
+  <section id="recordsWrap" class="hidden">
+    <h2>📊 測驗紀錄</h2>
+    <p class="sub">寫完一次測驗，就會記在這裡。紀錄只存在這台裝置的瀏覽器裡。</p>
+    <div class="records-scroll"><table class="records-table" id="recordsTable"></table></div>
+    <div class="records-empty" id="recordsEmpty">還沒有測驗紀錄，寫完一次測驗就會出現在這裡喔！</div>
+    <button type="button" class="records-clear" id="recordsClear">🗑️ 清除全部紀錄</button>
+  </section>
 
   <section id="writeInline">
     <h2>✍️ 手寫樂園</h2>
@@ -996,6 +1013,115 @@ function timerStart(kind){
   timerTick();
   timerState.intervalId=setInterval(timerTick,1000);
   scrollToEl(document.getElementById(EXAM_WRAPS[kind]),{block:"start"});
+  /* 倒數列固定在頂端，往上挪一個列高才不會蓋住考卷標題 */
+  try{
+    var bar=document.getElementById("timerBar");
+    var bh=bar?bar.offsetHeight:0;
+    if(bh>0&&window.scrollBy) window.scrollBy(0,-(bh+8));
+  }catch(err){}
+}
+/* ================= 測驗紀錄（v13 step B）：交卷後記一筆，存在這台裝置 ================ */
+var RECORDS_KEY="g2-exam-records";
+var EXAM_NAME={chi:"國語小挑戰",math:"數學小挑戰",chiF:"國語期末總複習",mathF:"數學期末總複習",read:"每天一篇小故事"};
+/* [關鍵字, 建議]：按最弱的那一節（short 標籤）挑建議 */
+var RECORD_ADVICE=[
+ ["生字","「生字」錯最多，生字卡多看幾次，再練一練吧！"],
+ ["國字注音","「寫國字」錯最多，生字的字形再記一記吧！"],
+ ["找錯字","「找錯字」錯最多，形近字再比一比吧！"],
+ ["圈正確","「圈正確的字」錯最多，句子多讀兩遍再選吧！"],
+ ["部首","「部首造詞」錯最多，部首的意思再想一想吧！"],
+ ["課文道理","「課文道理」錯最多，課文說了什麼道理，再想一想吧！"],
+ ["標點","「標點」錯最多，標點符號在課文裡的用法再看一次吧！"],
+ ["故事理解","「故事理解」錯最多，讀故事的時候慢一點，找找答案在哪裡吧！"],
+ ["閱讀測驗","「閱讀測驗」錯最多，再讀一次故事，答案都在故事裡喔！"],
+ ["連連看","「連連看」錯最多，兩邊的意思再對一對吧！"],
+ ["主旨","「主旨」錯最多，故事最想說的事是什麼，再想一想吧！"],
+ ["選答案","「選答案」錯最多，選項一個一個看，慢慢挑吧！"],
+ ["照樣造句","「造句」錯最多，照著例句多寫幾句吧！"],
+ ["照樣寫","「照樣寫」錯最多，照著例句的樣子多寫幾句吧！"],
+ ["接寫句子","「接寫句子」錯最多，句子接下去要寫得通順喔！"],
+ ["指定造句","「造句」錯最多，用指定的語詞多造幾句吧！"],
+ ["乘法問題","「乘法問題」錯最多，乘法表背熟一點，再算一次吧！"],
+ ["計算題","「計算題」錯最多，直式慢慢算，算完再檢查一次吧！"],
+ ["填填看","「填填看」錯最多，題目多讀兩遍再填吧！"],
+ ["周長","「周長」錯最多，周長就是把邊邊都加起來，再算一次吧！"],
+ ["時間","「時間」錯最多，時鐘的短針長針再看仔細一點吧！"],
+ ["算算看","「算算看」錯最多，題目慢慢讀，想一想再算吧！"],
+ ["應用問題","「應用問題」錯最多，題目慢慢讀，想一想再算吧！"],
+ ["數一數","「數一數」錯最多，看圖數數的時候慢慢數，數完再數一次吧！"],
+ ["畫一畫","「畫一畫」錯最多，時鐘的指針位置再對一對吧！"],
+ ["選擇題","「選擇題」錯最多，選項一個一個看，慢慢挑吧！"],
+ ["答對題數","這篇故事的題目錯比較多，再讀一次故事吧！"]
+];
+function recordsLoad(){
+  try{
+    if(!window.localStorage) return [];
+    var raw=window.localStorage.getItem(RECORDS_KEY);
+    if(!raw) return [];
+    var arr=JSON.parse(raw);
+    return Array.isArray(arr)?arr:[];
+  }catch(err){return [];}
+}
+function recordsSave(arr){
+  try{if(window.localStorage) window.localStorage.setItem(RECORDS_KEY,JSON.stringify(arr));}catch(err){}
+}
+/* 找出答對率最低的那一節，給建議；全部答對就鼓勵 */
+function recordSuggest(ex){
+  var worst=-1, worstRate=2, si, sec, got, rate, i, it;
+  for(si=0;si<ex.built.sections.length;si++){
+    sec=ex.built.sections[si];
+    got=0;
+    for(i=0;i<ex.items.length;i++){it=ex.items[i];if(it.sec===si&&it.ok)got+=it.pts;}
+    rate=sec.pts>0?got/sec.pts:1;
+    if(rate<worstRate){worstRate=rate;worst=si;}
+  }
+  if(worst<0||worstRate>=1) return "全部答對，太厲害了！";
+  var label=ex.built.sections[worst].short||"";
+  var advice=null;
+  for(i=0;i<RECORD_ADVICE.length;i++){
+    if(label.indexOf(RECORD_ADVICE[i][0])>=0){advice=RECORD_ADVICE[i][1];break;}
+  }
+  if(!advice) advice="錯題訂正完，再想一想吧！";
+  return advice+"加油，再練一次會更好！";
+}
+/* 交卷後記一筆（每回測驗只記一次；家長改分數不會改到已存的紀錄） */
+function recordExam(kind){
+  var ex=exams[kind];
+  if(!ex||ex.recorded) return;
+  ex.recorded=true;
+  var isRead=!!(ex.built&&ex.built.convert100);
+  var total=0, correct=0, i;
+  for(i=0;i<ex.items.length;i++){
+    if(ex.items[i].ok){correct++;total+=ex.items[i].pts;}
+  }
+  var dispTotal=isRead?Math.round(total/ex.items.length*100):total;
+  var d=new Date();
+  var rec={
+    date:d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate(),
+    subject:EXAM_NAME[kind]||kind,
+    correct:correct,
+    wrong:ex.items.length-correct,
+    score:dispTotal,
+    secs:(typeof ex.spentSec==="number"?ex.spentSec:0),
+    suggest:recordSuggest(ex)
+  };
+  var arr=recordsLoad();
+  arr.unshift(rec);
+  if(arr.length>100) arr.length=100;
+  recordsSave(arr);
+}
+function renderRecords(){
+  var arr=recordsLoad();
+  var tb=document.getElementById("recordsTable");
+  var empty=document.getElementById("recordsEmpty");
+  var h='<thead><tr><th>日期</th><th>科目</th><th>答對</th><th>答錯</th><th>分數</th><th>測驗時間</th><th>建議</th></tr></thead><tbody>';
+  arr.forEach(function(r){
+    h+="<tr><td>"+esc(r.date)+"</td><td>"+esc(r.subject)+"</td><td>"+r.correct+"</td><td>"+r.wrong+"</td><td>"+r.score+"</td><td>"+fmtSpent(typeof r.secs==="number"?r.secs:0)+"</td><td class=\"suggest\">"+esc(r.suggest)+"</td></tr>";
+  });
+  h+="</tbody>";
+  tb.innerHTML=h;
+  tb.style.display=arr.length?"":"none";
+  empty.style.display=arr.length?"none":"";
 }
 function renderExam(kind,built){
   var paper=document.getElementById(EXAM_PAPERS[kind]);
@@ -1133,6 +1259,7 @@ function submitExam(kind,force){
   document.getElementById("submit-"+kind).style.display="none";
   document.getElementById("again-"+kind).classList.add("show");
   paintGrades(kind);
+  recordExam(kind);
   scrollToEl(document.getElementById("score-"+kind),{block:"start"});
 }
 function paintGrades(kind){
@@ -3643,6 +3770,8 @@ var DAILY_STORIES=[
 
 /* ================= 模式切換與啟動 ================= */
 function showMode(mode){
+  /* 換去別的模式 = 放棄正在考的那一科，停表、不記錄 */
+  if(timerState.kind&&timerState.kind!==mode) timerCancelCurrent();
   try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(err){}
   readStopUI();
   document.getElementById("examChiWrap").classList.toggle("hidden",mode!=="chi");
@@ -3651,12 +3780,14 @@ function showMode(mode){
   document.getElementById("examMathFWrap").classList.toggle("hidden",mode!=="mathF");
   document.getElementById("examReadWrap").classList.toggle("hidden",mode!=="read");
   document.getElementById("dailyWrap").classList.toggle("hidden",mode!=="daily");
+  document.getElementById("recordsWrap").classList.toggle("hidden",mode!=="records");
   document.getElementById("btnChiExam").setAttribute("aria-pressed",mode==="chi");
   document.getElementById("btnMathExam").setAttribute("aria-pressed",mode==="math");
   document.getElementById("btnChiFinal").setAttribute("aria-pressed",mode==="chiF");
   document.getElementById("btnMathFinal").setAttribute("aria-pressed",mode==="mathF");
   document.getElementById("btnReadStory").setAttribute("aria-pressed",mode==="read");
   document.getElementById("btnDaily").setAttribute("aria-pressed",mode==="daily");
+  document.getElementById("btnRecords").setAttribute("aria-pressed",mode==="records");
 }
 document.getElementById("btnChiExam").addEventListener("click",function(){showMode("chi");});
 document.getElementById("btnMathExam").addEventListener("click",function(){showMode("math");});
@@ -3664,6 +3795,26 @@ document.getElementById("btnChiFinal").addEventListener("click",function(){showM
 document.getElementById("btnMathFinal").addEventListener("click",function(){showMode("mathF");});
 document.getElementById("btnReadStory").addEventListener("click",function(){showMode("read");});
 document.getElementById("btnDaily").addEventListener("click",function(){showMode("daily");});
+document.getElementById("btnRecords").addEventListener("click",function(){renderRecords();showMode("records");});
+/* 清除紀錄：按兩下才清除，第一次按完 5 秒內沒再按就恢復 */
+var recordsClearArm=false, recordsClearTimer=null;
+document.getElementById("recordsClear").addEventListener("click",function(){
+  var b=document.getElementById("recordsClear");
+  if(!recordsClearArm){
+    recordsClearArm=true;
+    b.textContent="⚠️ 再按一次確定清除";
+    recordsClearTimer=setTimeout(function(){
+      recordsClearArm=false;
+      b.textContent="🗑️ 清除全部紀錄";
+    },5000);
+    return;
+  }
+  if(recordsClearTimer){clearTimeout(recordsClearTimer);recordsClearTimer=null;}
+  recordsClearArm=false;
+  b.textContent="🗑️ 清除全部紀錄";
+  recordsSave([]);
+  renderRecords();
+});
 renderExam("chi",buildChiExam(false));
 renderExam("math",buildMathExam(false));
 renderExam("chiF",buildChiExam(true));

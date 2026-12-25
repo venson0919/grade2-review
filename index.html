@@ -119,6 +119,21 @@ section>.sub{color:#8a6d9b;margin:0 0 14px;font-size:17px}
 .read-listen{display:block;width:100%;margin:12px 0 2px;padding:12px 10px;font-size:21px;font-weight:900;
   color:#fff;background:#2f6fb2;border:none;border-radius:14px;cursor:pointer}
 .read-listen.stop{background:#e63946}
+
+/* ===== 計時測驗：開始封面 + 頂部倒數列 ===== */
+.start-cover{text-align:center;background:#fff8d9;border:3px dashed #ffd166;border-radius:20px;
+  padding:26px 18px;margin:18px 0}
+.start-cover-title{font-size:28px;font-weight:900;color:#d6336c}
+.start-cover-info{font-size:20px;font-weight:800;color:#3d2c4f;margin-top:8px}
+.start-cover-note{font-size:17px;font-weight:700;color:#8a6d9b;margin:10px 0 0}
+.start-btn{display:block;width:100%;margin-top:18px;min-height:76px;border:0;border-radius:22px;
+  background:linear-gradient(135deg,#7ddb8a,#2ea36b);color:#fff;font-size:28px;font-weight:900;
+  box-shadow:0 6px 0 #1e7a4c;padding:14px}
+.start-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #1e7a4c}
+.timer-bar{position:fixed;left:0;right:0;top:0;z-index:999;background:#2f6fb2;color:#fff;
+  text-align:center;padding:10px 12px;font-size:24px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.timer-bar.low{background:#e63946}
+.timer-cheer{display:block;font-size:18px;font-weight:800;margin-top:2px}
 .read-next{display:block;width:100%;margin:12px 0 2px;padding:12px 10px;font-size:21px;font-weight:900;
   color:#3d2c4f;background:#ffd166;border:none;border-radius:14px;cursor:pointer}
 .read-today{display:block;width:100%;margin:12px 0 2px;padding:10px;font-size:18px;font-weight:900;
@@ -300,6 +315,7 @@ footer b{color:#3d2c4f}
 </style>
 </head>
 <body>
+<div id="timerBar" class="timer-bar hidden" role="status"><span id="timerBarText"></span><span id="timerBarCheer" class="timer-cheer" style="display:none"></span></div>
 <div class="rainbow-bar"></div>
 <div class="wrap">
 
@@ -893,6 +909,94 @@ function mcHtml(kind,item){
   });
   return h+"</div>";
 }
+/* ================= 計時測驗（v13）：每科限時，開始才出現題目 ================= */
+/* 限時（秒）：小挑戰 10 分鐘、期末總複習 30 分鐘、每天一篇小故事 10 分鐘；每天練習不計時 */
+var EXAM_TIME={chi:600,math:600,chiF:1800,mathF:1800,read:600};
+/* 同一時間只能有一科在計時 */
+var timerState={kind:null,deadline:0,startedAt:0,limitSec:0,intervalId:null};
+function fmtMMSS(sec){
+  var m=Math.floor(sec/60),s=sec%60;
+  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+function fmtSpent(sec){
+  var m=Math.floor(sec/60),s=sec%60;
+  if(m>0) return m+" 分 "+(s<10?"0":"")+s+" 秒";
+  return s+" 秒";
+}
+function timerShowBar(){
+  var bar=document.getElementById("timerBar");
+  bar.classList.remove("hidden");
+  document.body.style.paddingTop=bar.offsetHeight+"px";
+}
+function timerHideBar(){
+  var bar=document.getElementById("timerBar");
+  bar.classList.add("hidden");
+  bar.classList.remove("low");
+  document.getElementById("timerBarCheer").style.display="none";
+  document.body.style.paddingTop="";
+}
+function timerTick(){
+  if(!timerState.kind) return;
+  var remain=timerState.deadline-Date.now();
+  if(remain<=0){ timerExpire(); return; }
+  var sec=Math.ceil(remain/1000);
+  var ex=exams[timerState.kind];
+  var bar=document.getElementById("timerBar");
+  document.getElementById("timerBarText").textContent="⏱ "+(ex&&ex.built?ex.built.title:"")+"・還剩 "+fmtMMSS(sec);
+  var wasLow=bar.classList.contains("low");
+  var low=remain<=120000;
+  bar.classList.toggle("low",low);
+  var cheer=document.getElementById("timerBarCheer");
+  cheer.textContent=low?"只剩不到 2 分鐘了，加油！把會寫的寫完！":"";
+  cheer.style.display=low?"block":"none";
+  if(low!==wasLow) document.body.style.paddingTop=bar.offsetHeight+"px";
+}
+function timerExpire(){
+  var kind=timerState.kind;
+  if(!kind) return;
+  submitExam(kind,true); /* 時間到自動交卷：跳過未寫完的提醒 */
+}
+/* 停掉計時器（不重建考卷）：換故事、交卷時用 */
+function timerStopSilent(){
+  if(timerState.intervalId){clearInterval(timerState.intervalId);timerState.intervalId=null;}
+  timerState.kind=null;
+  timerHideBar();
+}
+/* 取消正在進行的那科：停表、不記錄，考卷回到開始封面 */
+function timerCancelCurrent(){
+  var kind=timerState.kind;
+  if(!kind) return;
+  timerStopSilent();
+  renderExam(kind,EXAM_BUILDERS[kind]());
+}
+/* 交卷時停表並記下花費秒數（逾時交卷 = 滿限時） */
+function timerFinish(kind,expired){
+  if(timerState.intervalId){clearInterval(timerState.intervalId);timerState.intervalId=null;}
+  timerHideBar();
+  var ex=exams[kind];
+  if(ex){
+    if(expired){ex.spentSec=timerState.limitSec;}
+    else if(timerState.kind===kind&&timerState.startedAt){
+      ex.spentSec=Math.min(timerState.limitSec,Math.floor((Date.now()-timerState.startedAt)/1000));
+    }
+  }
+  if(timerState.kind===kind) timerState.kind=null;
+}
+function timerStart(kind){
+  if(timerState.kind) timerCancelCurrent();
+  var ex=exams[kind];if(!ex) return;
+  var limit=EXAM_TIME[kind];
+  timerState.kind=kind;
+  timerState.limitSec=limit;
+  timerState.startedAt=Date.now();
+  timerState.deadline=timerState.startedAt+limit*1000;
+  document.getElementById("cover-"+kind).classList.add("hidden");
+  document.getElementById("exambody-"+kind).classList.remove("hidden");
+  timerShowBar();
+  timerTick();
+  timerState.intervalId=setInterval(timerTick,1000);
+  scrollToEl(document.getElementById(EXAM_WRAPS[kind]),{block:"start"});
+}
 function renderExam(kind,built){
   var paper=document.getElementById(EXAM_PAPERS[kind]);
   var items=[];
@@ -902,6 +1006,12 @@ function renderExam(kind,built){
     +'<div class="sheet-range">'+fmt(built.range)+'　・　滿分 100 分 ⭐　・　全部寫完再按最下面的「交卷看分數」</div></div>'
     +'<div class="score-box" id="score-'+kind+'" role="status"></div>';
   if(built.intro) h+=built.intro;
+  var limitMin=Math.floor(EXAM_TIME[kind]/60);
+  h+='<div class="start-cover" id="cover-'+kind+'"><div class="start-cover-title">'+(built.title||"")+'</div>'
+    +'<div class="start-cover-info">共 '+items.length+' 題・限時 '+limitMin+' 分鐘・滿分 100 分</div>'
+    +'<p class="start-cover-note">按開始後題目才會出現，時間到會自動交卷喔</p>'
+    +'<button type="button" class="start-btn" id="start-'+kind+'">▶ 開始測驗</button></div>';
+  h+='<div id="exambody-'+kind+'" class="hidden">';
   built.sections.forEach(function(sec,si){
     h+='<div class="exam-sec"><h3>'+fmt(sec.title)+'<span class="pts">（共 '+sec.pts+' 分）</span></h3>';
     if(sec.note) h+='<p class="sec-note">'+fmt(sec.note)+'</p>';
@@ -910,7 +1020,7 @@ function renderExam(kind,built){
   h+='<div class="submit-zone"><div class="score-box" id="scoreb-'+kind+'" role="status" style="text-align:left;margin-bottom:16px"></div><div class="warn" id="warn-'+kind+'"></div>'
     +'<button type="button" class="submit-btn" id="submit-'+kind+'">🎉 交卷看分數</button>'
     +'<button type="button" class="again-btn" id="again-'+kind+'">'+(built.againLabel||"🔁 再玩一次（換一組題目）")+'</button>'
-    +'<p class="progress-note" id="prog-'+kind+'"></p></div>';
+    +'<p class="progress-note" id="prog-'+kind+'"></p></div></div>';
   paper.innerHTML=h;
   bindMatch(kind,paper);
   bindMiniPads(kind);
@@ -923,6 +1033,8 @@ function renderExam(kind,built){
   if(nx) nx.addEventListener("click",function(){readNextStory();});
   var td=document.getElementById("read-today");
   if(td) td.addEventListener("click",function(){readBackToday();});
+  var st=document.getElementById("start-"+kind);
+  if(st) st.addEventListener("click",function(){timerStart(kind);});
   document.getElementById("submit-"+kind).addEventListener("click",function(){ submitExam(kind); });
   document.getElementById("again-"+kind).addEventListener("click",function(){
     renderExam(kind,EXAM_BUILDERS[kind]());
@@ -1000,10 +1112,10 @@ function gradeItem(kind,it){
   }
   return v===it.answer;
 }
-function submitExam(kind){
+function submitExam(kind,force){
   var ex=exams[kind];
   var un=ex.items.filter(function(it){return !itemAnswered(kind,it);}).length;
-  if(un>0&&!ex.warned){
+  if(un>0&&!ex.warned&&!force){
     ex.warned=true;
     var w=document.getElementById("warn-"+kind);
     w.textContent="⚠️ 還有 "+un+" 題沒有寫！先回去檢查，真的要交卷就再按一次「交卷看分數」。";
@@ -1011,6 +1123,7 @@ function submitExam(kind){
     scrollToEl(w,{block:"center"});
     return;
   }
+  timerFinish(kind,force===true);
   ex.graded=true;
   document.getElementById("warn-"+kind).classList.remove("show");
   var paper=document.getElementById(EXAM_PAPERS[kind]);
@@ -1075,6 +1188,7 @@ function paintGrades(kind){
   var dispTotal=isRead?Math.round(total/ex.items.length*100):total;
   var h='<div class="total">🌟 總分 '+dispTotal+' <small>/ 100 分</small></div>'
     +(isRead?'<div style="font-weight:800;font-size:20px">答對 '+total+' / '+ex.items.length+' 題</div>':"")
+    +((typeof ex.spentSec==="number")?'<div style="font-weight:800;font-size:20px">⏱ 花了 '+fmtSpent(ex.spentSec)+'</div>':"")
     +'<div style="font-weight:800;font-size:18px">'+(dispTotal>=90?"太厲害了，幾乎全對！⭐⭐⭐":dispTotal>=80?"做得很好，把錯的看一次就更棒了！":dispTotal>=60?"不錯喔，錯題訂正完再玩一次試試看。":"沒關係，先看下面錯題的正確答案，訂正後再玩一次。")+"</div>"
     +'<div class="score-grid">';
   ex.built.sections.forEach(function(sec,si){
@@ -3029,6 +3143,7 @@ function readTodayStory(){
 }
 /* 手動切換故事：換下一篇（循環）、回今天的故事 */
 function readShowStory(n){
+  if(timerState.kind==="read") timerStopSilent(); /* 換故事就取消這次計時，不記錄 */
   readStopUI();
   try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(err){}
   readManualIdx=n;

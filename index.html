@@ -57,6 +57,7 @@ button{cursor:pointer}
 .records-table th{background:#ffe0ec;color:#d6336c;font-size:18px}
 .records-table td{font-weight:700;color:#3d2c4f}
 .records-table td.suggest{text-align:left;white-space:normal;min-width:200px;font-weight:600}
+.records-table td .rec-story{display:block;font-size:15px;font-weight:600;color:#8a5a2b}
 .records-empty{background:#fff8d9;border:2px solid #ffe08a;border-radius:16px;padding:18px;text-align:center;font-size:19px;font-weight:800;color:#8a6d9b;margin:10px 0}
 .records-clear{display:block;margin:14px auto 0;padding:10px 22px;font-size:18px;font-weight:900;color:#fff;background:#e63946;border:none;border-radius:14px;cursor:pointer}
 section{margin-top:30px}
@@ -1096,6 +1097,7 @@ function recordExam(kind){
   var rec={
     date:d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate(),
     subject:EXAM_NAME[kind]||kind,
+    story:(isRead&&ex.built&&ex.built.storyTitle?ex.built.storyTitle:""),
     correct:correct,
     wrong:ex.items.length-correct,
     score:dispTotal,
@@ -1113,7 +1115,9 @@ function renderRecords(){
   var empty=document.getElementById("recordsEmpty");
   var h='<thead><tr><th>日期</th><th>科目</th><th>答對</th><th>答錯</th><th>分數</th><th>測驗時間</th><th>建議</th></tr></thead><tbody>';
   arr.forEach(function(r){
-    h+="<tr><td>"+esc(r.date)+"</td><td>"+esc(r.subject)+"</td><td>"+r.correct+"</td><td>"+r.wrong+"</td><td>"+r.score+"</td><td>"+fmtSpent(typeof r.secs==="number"?r.secs:0)+"</td><td class=\"suggest\">"+esc(r.suggest)+"</td></tr>";
+    var subj=esc(r.subject);
+    if(r.story) subj+='<span class="rec-story">〈'+esc(r.story)+'〉</span>';
+    h+="<tr><td>"+esc(r.date)+"</td><td>"+subj+"</td><td>"+r.correct+"</td><td>"+r.wrong+"</td><td>"+r.score+"</td><td>"+fmtSpent(typeof r.secs==="number"?r.secs:0)+"</td><td class=\"suggest\">"+esc(r.suggest)+"</td></tr>";
   });
   h+="</tbody>";
   tb.innerHTML=h;
@@ -3342,7 +3346,7 @@ function buildDailyReading(){
     items.push(it);
     html+=qWrap(K,it,i+1,'<div class="qtext">'+fmt(q[0])+"</div>"+mcHtml(K,it));
   });
-  return {title:"📖 每天一篇小故事",range:(manual?("第 "+(pick.shown+1)+" 篇：〈"+st.title+"〉"):("今天的故事：〈"+st.title+"〉")),
+  return {title:"📖 每天一篇小故事",storyTitle:st.title,range:(manual?("第 "+(pick.shown+1)+" 篇：〈"+st.title+"〉"):("今天的故事：〈"+st.title+"〉")),
     intro:intro,convert100:true,againLabel:"🔁 再玩一次（重新作答）",
     sections:[{title:"📝 讀完故事，回答問題",short:"📝 答對題數",pts:30,
       note:"每題答對得 1 題，共 30 題；交卷後換算成 100 分。先讀完上面的故事，再回答問題喔。",
